@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="origin">
+    
+    <meta name="description" content="以智慧酒店管理系统为例，梳理遵循 Jira 官方层级（Epic → Story → Sub-task + Bug/Release）的四层对象模型，详解父子工时账本零翻倍与 Story 拆分最佳实践。">
+    <meta property="og:site_name" content="DYL521">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Jira 核心对象模型与父子工时账本设计 - DYL521">
+    <meta property="og:description" content="以智慧酒店管理系统为例，梳理遵循 Jira 官方层级（Epic → Story → Sub-task + Bug/Release）的四层对象模型，详解父子工时账本零翻倍与 Story 拆分最佳实践。">
+    <meta property="og:url" content="https://dyl521.github.io/2026/12/03/11.%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/01.Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/01.Jira%E6%A0%B8%E5%BF%83%E5%AF%B9%E8%B1%A1%E6%A8%A1%E5%9E%8B%E4%B8%8E%E7%88%B6%E5%AD%90%E5%B7%A5%E6%97%B6%E8%B4%A6%E6%9C%AC%E8%AE%BE%E8%AE%A1/">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:image" content="https://dyl521.github.io/image/og-default.png?v=9c14b871d638">
+    <meta property="og:image:alt" content="Jira 核心对象模型与父子工时账本设计 - DYL521">
+    
+    <meta property="article:published_time" content="2026-12-03T06:00:00.000Z">
+    <meta property="article:modified_time" content="2026-12-03T07:22:30.000Z">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jira 核心对象模型与父子工时账本设计 - DYL521">
+    <meta name="twitter:description" content="以智慧酒店管理系统为例，梳理遵循 Jira 官方层级（Epic → Story → Sub-task + Bug/Release）的四层对象模型，详解父子工时账本零翻倍与 Story 拆分最佳实践。">
+    <meta name="twitter:image" content="https://dyl521.github.io/image/og-default.png?v=9c14b871d638">
+    <link rel="canonical" href="https://dyl521.github.io/2026/12/03/11.%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/01.Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/01.Jira%E6%A0%B8%E5%BF%83%E5%AF%B9%E8%B1%A1%E6%A8%A1%E5%9E%8B%E4%B8%8E%E7%88%B6%E5%AD%90%E5%B7%A5%E6%97%B6%E8%B4%A6%E6%9C%AC%E8%AE%BE%E8%AE%A1/">
+    
+    <meta name="theme-color" id="dyl-theme-color" content="#10131e">
+    <link rel="manifest" href="../../../../../../site.webmanifest">
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Jira 核心对象模型与父子工时账本设计","description":"以智慧酒店管理系统为例，梳理遵循 Jira 官方层级（Epic → Story → Sub-task + Bug/Release）的四层对象模型，详解父子工时账本零翻倍与 Story 拆分最佳实践。","image":"https://dyl521.github.io/image/og-default.png?v=9c14b871d638","datePublished":"2026-12-03T06:00:00.000Z","dateModified":"2026-12-03T07:22:30.000Z","author":{"@type":"Person","name":"DYL521"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dyl521.github.io/2026/12/03/11.%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/01.Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/01.Jira%E6%A0%B8%E5%BF%83%E5%AF%B9%E8%B1%A1%E6%A8%A1%E5%9E%8B%E4%B8%8E%E7%88%B6%E5%AD%90%E5%B7%A5%E6%97%B6%E8%B4%A6%E6%9C%AC%E8%AE%BE%E8%AE%A1/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DYL521","item":"https://dyl521.github.io/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://dyl521.github.io/posts/"},{"@type":"ListItem","position":3,"name":"项目管理","item":"https://dyl521.github.io/categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/"},{"@type":"ListItem","position":4,"name":"Jira研发闭环","item":"https://dyl521.github.io/categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/"},{"@type":"ListItem","position":5,"name":"Jira 核心对象模型与父子工时账本设计","item":"https://dyl521.github.io/2026/12/03/11.%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/01.Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/01.Jira%E6%A0%B8%E5%BF%83%E5%AF%B9%E8%B1%A1%E6%A8%A1%E5%9E%8B%E4%B8%8E%E7%88%B6%E5%AD%90%E5%B7%A5%E6%97%B6%E8%B4%A6%E6%9C%AC%E8%AE%BE%E8%AE%A1/"}]}]}</script>
+    
+    <script>
+    (function () {
+        var THEME_KEY = 'dyl_site_theme';
+        var theme;
+        try { theme = localStorage.getItem(THEME_KEY); } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light') {
+            // 未手动选择过：跟随系统；拿不到系统偏好时默认暗色
+            theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        var tc = document.getElementById('dyl-theme-color');
+        if (tc) tc.setAttribute('content', theme === 'light' ? '#f6f8fc' : '#10131e');
+        var lang;
+        try { lang = localStorage.getItem('dyl_site_lang'); } catch (e) {}
+        if (lang === 'en') {
+            document.documentElement.lang = 'en';
+            document.documentElement.setAttribute('data-i18n-pending', 'true');
+        }
+        var fontPref;
+        try { fontPref = localStorage.getItem('dyl_reader_font'); } catch (e) {}
+        if (fontPref === 'sm' || fontPref === 'md' || fontPref === 'lg') {
+            document.documentElement.setAttribute('data-font-size', fontPref);
+        }
+    })();
+    </script>
+    <title>Jira 核心对象模型与父子工时账本设计 - DYL521</title>
+    <link rel="shortcut icon" href="/image/mark.svg?v=e916ea0f132d">
+    <link rel="alternate" type="application/atom+xml" title="DYL521" href="../../../../../../atom.xml">
+    
+    <link rel="stylesheet" href="/css/polelight.css?v=57f4e1e48b64">
+    
+    <link rel="stylesheet" href="/css/prism-polelight.css?v=ed376e76414a">
+    
+    
+    <script type="application/json" id="site-i18n">
+    {"zh":{"zoom_out":"缩小","zoom_reset":"重置缩放","zoom_in":"放大","diagram_toggle":"切换图表与源码","search_recent_title":"最近搜索","search_recent_clear":"清空","search_quick_title":"快捷跳转","search_actions_title":"快捷操作","search_no_results":"没有找到相关文章","search_hits_count":"找到 {count} 篇相关文章","search_section_headings":"本页章节跳转","search_loading":"检索中…","search_index_missing":"搜索暂不可用，请通过文章列表浏览。","uncategorized":"未分类","posts_filter_empty":"没有匹配的文章","about_repos_no_desc":"暂无描述","about_repos_error":"项目暂时无法加载，前往 GitHub 查看。","back_to_top":"回到顶部","lightbox_close":"关闭图片预览","lightbox_download":"下载","media_image_label":"图片","media_image_broken":"图片暂不可用","heading_copy_link":"复制章节链接","heading_link_copied":"已复制链接","toc_open_drawer":"打开目录","post_toc_label":"本页目录","toc_close_drawer":"关闭目录","shortcuts_title":"键盘快捷键","shortcuts_search":"打开全局命令面板","shortcuts_toc":"折叠 / 展开文章目录","shortcuts_lightbox":"灯箱缩放 / 重置","shortcuts_close":"关闭当前弹窗或抽屉","shortcuts_help":"显示本快捷键面板","search_close":"关闭搜索","reading_resume_label":"上次读到 {pct}%","reading_resume_close":"关闭提示","code_wrap_toggle":"切换代码自动换行","diagram_copy":"复制图表源码","code_copy":"复制代码","diagram_view":"图表","diagram_source":"源码","diagram_expand":"展开","diagram_collapse":"折叠","diagram_compact_height":"限高视图","diagram_expand_height":"展开全图","diagram_zoom":"全屏","copy":"复制","copy_success":"已复制","copy_failed":"复制失败","posts_filter_reset":"重置筛选","media_zoom":"放大","media_collapse":"折叠","media_expand":"展开","reading_resume_jump":"继续阅读","post_link_copied":"已复制链接","post_copy_link":"复制链接","code_collapse":"折叠","code_expand":"展开","code_wrap":"换行","code_nowrap":"不换行","theme_toggle":"切换主题","lang_toggle_label":"切换语言","footer_stats":"{posts} 篇文章 · {tags} 标签 · 自 {year}","post_series_count":"第 {cur} / {total} 篇","nav_posts":"文章","category":"分类","archive":"归档","about_me":"关于我","resume_cn":"中文简历","resume_en":"英文简历"}}
+    </script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <a class="skip-link" href="#main-content" data-i18n="skip_link">跳转到正文</a>
+    <div id="dyl-progress" aria-hidden="true"></div>
+
+    
+
+<nav id="dyl-nav" aria-label="Main">
+    <div class="nav-brand">
+        <a href="../../../../../../index.html" class="logo"><span class="brand-symbol" aria-hidden="true">✳</span> DYL521<span class="brand-period">.</span></a>
+        <span class="tagline">THE ENGINEERING JOURNAL</span>
+    </div>
+    <div class="nav-links" id="dyl-nav-links">
+        <span class="nav-hover-pill" id="dyl-nav-pill" aria-hidden="true"></span>
+        
+            
+            
+            <a href="../../../../../../index.html" class="nav-link " data-i18n="index">首页</a>
+        
+            
+            
+            <a href="../../../../../../posts/" class="nav-link " data-i18n="nav_posts">文章</a>
+        
+            
+            
+            <a href="../../../../../../categories/" class="nav-link " data-i18n="category">分类</a>
+        
+            
+            
+            <a href="../../../../../../archives/" class="nav-link " data-i18n="archive">归档</a>
+        
+            
+            
+            <a href="../../../../../../tag/" class="nav-link " data-i18n="tag">标签</a>
+        
+            
+            
+            <a href="../../../../../../pages/dyl521/" class="nav-link " data-i18n="about">关于</a>
+        
+    </div>
+    <div class="nav-actions">
+        <button type="button" id="dyl-mobile-menu-toggle" class="mobile-menu-toggle" data-i18n-aria-label="nav_menu_toggle" aria-label="切换菜单" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <button type="button" id="dyl-lang-toggle" data-i18n-aria-label="lang_toggle_label" aria-label="切换语言">中 / EN</button>
+        <button type="button" id="dyl-theme-toggle" class="theme-toggle" data-i18n-aria-label="theme_toggle" aria-label="切换主题" aria-pressed="true">☀</button>
+        <button type="button" id="dyl-search-trigger" class="search-icon" data-i18n-aria-label="search" aria-label="搜索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><kbd class="search-kbd" aria-hidden="true">⌘K</kbd></button>
+    </div>
+</nav>
+<!-- Kept outside #dyl-nav: its backdrop-filter turns it into the containing
+     block for fixed descendants, which would clip this overlay to the bar. -->
+<div class="mobile-nav" id="dyl-mobile-nav" aria-hidden="true">
+    
+        
+        
+        <a href="../../../../../../index.html" class="mobile-nav-link " data-i18n="index">首页</a>
+    
+        
+        
+        <a href="../../../../../../posts/" class="mobile-nav-link " data-i18n="nav_posts">文章</a>
+    
+        
+        
+        <a href="../../../../../../categories/" class="mobile-nav-link " data-i18n="category">分类</a>
+    
+        
+        
+        <a href="../../../../../../archives/" class="mobile-nav-link " data-i18n="archive">归档</a>
+    
+        
+        
+        <a href="../../../../../../tag/" class="mobile-nav-link " data-i18n="tag">标签</a>
+    
+        
+        
+        <a href="../../../../../../pages/dyl521/" class="mobile-nav-link " data-i18n="about">关于</a>
+    
+</div>
+
+    <main id="main-content"><article class="article-page">
+    
+    <div class="article-grid">
+        <div class="article-main">
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../../../../posts/" data-i18n="nav_journal">文章</a><span> / </span><a href="../../../../../../categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/"><span data-zh="项目管理" data-en="Project Management">项目管理</span></a><span> / </span><a href="../../../../../../categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/"><span data-zh="Jira研发闭环" data-en="Jira Delivery Loop">Jira研发闭环</span></a><span> / </span><a href="../../../../../../archives/2026/">2026</a></nav>
+            <h1 class="article-title">Jira 核心对象模型与父子工时账本设计</h1>
+            <div class="article-meta">
+                <a href="../../../../../../categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/" class="meta-badge"><span data-zh="项目管理" data-en="Project Management">项目管理</span></a>
+                <span>2026-12-03</span>
+                
+                <span>· 10 <span data-i18n="post_read_suffix">分钟阅读</span></span>
+                <span>· 2868 <span data-i18n="post_words_suffix">字</span></span>
+                <button type="button" class="article-share-btn" id="dyl-share-link" data-i18n="post_copy_link" data-i18n-aria-label="post_copy_link" aria-label="复制链接">复制链接</button>
+            </div>
+            
+
+            
+
+            
+            
+            
+            <details class="series-card" open>
+                <summary class="series-summary">
+                    <span class="series-kicker" data-i18n="post_series_label">同系列专栏</span>
+                    <span class="series-name" data-zh="Jira研发闭环" data-en="Jira Delivery Loop">Jira研发闭环</span>
+                    <span class="series-badge" data-series-cur="1" data-series-total="5">第 1 / 5 篇</span>
+                </summary>
+                <ol class="series-list">
+                    
+                    <li class="series-item active">
+                        <span class="series-num">01</span>
+                        
+                        <span class="series-link" aria-current="page">Jira 核心对象模型与父子工时账本设计</span>
+                        
+                    </li>
+                    
+                    <li class="series-item">
+                        <span class="series-num">02</span>
+                        
+                        <a href="../02.Jira%E4%BA%94%E8%A7%92%E8%89%B2%E6%B3%B3%E9%81%93%E4%B8%8E12%E6%80%81%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%AE%BE%E8%AE%A1/" class="series-link">Jira 五角色泳道与 12 态研发闭环工作流设计</a>
+                        
+                    </li>
+                    
+                    <li class="series-item">
+                        <span class="series-num">03</span>
+                        
+                        <a href="../03.Jira%E5%B7%A5%E6%97%B6%E6%B1%87%E6%80%BB%E7%AE%97%E6%B3%95%E3%80%81%E8%B4%A2%E5%8A%A1%E7%A7%91%E7%9B%AE%E9%9A%94%E7%A6%BB%E4%B8%8E%E9%98%B2%E7%AF%A1%E6%94%B9%E5%AE%A1%E8%AE%A1%E4%BD%93%E7%B3%BB/" class="series-link">Jira 工时汇总算法、财务科目隔离与防篡改审计体系</a>
+                        
+                    </li>
+                    
+                    <li class="series-item">
+                        <span class="series-num">04</span>
+                        
+                        <a href="../04.Git%E4%B8%8EJira%E5%8D%95Key%E5%BC%BA%E5%85%B3%E8%81%94%EF%BC%9A%E5%A4%9A%E4%BB%93%E5%BA%93%E5%8F%91%E7%89%88%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%86%BB%E7%BB%93%E9%97%A8%E7%A6%81%E5%AE%9E%E8%B7%B5/" class="series-link">Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践</a>
+                        
+                    </li>
+                    
+                    <li class="series-item">
+                        <span class="series-num">05</span>
+                        
+                        <a href="../05.Jira%E8%B7%A8%E9%A1%B9%E7%9B%AE%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF%E5%AE%9E%E6%88%98%E6%B2%99%E7%9B%98%EF%BC%9A%E6%8B%86%E7%89%88%E3%80%81%E9%87%8D%E5%BC%80%E3%80%81%E5%AE%89%E5%85%A8%E9%97%A8%E7%A6%81%E4%B8%8E%E5%85%A8%E8%A7%92%E8%89%B2%E6%BC%94%E7%BB%83/" class="series-link">Jira 跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练</a>
+                        
+                    </li>
+                    
+                </ol>
+            </details>
+            
+
+            
+            
+            
+                
+                
+            
+            <div class="article-body">
+                
+<style>
+.pm-hero {
+  background: var(--bg-2); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 14px; padding: 20px 22px; margin: 20px 0 24px;
+}
+.pm-hero-lead { margin: 0 0 14px; color: var(--text-2); font-size: 0.94em; line-height: 1.75; }
+.pm-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+.pm-card {
+  background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent);
+  border-radius: 12px; padding: 14px 16px; font-size: 0.9em; line-height: 1.65; color: var(--text);
+}
+.pm-card.is-green { border-top-color: var(--sem-green); }
+.pm-card.is-amber { border-top-color: var(--sem-amber); }
+.pm-card.is-red { border-top-color: var(--sem-red); }
+.pm-card-tag { font-size: 11.5px; font-weight: 700; color: var(--accent); margin-bottom: 4px; letter-spacing: 0.02em; }
+.pm-card-title { font-size: 15px; font-weight: 700; color: var(--heading); margin: 0 0 6px; }
+.pm-card-desc { margin: 0; color: var(--text-2); font-size: 13.5px; line-height: 1.65; }
+.pm-diagram {
+  border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+  margin: 22px 0; background: var(--bg-2);
+}
+.pm-diagram-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--text-2);
+}
+.pm-zoom-btn {
+  border: 1px solid var(--border-hover); background: var(--surface); color: var(--heading);
+  border-radius: 8px; padding: 4px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.pm-zoom-btn:hover { border-color: var(--accent); color: var(--accent); }
+.pm-diagram-scroll { overflow-x: auto; padding: 16px; background: #f8fafc; }
+.pm-diagram-scroll svg { display: block; margin: 0 auto; min-width: 960px; width: 100%; height: auto; }
+.pm-cap { padding: 10px 16px; font-size: 12.5px; color: var(--text-2); border-top: 1px solid var(--border); text-align: center; }
+.pm-callout {
+  border-radius: 12px; padding: 16px 18px; margin: 20px 0; font-size: 0.94em; line-height: 1.8;
+  border: 1px solid var(--border); background: var(--bg-2); color: var(--text);
+}
+.pm-callout.is-blue { border-left: 4px solid var(--sem-blue); }
+.pm-callout.is-green { border-left: 4px solid var(--sem-green); }
+.pm-lightbox {
+  position: fixed; inset: 0; z-index: 9999; background: rgba(10, 14, 26, 0.86);
+  display: flex; flex-direction: column; padding: 20px; backdrop-filter: blur(4px);
+}
+.pm-lightbox-head { display: flex; justify-content: space-between; align-items: center; color: #e2e8f0; margin-bottom: 12px; font-size: 14px; }
+.pm-lightbox-body { flex: 1; overflow: auto; background: #f8fafc; border-radius: 12px; padding: 20px; }
+.pm-lightbox-body svg { display: block; margin: 0 auto; min-width: 1120px; width: 100%; height: auto; }
+@media (max-width: 680px) { .pm-grid-2 { grid-template-columns: 1fr; } }
+</style>
+
+<h2 id="1-为什么-jira-落地容易失控先立四条总纲">1. 为什么 Jira 落地容易失控：先立四条总纲</h2>
+
+<p>在多团队、多仓库、多角色并行的研发体系中，Jira 落地最容易失控的往往不是「建不建单」，而是四个结构性问题：<strong>对象层级混用、工时汇总翻倍、局部延期拆不断、运维与缺陷归口割裂</strong>。</p>
+
+<p>本系列以一套典型的<strong>智慧酒店管理系统（HMS）</strong>升级项目为统一案例，从对象建模、工作流、工时审计、Git 门禁到全真沙盘，分五篇完整拆解企业级 Jira 研发闭环方案。开始建模前，先确立四条不可动摇的总纲：</p>
+
+<div class="pm-hero">
+  <p class="pm-hero-lead">四条总纲分别回答「立项归谁管」「发版和代码归谁管」「工时记在哪不翻倍」「什么时候彻底锁死」：</p>
+  <div class="pm-grid-2" style="margin:0;">
+    <div class="pm-card">
+      <div class="pm-card-tag">法则 1 · 立项归口</div>
+      <div class="pm-card-title">Epic 管大项目</div>
+      <p class="pm-card-desc">跨项目共享；同一项目在同一 Epic 下默认建 1 个主 Story，保证归口清晰不碎片化。</p>
+    </div>
+    <div class="pm-card is-amber">
+      <div class="pm-card-tag">法则 2 · 发版与 Git</div>
+      <div class="pm-card-title">Story 管发版与代码（拆分仍为 Story）</div>
+      <p class="pm-card-desc">遵循 Jira 官方模型，不存在「子故事」；原 Story 过大或局部延期时，拆分出的仍是同级 Story，通过 Issue Link 关联并各自绑定 Fix Version 与 Git 单 Key。</p>
+    </div>
+    <div class="pm-card is-green">
+      <div class="pm-card-tag">法则 3 · 统一 Sub-task 账本</div>
+      <div class="pm-card-title">前置记 Story · 执行记四类 Sub-task</div>
+      <p class="pm-card-desc">产品调研/评审记 Story 省去冗余；执行期统一按「开发 / 测试 / 安全 / 运维」四类 Sub-task（子工单）分账，汇总绝不翻倍。</p>
+    </div>
+    <div class="pm-card is-red">
+      <div class="pm-card-tag">法则 4 · 审计锁死</div>
+      <div class="pm-card-title">Story 封账锁子单 · 待发版冻代码</div>
+      <p class="pm-card-desc">进入「待发版评审」父 Story 与全部 Sub-task 同步禁改删 Worklog；进入「待发版」通过 Git 门禁拦截一切代码提交。</p>
+    </div>
+  </div>
+</div>
+
+<h2 id="2-四层对象模型全景">2. 四层对象模型全景</h2>
+
+<p>为了同时满足<strong>执行视图的一体化</strong>（项目经理在一张 Story 里看全所有依赖）与<strong>财务/质量统计的自动化拆账</strong>，推荐采用「三层纵向父子 + 两类横向协同」的对象模型：</p>
+
+<ul>
+  <li><strong>L1 Epic（史诗）</strong>：顶层立项归口，跨项目共享，承接立项文号与整体预算参考。</li>
+  <li><strong>L2 Story（用户故事）</strong>：单项目交付单元，负责业务上线窗口（<code>Fix Version</code>）、总预算池控盘与 Git 单 Key 绑定；当原 Story 拆细或局部延期时，<strong>拆分出的仍然是平级 Story</strong>（归属同一 Epic，通过 <code>Issue Link: splits</code> 关联）。</li>
+  <li><strong>L3 四类标准 Sub-task（子工单）</strong>：挂在 Story 下的个人执行单，细分为<strong>开发子工单、测试子工单、安全子工单、运维子工单</strong>，报表层按 Sub-task 类型自动归集不同成本科目。</li>
+  <li><strong>横向协同对象</strong>：<strong>Bug（缺陷）</strong>追踪迭代内与线上质量；<strong>Release（批次发布单）</strong>承接多 Story 同窗合版发版。</li>
+</ul>
+
+<h3 id="21-架构全景图epic--story--四类-sub-task">2.1 架构全景图（Epic → Story → 四类 Sub-task）</h3>
+
+<div class="pm-diagram">
+  <div class="pm-diagram-bar">
+    <span>📐 架构全景图 · 支持左右滑动查看细节，或点击右侧按钮全屏放大</span>
+    <button type="button" class="pm-zoom-btn" onclick="pmZoomDiagram(this)">🔍 全屏放大</button>
+  </div>
+  <div class="pm-diagram-scroll">
+    <svg viewBox="0 0 1120 395" xmlns="http://www.w3.org/2000/svg" aria-label="四层对象与工时汇总架构图">
+      <defs>
+        <marker id="pm1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+        <marker id="pm1-arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+        <marker id="pm1-arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+      </defs>
+      <rect width="1120" height="395" fill="#f8fafc"/>
+      <rect x="330" y="10" width="460" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+      <text x="560" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#4c1d95">L1 · Epic（史诗 / 智慧酒店运营平台立项总归口）</text>
+      <text x="560" y="53" text-anchor="middle" font-size="12" fill="#5b21b6">跨项目共享 · 同项目默认 1 个主 Story（拆细仍为平级 Story） · 预算上限参考（30 人天）</text>
+
+      <line x1="460" y1="66" x2="290" y2="108" stroke="#475569" stroke-width="1.8" marker-end="url(#pm1-arrow)"/>
+      <line x1="660" y1="66" x2="830" y2="108" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#pm1-arrowAmber)"/>
+
+      <rect x="30" y="110" width="500" height="104" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="280" y="134" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">L2 · Story（HMS-101 · 客房预订与实时房态重构）</text>
+      <text x="280" y="154" text-anchor="middle" font-size="12" fill="#1e40af">Fix Version：V1.0 ｜ Git 分支：feature/HMS-101 ｜ 预算池：原 10d → 划转后 6d</text>
+      <rect x="48" y="166" width="464" height="36" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+      <text x="280" y="181" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Story 原生预估 = 0（不重复填）｜ 自动汇总 ΣSub-task 预估 ≤ 6d</text>
+      <text x="280" y="196" text-anchor="middle" font-size="11" fill="#475569">待处理~待测试可随时拆分新 Story；进「待发版评审/待发版/关闭」禁拆 &amp; 锁子工单工时</text>
+
+      <line x1="530" y1="158" x2="588" y2="158" stroke="#d97706" stroke-width="2" marker-end="url(#pm1-arrowAmber)"/>
+      <text x="559" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">splits 拆分</text>
+      <text x="559" y="172" text-anchor="middle" font-size="10" fill="#b45309">划转4d</text>
+
+      <rect x="590" y="110" width="500" height="104" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+      <text x="840" y="134" text-anchor="middle" font-size="14.5" font-weight="700" fill="#92400e">L2 · Story（HMS-102 · 拆出的同级 Story：团队预订与对账导出）</text>
+      <text x="840" y="154" text-anchor="middle" font-size="12" fill="#b45309">Fix Version：V2.0 ｜ Git 分支：feature/HMS-102 ｜ 划入预算池：4d</text>
+      <rect x="608" y="166" width="464" height="36" rx="6" fill="#ffffff" stroke="#fcd34d"/>
+      <text x="840" y="181" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">同样不重复填原生预估 ｜ 自动汇总名下 Sub-task 预估 ≤ 4d</text>
+      <text x="840" y="196" text-anchor="middle" font-size="11" fill="#475569">原 Story 局部延期时拆出（Issue Link: splits）· 独立发版、独立冻结</text>
+
+      <line x1="120" y1="214" x2="105" y2="262" stroke="#2563eb" stroke-width="1.6" marker-end="url(#pm1-arrowBlue)"/>
+      <line x1="255" y1="214" x2="268" y2="262" stroke="#2563eb" stroke-width="1.6" marker-end="url(#pm1-arrowBlue)"/>
+      <line x1="405" y1="214" x2="432" y2="262" stroke="#2563eb" stroke-width="1.6" marker-end="url(#pm1-arrowBlue)"/>
+      <line x1="760" y1="214" x2="732" y2="262" stroke="#d97706" stroke-width="1.6" marker-end="url(#pm1-arrowAmber)"/>
+      <line x1="920" y1="214" x2="945" y2="262" stroke="#d97706" stroke-width="1.6" marker-end="url(#pm1-arrowAmber)"/>
+
+      <rect x="26" y="264" width="154" height="96" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="103" y="286" text-anchor="middle" font-size="12.2" font-weight="700" fill="#166534">开发子工单 A/B</text>
+      <text x="103" y="305" text-anchor="middle" font-size="11.2" fill="#15803d">前台Web / 房态服务</text>
+      <text x="103" y="323" text-anchor="middle" font-size="11.2" fill="#334155">预估：4.5d</text>
+      <text x="103" y="341" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">耗费：4.0d</text>
+
+      <rect x="192" y="264" width="154" height="96" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+      <text x="269" y="286" text-anchor="middle" font-size="12.2" font-weight="700" fill="#115e59">测试子工单</text>
+      <text x="269" y="305" text-anchor="middle" font-size="11.2" fill="#0f766e">经办人：测试甲</text>
+      <text x="269" y="323" text-anchor="middle" font-size="11.2" fill="#334155">预估：1.5d</text>
+      <text x="269" y="341" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">耗费：1.2d</text>
+
+      <rect x="358" y="264" width="170" height="96" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+      <text x="443" y="286" text-anchor="middle" font-size="12.2" font-weight="700" fill="#92400e">安全 / 运维子工单</text>
+      <text x="443" y="305" text-anchor="middle" font-size="11.2" fill="#b45309">安全审计 / 专项变更</text>
+      <text x="443" y="323" text-anchor="middle" font-size="11.2" fill="#334155">按需触发 · 门禁关单</text>
+      <text x="443" y="341" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">报表按类型自动拆账</text>
+
+      <path d="M 528 312 L 636 312" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#pm1-arrow)"/>
+      <text x="582" y="302" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">更改父级</text>
+      <text x="582" y="328" text-anchor="middle" font-size="9.8" fill="#b91c1c">工时整体迁走</text>
+
+      <rect x="640" y="264" width="185" height="96" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="732" y="286" text-anchor="middle" font-size="12.2" font-weight="700" fill="#166534">开发子工单 C（账务导出）</text>
+      <text x="732" y="305" text-anchor="middle" font-size="11.2" fill="#15803d">开发丙（从原 Story 迁入）</text>
+      <text x="732" y="323" text-anchor="middle" font-size="11.2" fill="#334155">预估：3.0d</text>
+      <text x="732" y="341" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">耗费：2.0d</text>
+
+      <rect x="845" y="264" width="200" height="96" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+      <text x="945" y="286" text-anchor="middle" font-size="12.2" font-weight="700" fill="#115e59">测试子工单 D（V2回归）</text>
+      <text x="945" y="305" text-anchor="middle" font-size="11.2" fill="#0f766e">经办人：测试乙</text>
+      <text x="945" y="323" text-anchor="middle" font-size="11.2" fill="#334155">预估：1.0d</text>
+      <text x="945" y="341" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">耗费：0.8d</text>
+    </svg>
+  </div>
+  <div class="pm-cap">图 1：智慧酒店管理系统四层对象层级、四类标准子工单与「预算划转 + 子工单迁父」全景</div>
+</div>
+
+<h3 id="22-六类核心单据职责与字段规范">2.2 六类核心单据职责与字段规范</h3>
+
+<p>为方便 Jira 管理员直接配置 Screen（界面）与 Field Configuration（字段方案），下表明确每类单据的必填字段、工时口径与 Git 关系：</p>
+
+<div class="table-wrap"><table>
+  <thead>
+    <tr>
+      <th>单据类型</th>
+      <th>层级</th>
+      <th>关键必填字段</th>
+      <th>工时与预估口径</th>
+      <th>Git 与发版关系</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Epic（史诗）</strong></td>
+      <td>L1 · 立项</td>
+      <td>立项文号、业务负责人、里程碑</td>
+      <td>不直接录工时，聚合下属全部 Story</td>
+      <td>不直接绑定 Git</td>
+    </tr>
+    <tr>
+      <td><strong>Story（故事）</strong></td>
+      <td>L2 · 交付</td>
+      <td>Epic Link、Fix Version、总预算、涉安全</td>
+      <td>原生预估留 <code>0</code>；仅录前置调研/评估/评审；拆细仍为同级 Story</td>
+      <td><strong>强绑定 Git 单 Key 与冻码</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Sub-task（开发/测试/安全）</strong></td>
+      <td>L3 · 执行</td>
+      <td>Parent Story、经办人、Original Estimate</td>
+      <td>填个人预估与每日 Worklog（≤4~6h、≥40字）；归研发科目</td>
+      <td>不拉独立分支；开发填父 Story Key</td>
+    </tr>
+    <tr>
+      <td><strong>Sub-task（运维子工单）</strong></td>
+      <td>L3 · 专项</td>
+      <td>Parent Story、变更类型（DBA/网络）、经办人</td>
+      <td>记录单需求专属变更工时；报表按类型归运维科目</td>
+      <td>发版评审前前置门禁检查项</td>
+    </tr>
+    <tr>
+      <td><strong>Release（批次发布单）</strong></td>
+      <td>横向 · 合版</td>
+      <td>Fix Version、Issue Link（关联全部 Story）、变更单号</td>
+      <td>多 Story 同窗合版发版时，运维统一登记发版工时</td>
+      <td>执行生产部署、Tag 校验与回退</td>
+    </tr>
+    <tr>
+      <td><strong>Bug（缺陷）</strong></td>
+      <td>横向 · 质量</td>
+      <td>缺陷阶段（迭代内/线上）、级别、Issue Link</td>
+      <td>迭代内修 Bug 记开发 Sub-task；上线后记 Bug 归质量成本</td>
+      <td>线上 Bug 修复关联 Bug Key</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="3-三大核心机制拆解">3. 三大核心机制拆解</h2>
+
+<h3 id="31-为什么采用前置记父单--执行记四类子工单">3.1 为什么采用「前置记父单 + 执行记四类子工单」</h3>
+
+<p>很多团队在「要不要全员拆子工单」上反复拉扯：全拆会让产品前期沟通多建一堆空单，全不拆又会导致研发/测试工时糊成一团。最优解是以<strong>评审通过</strong>为分水岭，实施两段互斥记账：</p>
+
+<ul>
+  <li><strong>前置阶段（调研 / 评估 / 公共评审）记父单</strong>：绝大多数需求的前置调研由单名产品经理主导，且处于未定稿期，直接记父单最轻量；偶发多人协同评估时，Jira 原生也支持按登记人自动拆账。</li>
+  <li><strong>执行阶段（开发 / 测试 / 安全 / 专项运维）100% 记四类子工单</strong>：一个酒店预订需求往往跨前台 Web、住客小程序与房态后端服务，按人按模块拆子工单既能精准统计「单人预估 vs 单人耗费」，又能让系统在流转节点自动校验全员关单。</li>
+</ul>
+
+<h3 id="32-运维双轨与缺陷分治兼顾执行闭环与财务分账">3.2 运维双轨与缺陷分治：兼顾执行闭环与财务分账</h3>
+
+<ul>
+  <li><strong>运维双轨分工</strong>：单需求专属的 DBA 建表或防火墙开通，挂在 Story 下建<strong>运维 Sub-task</strong>，确保发版评审前不会遗漏；而多 Story 打包发版时，由运维建 1 张<strong>批次发布单</strong>关联整批 Story 统一记发版工时，既不折腾运维重复填单，又能在报表层统一归集到运维科目。</li>
+  <li><strong>缺陷按阶段分治</strong>：测试阶段发现的缺陷，建 Bug 追踪状态与质量指标，但开发修复耗时直接追加在本人<strong>开发 Sub-task</strong>（防止两头重复记账）；只有当 Story 上线封账后，批准带走的遗留小 Bug 或线上生产 Bug，才在独立 Bug 单里登记工时并归入质量成本科目。</li>
+</ul>
+
+<h3 id="33-story-原生预估留-0彻底杜绝工时翻倍">3.3 Story 原生预估留 0：彻底杜绝工时翻倍</h3>
+
+<div class="pm-callout is-blue">
+  <strong>关键细节：</strong>Jira 在开启「包含子任务」汇总时，会把父级 Story 原生 <code>Original Estimate</code> 与全部 Sub-task 的 <code>Original Estimate</code> 直接相加。因此 Story 必须<strong>用自定义字段 <code>需求总预算</code> 控盘（上限参考 30 人天），Story 原生预估始终留 <code>0</code></strong>。这样系统汇总的总预估与总耗费始终等于「前置 Story 工时 + Σ Sub-task 工时」，绝不翻倍。
+</div>
+
+<h2 id="4-局部延期标准解法拆分-story--预算守恒--sub-task-迁父">4. 局部延期标准解法：拆分 Story + 预算守恒 + Sub-task 迁父</h2>
+
+<p>在 Jira 官方层级中并不存在「子故事（Sub-Story）」类型。当一个 Story 中 80% 的功能（如散客预订与实时房态）能按期随 <code>V1.0</code> 上线，但「团队批量预订与对账导出」需延期到 <code>V2.0</code> 时，标准做法是<strong>拆分出一个新的平级 Story</strong>，按以下 4 步平滑完成：</p>
+
+<ol>
+  <li><strong>定版前拆分平级 Story</strong>：在原 Story 进入<code>待发版评审</code>之前，在同一 Epic 下拆分出新的 <strong>Story <code>HMS-102</code></strong>（通过 <code>Issue Link: splits / is split from</code> 与 <code>HMS-101</code> 关联），并为其绑定 <code>Fix Version = V2.0</code>。</li>
+  <li><strong>预算守恒划转</strong>：原 Story 总预算从 <code>10d</code> 核减至 <code>6d</code>，新拆出的 Story 核定 <code>4d</code>，确保 Epic 总预算池守恒不虚增。</li>
+  <li><strong>Sub-task 一键「更改父级（Change Parent）」</strong>：将延期模块对应的开发/测试 Sub-task 迁入 <code>HMS-102</code>，个人预估与已耗 Worklog 随单整体迁走。</li>
+  <li><strong>代码分支剥离</strong>：延期仓库代码切至 <code>feature/HMS-102</code>，原 Story 按期封账冻结上线，双线互不阻塞。</li>
+</ol>
+
+<h2 id="5-常见-6-大误区与最佳实践对照">5. 常见 6 大误区与最佳实践对照</h2>
+
+<div class="table-wrap"><table>
+  <thead>
+    <tr>
+      <th>❌ 常见误区（绝对禁止）</th>
+      <th>✅ 项目管理最佳实践</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Story 填原生 <code>Original Estimate</code> 10d，Sub-task 又填 3+4+3d（汇总变成 20d 翻倍）</td>
+      <td><strong>Story 只填总预算字段（原生预估留 0）</strong>，Sub-task 填个人原生预估</td>
+    </tr>
+    <tr>
+      <td>多个开发把工时全糊在同一张 Story 上</td>
+      <td><strong>评审通过后，开发/测试/安全/专项运维耗时 100% 记各自 Sub-task</strong></td>
+    </tr>
+    <tr>
+      <td>用「Sub-task」拉 Git 分支，导致多仓库分支碎片化</td>
+      <td><strong>Git 分支与 Commit 只认 Story Key</strong>，多仓库共用同一 Key</td>
+    </tr>
+    <tr>
+      <td>迭代内修 Bug 在开发 Sub-task 和 Bug 单里两头同时记工时</td>
+      <td><strong>迭代内修 Bug 只记开发 Sub-task</strong>；上线后遗留/生产 Bug 才在独立 Bug 单记工时</td>
+    </tr>
+    <tr>
+      <td>带轻度 Bug 上线后，为修小 Bug 一直拖着 Story 不关单</td>
+      <td><strong>发版成功立即关 Story 封账</strong>，遗留 Bug 通过 <code>Issue Link</code> 关联 Story 并独立走缺陷流程</td>
+    </tr>
+    <tr>
+      <td>把合版发版工时强行拆到 10 个 Story，或把专项运维变更藏在聊天记录里</td>
+      <td><strong>单需求专属变更建运维 Sub-task，多 Story 合版发版走批次发布单</strong>，报表按类型自动分科目</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="6-本篇小结与官方参考资料">6. 本篇小结与官方参考资料</h2>
+
+<div class="pm-callout is-green">
+  <strong>小结：</strong>遵循 Jira 官方的 <code>Epic → Story → Sub-task</code> 标准层级（Story 拆细仍为 Story，不自造「子故事」），既能保证执行视图足够聚合，又能让财务与质量维度清晰分账。<br>
+  <strong>下篇预告：</strong>第 2 篇《Jira 五角色泳道与 12 态研发闭环工作流设计》将把这套对象放进动态 Workflow 中，拆解每个节点的角色权责与门禁配置。
+</div>
+
+<h3 id="参考资料atlassian-官方文档">参考资料（Atlassian 官方文档）</h3>
+<ul>
+  <li><a href="https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-types/" target="_blank" rel="noopener">What are issue types? — Atlassian Support</a>（Epic / Story / Sub-task / Bug 官方定义）</li>
+  <li><a href="https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/" target="_blank" rel="noopener">Configure the issue type hierarchy — Atlassian Support</a>（Jira 标准层级结构说明）</li>
+  <li><a href="https://www.atlassian.com/agile/project-management/epics-stories-themes" target="_blank" rel="noopener">Epics, Stories, Themes, and Initiatives — Atlassian Agile Coach</a>（敏捷对象拆分最佳实践）</li>
+  <li><a href="https://support.atlassian.com/jira-cloud-administration/docs/configure-time-tracking/" target="_blank" rel="noopener">Configure time tracking — Atlassian Support</a>（Original Estimate 与工时追踪配置）</li>
+</ul>
+
+<script>
+function pmZoomDiagram(btn) {
+  var wrap = btn.closest('.pm-diagram');
+  var svg = wrap && wrap.querySelector('svg');
+  if (!svg) return;
+  var box = document.createElement('div');
+  box.className = 'pm-lightbox';
+  box.innerHTML = '<div class="pm-lightbox-head"><span>全屏预览（按 Esc 或点击关闭）</span><button type="button" class="pm-zoom-btn">✕ 关闭</button></div><div class="pm-lightbox-body"></div>';
+  box.querySelector('.pm-lightbox-body').appendChild(svg.cloneNode(true));
+  function close() { box.remove(); document.removeEventListener('keydown', onKey); }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  box.querySelector('.pm-zoom-btn').onclick = close;
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(box);
+}
+</script>
+
+            </div>
+
+            
+            <div class="article-tags">
+                <span class="article-tags-label" data-i18n="post_tags_label">标签</span>
+                
+                <a href="../../../../../../tag/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/" class="article-tag-pill">#项目管理</a>
+                
+                <a href="../../../../../../tag/Jira/" class="article-tag-pill">#Jira</a>
+                
+                <a href="../../../../../../tag/%E7%A0%94%E5%8F%91%E6%95%88%E8%83%BD/" class="article-tag-pill">#研发效能</a>
+                
+                <a href="../../../../../../tag/%E6%95%8F%E6%8D%B7%E7%AE%A1%E7%90%86/" class="article-tag-pill">#敏捷管理</a>
+                
+            </div>
+            
+
+            
+            
+            <section class="related-posts">
+                <div class="related-heading">
+                    <span class="eyebrow">NEXT / KEEP READING</span>
+                    <h2 class="related-title" data-i18n="post_related_title">相关阅读</h2>
+                </div>
+                <div class="related-grid">
+                    
+                    <a href="../05.Jira%E8%B7%A8%E9%A1%B9%E7%9B%AE%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF%E5%AE%9E%E6%88%98%E6%B2%99%E7%9B%98%EF%BC%9A%E6%8B%86%E7%89%88%E3%80%81%E9%87%8D%E5%BC%80%E3%80%81%E5%AE%89%E5%85%A8%E9%97%A8%E7%A6%81%E4%B8%8E%E5%85%A8%E8%A7%92%E8%89%B2%E6%BC%94%E7%BB%83/" class="related-card">
+                        <div class="related-meta">
+                            <span><span data-zh="项目管理" data-en="Project Management">项目管理</span></span>
+                            <span><time datetime="2026-12-03">2026-12-03</time> · 15m</span>
+                        </div>
+                        <div class="related-card-title">Jira 跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练</div>
+                    </a>
+                    
+                    <a href="../04.Git%E4%B8%8EJira%E5%8D%95Key%E5%BC%BA%E5%85%B3%E8%81%94%EF%BC%9A%E5%A4%9A%E4%BB%93%E5%BA%93%E5%8F%91%E7%89%88%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%86%BB%E7%BB%93%E9%97%A8%E7%A6%81%E5%AE%9E%E8%B7%B5/" class="related-card">
+                        <div class="related-meta">
+                            <span><span data-zh="项目管理" data-en="Project Management">项目管理</span></span>
+                            <span><time datetime="2026-12-03">2026-12-03</time> · 8m</span>
+                        </div>
+                        <div class="related-card-title">Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践</div>
+                    </a>
+                    
+                    <a href="../03.Jira%E5%B7%A5%E6%97%B6%E6%B1%87%E6%80%BB%E7%AE%97%E6%B3%95%E3%80%81%E8%B4%A2%E5%8A%A1%E7%A7%91%E7%9B%AE%E9%9A%94%E7%A6%BB%E4%B8%8E%E9%98%B2%E7%AF%A1%E6%94%B9%E5%AE%A1%E8%AE%A1%E4%BD%93%E7%B3%BB/" class="related-card">
+                        <div class="related-meta">
+                            <span><span data-zh="项目管理" data-en="Project Management">项目管理</span></span>
+                            <span><time datetime="2026-12-03">2026-12-03</time> · 8m</span>
+                        </div>
+                        <div class="related-card-title">Jira 工时汇总算法、财务科目隔离与防篡改审计体系</div>
+                    </a>
+                    
+                </div>
+            </section>
+            
+
+            
+            
+            <div class="article-nav">
+                
+                <a href="../02.Jira%E4%BA%94%E8%A7%92%E8%89%B2%E6%B3%B3%E9%81%93%E4%B8%8E12%E6%80%81%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%AE%BE%E8%AE%A1/" class="nav-card">
+                    <div class="nav-label" data-i18n="post_prev_label">上一篇</div>
+                    <div class="nav-title">Jira 五角色泳道与 12 态研发闭环工作流设计</div>
+                </a>
+                
+                
+                <a href="../02.Jira%E4%BA%94%E8%A7%92%E8%89%B2%E6%B3%B3%E9%81%93%E4%B8%8E12%E6%80%81%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%AE%BE%E8%AE%A1/" class="nav-card nav-next">
+                    <div class="nav-label" data-i18n="post_series_next_label">系列下一篇 →</div>
+                    <div class="nav-title">Jira 五角色泳道与 12 态研发闭环工作流设计</div>
+                </a>
+                
+            </div>
+            
+        </div>
+
+        
+        
+            
+            
+        
+        
+        <aside class="toc">
+            <div class="toc-header" id="dyl-toc-header">
+                <div class="toc-label">// <span data-i18n="post_toc_label">本页目录</span></div>
+                <div class="toc-header-actions">
+                    <span class="toc-progress" id="dyl-toc-progress" data-read-mins="10" aria-hidden="true">0%</span>
+                    <button type="button" class="toc-toggle" id="dyl-toc-toggle" aria-expanded="true" aria-controls="dyl-toc-list" data-i18n-aria-label="toc_toggle" aria-label="展开或收起目录">&#9660;</button>
+                </div>
+            </div>
+            <div class="toc-list" id="dyl-toc-list">
+                
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#1-为什么-jira-落地容易失控先立四条总纲" class="toc-item" data-toc-group="1">1. 为什么 Jira 落地容易失控：先立四条总纲</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#2-四层对象模型全景" class="toc-item" data-toc-group="2">2. 四层对象模型全景</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#21-架构全景图epic--story--四类-sub-task" class="toc-item toc-item--sub" data-toc-group="2">2.1 架构全景图（Epic → Story → 四类 Sub-task）</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#22-六类核心单据职责与字段规范" class="toc-item toc-item--sub" data-toc-group="2">2.2 六类核心单据职责与字段规范</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#3-三大核心机制拆解" class="toc-item" data-toc-group="3">3. 三大核心机制拆解</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#31-为什么采用前置记父单--执行记四类子工单" class="toc-item toc-item--sub" data-toc-group="3">3.1 为什么采用「前置记父单 + 执行记四类子工单」</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#32-运维双轨与缺陷分治兼顾执行闭环与财务分账" class="toc-item toc-item--sub" data-toc-group="3">3.2 运维双轨与缺陷分治：兼顾执行闭环与财务分账</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#33-story-原生预估留-0彻底杜绝工时翻倍" class="toc-item toc-item--sub" data-toc-group="3">3.3 Story 原生预估留 0：彻底杜绝工时翻倍</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#4-局部延期标准解法拆分-story--预算守恒--sub-task-迁父" class="toc-item" data-toc-group="4">4. 局部延期标准解法：拆分 Story + 预算守恒 + Sub-task 迁父</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#5-常见-6-大误区与最佳实践对照" class="toc-item" data-toc-group="5">5. 常见 6 大误区与最佳实践对照</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#6-本篇小结与官方参考资料" class="toc-item" data-toc-group="6">6. 本篇小结与官方参考资料</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#参考资料atlassian-官方文档" class="toc-item toc-item--sub" data-toc-group="6">参考资料（Atlassian 官方文档）</a>
+                
+            </div>
+            <div class="toc-font-bar" role="group" data-i18n-aria-label="reader_font_label" aria-label="字号">
+                <span class="toc-font-label" data-i18n="reader_font_label">字号</span>
+                <div class="toc-font-btns">
+                    <button type="button" class="toc-font-btn" data-font-choice="sm" aria-pressed="false" data-i18n-aria-label="reader_font_sm" aria-label="偏小字号">A-</button>
+                    <button type="button" class="toc-font-btn active" data-font-choice="md" aria-pressed="true" data-i18n-aria-label="reader_font_md" aria-label="标准字号">A</button>
+                    <button type="button" class="toc-font-btn" data-font-choice="lg" aria-pressed="false" data-i18n-aria-label="reader_font_lg" aria-label="偏大字号">A+</button>
+                </div>
+            </div>
+        </aside>
+        
+    </div>
+</article>
+</main>
+    
+        
+<div id="dyl-search-overlay" class="search-overlay" aria-hidden="true">
+    <div class="search-modal" role="dialog" aria-modal="true" data-i18n-aria-label="search" aria-label="搜索">
+        <div class="search-header">
+            <input type="search" id="dyl-search-input" class="search-input" placeholder="搜索标题、标签或正文…" data-i18n-placeholder="search_placeholder" data-i18n-aria-label="search" autocomplete="off" aria-label="搜索">
+            <span class="search-hint" data-i18n="search_shortcut">输入关键词搜索，按 Esc 关闭</span>
+            <button type="button" id="dyl-search-close" class="search-close" data-i18n-aria-label="search_close" aria-label="关闭搜索">×</button>
+        </div>
+        <div id="dyl-search-results" class="search-results">
+            <div class="search-empty" data-i18n="search_shortcut">输入关键词搜索，按 Esc 关闭</div>
+        </div>
+        <div class="search-footer">
+            <span class="search-footer-keys">
+                <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="search_footer_nav">移动</span></span>
+                <span><kbd>↵</kbd> <span data-i18n="search_footer_open">打开</span></span>
+                <span><kbd>#</kbd> <span data-i18n="search_footer_headings">本页章节</span></span>
+            </span>
+            <span class="search-footer-hint" data-i18n="search_hint">Esc 关闭</span>
+        </div>
+    </div>
+</div>
+
+
+    
+    <div class="polelight-fish" id="dyl-bigfish" data-state="idle" data-fish-msgs="摸摸鱼头，代码零 Bug ✦|按 ⌘K 可秒搜全站与本页章节|咕噜… 架构灵感冒泡中！" data-fish-progress="已读 {pct}，继续加油 ✦" data-fish-done="整篇读完啦，点赞 ✨">
+    <div class="fish-bubble" id="dyl-fish-bubble" role="status" aria-live="polite" hidden></div>
+    <button type="button" class="fish-body-btn" id="dyl-fish-btn" data-i18n-aria-label="fish_label" aria-label="极光大肥鱼">
+        <img class="fish-sprite fish-sprite--idle" src="../../../../../../image/bigfish/idle.webp" alt="" width="112" height="94" loading="lazy" decoding="async" draggable="false">
+        <img class="fish-sprite fish-sprite--pat" src="../../../../../../image/bigfish/pat.webp" alt="" width="112" height="94" loading="lazy" decoding="async" draggable="false">
+        <img class="fish-sprite fish-sprite--drag" src="../../../../../../image/bigfish/drag.webp" alt="" width="112" height="94" loading="lazy" decoding="async" draggable="false">
+    </button>
+    <button type="button" class="fish-hide-btn" id="dyl-fish-hide" data-i18n-aria-label="fish_hide" aria-label="让大肥鱼打盹" title="让大肥鱼打盹">×</button>
+    <button type="button" class="fish-wake-pill" id="dyl-fish-wake" data-i18n-aria-label="fish_wake" aria-label="唤醒大肥鱼" hidden>
+        <span class="fish-wake-dot" aria-hidden="true"></span>
+        <img class="fish-wake-icon" src="../../../../../../image/bigfish/idle.webp" alt="" width="20" height="17" loading="lazy" decoding="async">
+    </button>
+</div>
+
+    <footer class="site-footer">
+    <div class="footer-row">
+        <div class="footer-brand">
+            <div class="footer-logo">DYL521</div>
+            <div class="footer-tagline" data-i18n="footer_tagline">简单地活着，肆意而又精彩。</div>
+        </div>
+        <div class="footer-social">
+            <a href="https://github.com/DYL521" target="_blank" rel="noopener">github</a>
+            
+            <a href="../../../../../../atom.xml">rss</a>
+            <a href="../../../../../../sitemap.xml">sitemap</a>
+            
+            <button type="button" class="footer-shortcuts-btn" data-open-shortcuts data-i18n-aria-label="shortcuts_title" aria-label="键盘快捷键" title="?">?</button>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        
+        
+        <span data-site-posts="250" data-site-tags="176" data-site-year="2020"><span class="status-dot">●</span> <span data-i18n="footer_stats">250 篇文章 · 176 标签 · 自 2020</span></span>
+        <span data-i18n="footer_copyright">© 2020–2026 DYL521 · built with hexo · Polelight</span>
+    </div>
+</footer>
+
+    <script>window.DYL_SEARCH = { url: "../../../../../../search.json?v=e06513849f22" }; window.DYL_I18N = { url: "../../../../../../i18n.json?v=03fce8646f0b" };</script>
+    
+    <script src="/js/polelight.js?v=794c0f2b11af" defer></script>
+</body>
+</html>

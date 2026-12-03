@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="origin">
+    
+    <meta name="description" content="以智慧酒店系统 4 个前后端仓库为例，厘清业务上线窗口（Fix Version）与仓库制品版本区别，详解 Git 与 Jira Story Key 绑定、Pre-receive Hook 五步校验逻辑与分阶段推广路线。">
+    <meta property="og:site_name" content="DYL521">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践 - DYL521">
+    <meta property="og:description" content="以智慧酒店系统 4 个前后端仓库为例，厘清业务上线窗口（Fix Version）与仓库制品版本区别，详解 Git 与 Jira Story Key 绑定、Pre-receive Hook 五步校验逻辑与分阶段推广路线。">
+    <meta property="og:url" content="https://dyl521.github.io/2026/12/03/11.%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/01.Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/04.Git%E4%B8%8EJira%E5%8D%95Key%E5%BC%BA%E5%85%B3%E8%81%94%EF%BC%9A%E5%A4%9A%E4%BB%93%E5%BA%93%E5%8F%91%E7%89%88%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%86%BB%E7%BB%93%E9%97%A8%E7%A6%81%E5%AE%9E%E8%B7%B5/">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:image" content="https://dyl521.github.io/image/og-default.png?v=9c14b871d638">
+    <meta property="og:image:alt" content="Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践 - DYL521">
+    
+    <meta property="article:published_time" content="2026-12-03T06:30:00.000Z">
+    <meta property="article:modified_time" content="2026-12-03T07:22:30.000Z">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践 - DYL521">
+    <meta name="twitter:description" content="以智慧酒店系统 4 个前后端仓库为例，厘清业务上线窗口（Fix Version）与仓库制品版本区别，详解 Git 与 Jira Story Key 绑定、Pre-receive Hook 五步校验逻辑与分阶段推广路线。">
+    <meta name="twitter:image" content="https://dyl521.github.io/image/og-default.png?v=9c14b871d638">
+    <link rel="canonical" href="https://dyl521.github.io/2026/12/03/11.%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/01.Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/04.Git%E4%B8%8EJira%E5%8D%95Key%E5%BC%BA%E5%85%B3%E8%81%94%EF%BC%9A%E5%A4%9A%E4%BB%93%E5%BA%93%E5%8F%91%E7%89%88%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%86%BB%E7%BB%93%E9%97%A8%E7%A6%81%E5%AE%9E%E8%B7%B5/">
+    
+    <meta name="theme-color" id="dyl-theme-color" content="#10131e">
+    <link rel="manifest" href="../../../../../../site.webmanifest">
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践","description":"以智慧酒店系统 4 个前后端仓库为例，厘清业务上线窗口（Fix Version）与仓库制品版本区别，详解 Git 与 Jira Story Key 绑定、Pre-receive Hook 五步校验逻辑与分阶段推广路线。","image":"https://dyl521.github.io/image/og-default.png?v=9c14b871d638","datePublished":"2026-12-03T06:30:00.000Z","dateModified":"2026-12-03T07:22:30.000Z","author":{"@type":"Person","name":"DYL521"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dyl521.github.io/2026/12/03/11.%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/01.Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/04.Git%E4%B8%8EJira%E5%8D%95Key%E5%BC%BA%E5%85%B3%E8%81%94%EF%BC%9A%E5%A4%9A%E4%BB%93%E5%BA%93%E5%8F%91%E7%89%88%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%86%BB%E7%BB%93%E9%97%A8%E7%A6%81%E5%AE%9E%E8%B7%B5/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DYL521","item":"https://dyl521.github.io/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://dyl521.github.io/posts/"},{"@type":"ListItem","position":3,"name":"项目管理","item":"https://dyl521.github.io/categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/"},{"@type":"ListItem","position":4,"name":"Jira研发闭环","item":"https://dyl521.github.io/categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/"},{"@type":"ListItem","position":5,"name":"Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践","item":"https://dyl521.github.io/2026/12/03/11.%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/01.Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/04.Git%E4%B8%8EJira%E5%8D%95Key%E5%BC%BA%E5%85%B3%E8%81%94%EF%BC%9A%E5%A4%9A%E4%BB%93%E5%BA%93%E5%8F%91%E7%89%88%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%86%BB%E7%BB%93%E9%97%A8%E7%A6%81%E5%AE%9E%E8%B7%B5/"}]}]}</script>
+    
+    <script>
+    (function () {
+        var THEME_KEY = 'dyl_site_theme';
+        var theme;
+        try { theme = localStorage.getItem(THEME_KEY); } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light') {
+            // 未手动选择过：跟随系统；拿不到系统偏好时默认暗色
+            theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        var tc = document.getElementById('dyl-theme-color');
+        if (tc) tc.setAttribute('content', theme === 'light' ? '#f6f8fc' : '#10131e');
+        var lang;
+        try { lang = localStorage.getItem('dyl_site_lang'); } catch (e) {}
+        if (lang === 'en') {
+            document.documentElement.lang = 'en';
+            document.documentElement.setAttribute('data-i18n-pending', 'true');
+        }
+        var fontPref;
+        try { fontPref = localStorage.getItem('dyl_reader_font'); } catch (e) {}
+        if (fontPref === 'sm' || fontPref === 'md' || fontPref === 'lg') {
+            document.documentElement.setAttribute('data-font-size', fontPref);
+        }
+    })();
+    </script>
+    <title>Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践 - DYL521</title>
+    <link rel="shortcut icon" href="/image/mark.svg?v=e916ea0f132d">
+    <link rel="alternate" type="application/atom+xml" title="DYL521" href="../../../../../../atom.xml">
+    
+    <link rel="stylesheet" href="/css/polelight.css?v=57f4e1e48b64">
+    
+    <link rel="stylesheet" href="/css/prism-polelight.css?v=ed376e76414a">
+    
+    
+    <script type="application/json" id="site-i18n">
+    {"zh":{"zoom_out":"缩小","zoom_reset":"重置缩放","zoom_in":"放大","diagram_toggle":"切换图表与源码","search_recent_title":"最近搜索","search_recent_clear":"清空","search_quick_title":"快捷跳转","search_actions_title":"快捷操作","search_no_results":"没有找到相关文章","search_hits_count":"找到 {count} 篇相关文章","search_section_headings":"本页章节跳转","search_loading":"检索中…","search_index_missing":"搜索暂不可用，请通过文章列表浏览。","uncategorized":"未分类","posts_filter_empty":"没有匹配的文章","about_repos_no_desc":"暂无描述","about_repos_error":"项目暂时无法加载，前往 GitHub 查看。","back_to_top":"回到顶部","lightbox_close":"关闭图片预览","lightbox_download":"下载","media_image_label":"图片","media_image_broken":"图片暂不可用","heading_copy_link":"复制章节链接","heading_link_copied":"已复制链接","toc_open_drawer":"打开目录","post_toc_label":"本页目录","toc_close_drawer":"关闭目录","shortcuts_title":"键盘快捷键","shortcuts_search":"打开全局命令面板","shortcuts_toc":"折叠 / 展开文章目录","shortcuts_lightbox":"灯箱缩放 / 重置","shortcuts_close":"关闭当前弹窗或抽屉","shortcuts_help":"显示本快捷键面板","search_close":"关闭搜索","reading_resume_label":"上次读到 {pct}%","reading_resume_close":"关闭提示","code_wrap_toggle":"切换代码自动换行","diagram_copy":"复制图表源码","code_copy":"复制代码","diagram_view":"图表","diagram_source":"源码","diagram_expand":"展开","diagram_collapse":"折叠","diagram_compact_height":"限高视图","diagram_expand_height":"展开全图","diagram_zoom":"全屏","copy":"复制","copy_success":"已复制","copy_failed":"复制失败","posts_filter_reset":"重置筛选","media_zoom":"放大","media_collapse":"折叠","media_expand":"展开","reading_resume_jump":"继续阅读","post_link_copied":"已复制链接","post_copy_link":"复制链接","code_collapse":"折叠","code_expand":"展开","code_wrap":"换行","code_nowrap":"不换行","theme_toggle":"切换主题","lang_toggle_label":"切换语言","footer_stats":"{posts} 篇文章 · {tags} 标签 · 自 {year}","post_series_count":"第 {cur} / {total} 篇","nav_posts":"文章","category":"分类","archive":"归档","about_me":"关于我","resume_cn":"中文简历","resume_en":"英文简历"}}
+    </script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <a class="skip-link" href="#main-content" data-i18n="skip_link">跳转到正文</a>
+    <div id="dyl-progress" aria-hidden="true"></div>
+
+    
+
+<nav id="dyl-nav" aria-label="Main">
+    <div class="nav-brand">
+        <a href="../../../../../../index.html" class="logo"><span class="brand-symbol" aria-hidden="true">✳</span> DYL521<span class="brand-period">.</span></a>
+        <span class="tagline">THE ENGINEERING JOURNAL</span>
+    </div>
+    <div class="nav-links" id="dyl-nav-links">
+        <span class="nav-hover-pill" id="dyl-nav-pill" aria-hidden="true"></span>
+        
+            
+            
+            <a href="../../../../../../index.html" class="nav-link " data-i18n="index">首页</a>
+        
+            
+            
+            <a href="../../../../../../posts/" class="nav-link " data-i18n="nav_posts">文章</a>
+        
+            
+            
+            <a href="../../../../../../categories/" class="nav-link " data-i18n="category">分类</a>
+        
+            
+            
+            <a href="../../../../../../archives/" class="nav-link " data-i18n="archive">归档</a>
+        
+            
+            
+            <a href="../../../../../../tag/" class="nav-link " data-i18n="tag">标签</a>
+        
+            
+            
+            <a href="../../../../../../pages/dyl521/" class="nav-link " data-i18n="about">关于</a>
+        
+    </div>
+    <div class="nav-actions">
+        <button type="button" id="dyl-mobile-menu-toggle" class="mobile-menu-toggle" data-i18n-aria-label="nav_menu_toggle" aria-label="切换菜单" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <button type="button" id="dyl-lang-toggle" data-i18n-aria-label="lang_toggle_label" aria-label="切换语言">中 / EN</button>
+        <button type="button" id="dyl-theme-toggle" class="theme-toggle" data-i18n-aria-label="theme_toggle" aria-label="切换主题" aria-pressed="true">☀</button>
+        <button type="button" id="dyl-search-trigger" class="search-icon" data-i18n-aria-label="search" aria-label="搜索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><kbd class="search-kbd" aria-hidden="true">⌘K</kbd></button>
+    </div>
+</nav>
+<!-- Kept outside #dyl-nav: its backdrop-filter turns it into the containing
+     block for fixed descendants, which would clip this overlay to the bar. -->
+<div class="mobile-nav" id="dyl-mobile-nav" aria-hidden="true">
+    
+        
+        
+        <a href="../../../../../../index.html" class="mobile-nav-link " data-i18n="index">首页</a>
+    
+        
+        
+        <a href="../../../../../../posts/" class="mobile-nav-link " data-i18n="nav_posts">文章</a>
+    
+        
+        
+        <a href="../../../../../../categories/" class="mobile-nav-link " data-i18n="category">分类</a>
+    
+        
+        
+        <a href="../../../../../../archives/" class="mobile-nav-link " data-i18n="archive">归档</a>
+    
+        
+        
+        <a href="../../../../../../tag/" class="mobile-nav-link " data-i18n="tag">标签</a>
+    
+        
+        
+        <a href="../../../../../../pages/dyl521/" class="mobile-nav-link " data-i18n="about">关于</a>
+    
+</div>
+
+    <main id="main-content"><article class="article-page">
+    
+    <div class="article-grid">
+        <div class="article-main">
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../../../../posts/" data-i18n="nav_journal">文章</a><span> / </span><a href="../../../../../../categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/"><span data-zh="项目管理" data-en="Project Management">项目管理</span></a><span> / </span><a href="../../../../../../categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/"><span data-zh="Jira研发闭环" data-en="Jira Delivery Loop">Jira研发闭环</span></a><span> / </span><a href="../../../../../../archives/2026/">2026</a></nav>
+            <h1 class="article-title">Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践</h1>
+            <div class="article-meta">
+                <a href="../../../../../../categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/" class="meta-badge"><span data-zh="项目管理" data-en="Project Management">项目管理</span></a>
+                <span>2026-12-03</span>
+                
+                <span>· 8 <span data-i18n="post_read_suffix">分钟阅读</span></span>
+                <span>· 2096 <span data-i18n="post_words_suffix">字</span></span>
+                <button type="button" class="article-share-btn" id="dyl-share-link" data-i18n="post_copy_link" data-i18n-aria-label="post_copy_link" aria-label="复制链接">复制链接</button>
+            </div>
+            
+
+            
+
+            
+            
+            
+            <details class="series-card" open>
+                <summary class="series-summary">
+                    <span class="series-kicker" data-i18n="post_series_label">同系列专栏</span>
+                    <span class="series-name" data-zh="Jira研发闭环" data-en="Jira Delivery Loop">Jira研发闭环</span>
+                    <span class="series-badge" data-series-cur="4" data-series-total="5">第 4 / 5 篇</span>
+                </summary>
+                <ol class="series-list">
+                    
+                    <li class="series-item">
+                        <span class="series-num">01</span>
+                        
+                        <a href="../01.Jira%E6%A0%B8%E5%BF%83%E5%AF%B9%E8%B1%A1%E6%A8%A1%E5%9E%8B%E4%B8%8E%E7%88%B6%E5%AD%90%E5%B7%A5%E6%97%B6%E8%B4%A6%E6%9C%AC%E8%AE%BE%E8%AE%A1/" class="series-link">Jira 核心对象模型与父子工时账本设计</a>
+                        
+                    </li>
+                    
+                    <li class="series-item">
+                        <span class="series-num">02</span>
+                        
+                        <a href="../02.Jira%E4%BA%94%E8%A7%92%E8%89%B2%E6%B3%B3%E9%81%93%E4%B8%8E12%E6%80%81%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%AE%BE%E8%AE%A1/" class="series-link">Jira 五角色泳道与 12 态研发闭环工作流设计</a>
+                        
+                    </li>
+                    
+                    <li class="series-item">
+                        <span class="series-num">03</span>
+                        
+                        <a href="../03.Jira%E5%B7%A5%E6%97%B6%E6%B1%87%E6%80%BB%E7%AE%97%E6%B3%95%E3%80%81%E8%B4%A2%E5%8A%A1%E7%A7%91%E7%9B%AE%E9%9A%94%E7%A6%BB%E4%B8%8E%E9%98%B2%E7%AF%A1%E6%94%B9%E5%AE%A1%E8%AE%A1%E4%BD%93%E7%B3%BB/" class="series-link">Jira 工时汇总算法、财务科目隔离与防篡改审计体系</a>
+                        
+                    </li>
+                    
+                    <li class="series-item active">
+                        <span class="series-num">04</span>
+                        
+                        <span class="series-link" aria-current="page">Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践</span>
+                        
+                    </li>
+                    
+                    <li class="series-item">
+                        <span class="series-num">05</span>
+                        
+                        <a href="../05.Jira%E8%B7%A8%E9%A1%B9%E7%9B%AE%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF%E5%AE%9E%E6%88%98%E6%B2%99%E7%9B%98%EF%BC%9A%E6%8B%86%E7%89%88%E3%80%81%E9%87%8D%E5%BC%80%E3%80%81%E5%AE%89%E5%85%A8%E9%97%A8%E7%A6%81%E4%B8%8E%E5%85%A8%E8%A7%92%E8%89%B2%E6%BC%94%E7%BB%83/" class="series-link">Jira 跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练</a>
+                        
+                    </li>
+                    
+                </ol>
+            </details>
+            
+
+            
+            
+            
+                
+                
+            
+            <div class="article-body">
+                
+<style>
+.pm-diagram {
+  border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+  margin: 22px 0; background: var(--bg-2);
+}
+.pm-diagram-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--text-2);
+}
+.pm-zoom-btn {
+  border: 1px solid var(--border-hover); background: var(--surface); color: var(--heading);
+  border-radius: 8px; padding: 4px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.pm-zoom-btn:hover { border-color: var(--accent); color: var(--accent); }
+.pm-diagram-scroll { overflow-x: auto; padding: 16px; background: #f8fafc; }
+.pm-diagram-scroll svg { display: block; margin: 0 auto; min-width: 960px; width: 100%; height: auto; }
+.pm-cap { padding: 10px 16px; font-size: 12.5px; color: var(--text-2); border-top: 1px solid var(--border); text-align: center; }
+.pm-callout {
+  border-radius: 12px; padding: 16px 18px; margin: 20px 0; font-size: 0.94em; line-height: 1.8;
+  border: 1px solid var(--border); background: var(--bg-2); color: var(--text);
+}
+.pm-callout.is-blue { border-left: 4px solid var(--sem-blue); }
+.pm-callout.is-red { border-left: 4px solid var(--sem-red); }
+.pm-callout.is-green { border-left: 4px solid var(--sem-green); }
+.pm-step-list { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 18px 0; }
+.pm-card {
+  border: 1px solid var(--border); border-left: 4px solid var(--sem-blue);
+  border-radius: 12px; padding: 14px 18px; background: var(--bg-2);
+  font-size: 14px; line-height: 1.7; color: var(--text-2);
+}
+.pm-card.is-dev { border-left-color: var(--sem-green); }
+.pm-card.is-mgr { border-left-color: var(--sem-amber); }
+.pm-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--heading); }
+.pm-lightbox {
+  position: fixed; inset: 0; z-index: 9999; background: rgba(10, 14, 26, 0.86);
+  display: flex; flex-direction: column; padding: 20px; backdrop-filter: blur(4px);
+}
+.pm-lightbox-head { display: flex; justify-content: space-between; align-items: center; color: #e2e8f0; margin-bottom: 12px; font-size: 14px; }
+.pm-lightbox-body { flex: 1; overflow: auto; background: #f8fafc; border-radius: 12px; padding: 20px; }
+.pm-lightbox-body svg { display: block; margin: 0 auto; min-width: 1140px; width: 100%; height: auto; }
+</style>
+
+<h2 id="1-多仓库协作的痛点与两层版本原则">1. 多仓库协作的痛点与「两层版本」原则</h2>
+
+<p>当一个智慧酒店业务需求（例如「客房预订与实时房态重构」）同时涉及 2 个前端仓库 + 2 个后端微服务时，团队常遇到两个顽疾：一是<strong>分支和 Commit 关联混乱</strong>（有人填 Story Key、有人填 Sub-task Key、有人压根不填），二是<strong>封版后仍有人偷偷合代码</strong>导致线上与测试版本不一致。</p>
+
+<p>解决多仓库发版混乱的第一步，是彻底分清两层「版本」概念：</p>
+
+<div class="pm-callout is-blue">
+  <strong>第一层 · 业务上线窗口（由 Jira Story 的 Fix Version 管理）</strong><br>
+  例如 <code>V1.0（2026-12-15 发布窗口）</code>，它只管一件事——<strong>哪几个仓库这一批一起冻结、一起上线</strong>。<br><br>
+  <strong>第二层 · 仓库独立制品版本（由 Git Tag / CI-CD 管理）</strong><br>
+  2 个前端 + 2 个后端<strong>各自保持独立的 Git 仓库与独立语义化版本号</strong>（如 <code>hotel-admin-web v2.3.1</code>、<code>guest-miniapp v1.8.0</code>、<code>room-booking-svc v4.1.2</code>、<code>billing-settle-svc v3.0.5</code>），绝不强行统一代码版本号！
+</div>
+
+<h2 id="2-为什么坚持单-key-绑定-story而不是-sub-task-或双-key">2. 为什么坚持单 Key 绑定 Story，而不是 Sub-task 或双 Key</h2>
+
+<p>在 Git 与 Jira 的关联策略上，实践证明<strong>「单 Key 绑定 Story」</strong>是兼顾研发体验、多仓库协同与代码冻结门禁的最优解：</p>
+
+<ul>
+  <li><strong>Sub-task 没有「待发版」冻结状态</strong>：代码冻结是按发布批次（Story）进行的；若按 Sub-task 建分支，多人多仓库会迅速碎片化打架，发版前极难统一封版。</li>
+  <li><strong>无需填「双 Key」增加心智负担</strong>：Git Commit 天然携带「提交人邮箱 + 仓库名 + 时间戳」，本身就能精准追溯到具体研发人员，没必要要求每条 Commit 同时写 Story Key 和 Sub-task Key。</li>
+  <li><strong>误填 Sub-task Key 自动防呆</strong>：服务端 Pre-receive Hook 检测到 Sub-task Key 时，自动反查其父 Story Key 并友好提示改填 Story Key；若父 Story 已冻结，照样直接拦截。</li>
+  <li><strong>线上独立 Bug 修复例外</strong>：Story 关闭封账后的独立缺陷修复（如 <code>MEM-901</code>），直接关联 Bug Key 拉热修分支 <code>hotfix/MEM-901</code>，不回溯污染历史 Story 分支。</li>
+</ul>
+
+<h2 id="3-多仓库单-key-关联与待发版冻码全景">3. 多仓库单 Key 关联与待发版冻码全景</h2>
+
+<h3 id="31-4-仓库单-key-绑定与-pre-receive-hook-架构">3.1 4 仓库单 Key 绑定与 Pre-receive Hook 架构</h3>
+
+<div class="pm-diagram">
+  <div class="pm-diagram-bar">
+    <span>📐 Git 单 Key 门禁全景图 · 支持左右滑动或点击「全屏放大」</span>
+    <button type="button" class="pm-zoom-btn" onclick="pmZoomDiagram(this)">🔍 全屏放大</button>
+  </div>
+  <div class="pm-diagram-scroll">
+    <svg viewBox="0 0 1160 325" xmlns="http://www.w3.org/2000/svg" aria-label="Git与Jira单Key强关联图">
+      <defs>
+        <marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/></marker>
+        <marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+      </defs>
+      <rect width="1160" height="325" fill="#f8fafc"/>
+
+      <rect x="16" y="18" width="246" height="142" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="139" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Story：HMS-101</text>
+      <text x="139" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Fix Version：V1.0</text>
+      <text x="139" y="84" text-anchor="middle" font-size="11" fill="#15803d">7.待开发~9.待测试 → 允许提交</text>
+      <text x="139" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">11.待发版/12.关闭 → Hook 拦截</text>
+      <rect x="28" y="118" width="222" height="30" rx="5" fill="#dbeafe"/>
+      <text x="139" y="137" text-anchor="middle" font-size="10.5" fill="#1e3a8a">研发在 Sub-task 记工时 · Git 认本 Key</text>
+
+      <rect x="16" y="180" width="246" height="124" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+      <text x="139" y="204" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">拆分 Story：HMS-102</text>
+      <text x="139" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">Fix Version：V2.0（延期）</text>
+      <text x="139" y="246" text-anchor="middle" font-size="11" fill="#475569">不同批上线，拆出同级新 Story！</text>
+      <text x="139" y="266" text-anchor="middle" font-size="11" fill="#15803d">独立分支 · 与 V1 冻结互不阻塞</text>
+      <text x="139" y="288" text-anchor="middle" font-size="10.2" fill="#92400e">对应 Sub-task 同步「更改父级」</text>
+
+      <rect x="312" y="14" width="466" height="150" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+      <text x="545" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">同批 V1.0 上线：2 前端 + 1 后端（各自独立仓库与 Tag，共用单 Key）</text>
+      <rect x="326" y="46" width="438" height="26" rx="5" fill="#dbeafe"/>
+      <text x="336" y="63" font-size="10.5" font-family="monospace" fill="#1e3a8a">前端1 hotel-admin-web  (v2.3.1) → feature/HMS-101 | [HMS-101]</text>
+      <rect x="326" y="78" width="438" height="26" rx="5" fill="#dbeafe"/>
+      <text x="336" y="95" font-size="10.5" font-family="monospace" fill="#1e3a8a">前端2 guest-miniapp    (v1.8.0) → feature/HMS-101 | [HMS-101]</text>
+      <rect x="326" y="110" width="438" height="26" rx="5" fill="#dcfce7"/>
+      <text x="336" y="127" font-size="10.5" font-family="monospace" fill="#14532d">后端1 room-booking-svc (v4.1.2) → feature/HMS-101 | [HMS-101]</text>
+      <text x="545" y="154" text-anchor="middle" font-size="10.5" fill="#475569">同仓多人并行：各自拉 feature/HMS-101-姓名 → MR 合回 feature/HMS-101</text>
+
+      <rect x="312" y="180" width="466" height="124" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+      <text x="545" y="202" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">延期至 V2.0：后端 2 账务结算仓迁移（不阻塞 V1 封版）</text>
+      <rect x="326" y="214" width="438" height="28" rx="5" fill="#fef3c7"/>
+      <text x="336" y="232" font-size="10.5" font-family="monospace" fill="#92400e">后端2 billing-settle-svc(v3.0.5) → feature/HMS-102 | [HMS-102]</text>
+      <text x="545" y="264" text-anchor="middle" font-size="11" fill="#475569">1. 代码从 V1 分支剥离至 feature/HMS-102，Commit 改用 [HMS-102]</text>
+      <text x="545" y="286" text-anchor="middle" font-size="11" fill="#475569">2. Jira 中将后端 2 开发子工单「更改父级」至 HMS-102，工时整体迁走</text>
+
+      <line x1="262" y1="88" x2="309" y2="88" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ga)"/>
+      <line x1="262" y1="242" x2="309" y2="242" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ga)"/>
+
+      <rect x="826" y="18" width="318" height="286" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+      <text x="985" y="44" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">Git Pre-receive Hook 单 Key 门禁</text>
+
+      <rect x="842" y="58" width="286" height="54" rx="6" fill="#fff" stroke="#fecaca"/>
+      <text x="985" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">1. 坚持单 Key（零心智负担）</text>
+      <text x="985" y="94" text-anchor="middle" font-size="10.5" fill="#475569">Commit 只填 1 个 Story Key</text>
+      <text x="985" y="107" text-anchor="middle" font-size="10" fill="#64748b">靠 Git 提交人+仓库名自动追溯到具体研发</text>
+
+      <rect x="842" y="122" width="286" height="54" rx="6" fill="#fff" stroke="#fecaca"/>
+      <text x="985" y="141" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">2. 误填子工单 Key 自动防呆</text>
+      <text x="985" y="158" text-anchor="middle" font-size="10.5" fill="#b45309">自动识别父级并提示改填 Story Key</text>
+      <text x="985" y="171" text-anchor="middle" font-size="10" fill="#b91c1c">若父单已冻结，照样直接拒绝提交</text>
+
+      <rect x="842" y="186" width="286" height="48" rx="6" fill="#fff" stroke="#fecaca"/>
+      <text x="985" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">3. 实时查 Jira 状态一键冻结</text>
+      <text x="985" y="222" text-anchor="middle" font-size="10.5" fill="#b91c1c">处于「11.待发版 / 12.关闭」→ 全仓库拦截</text>
+
+      <rect x="842" y="244" width="286" height="46" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+      <text x="985" y="263" text-anchor="middle" font-size="10.8" font-weight="700" fill="#78350f">过渡期：分支保护 + MR 人工核对 Jira 状态</text>
+      <text x="985" y="280" text-anchor="middle" font-size="10.5" fill="#78350f">目标态：最小权限只读 PAT + Hook 硬控</text>
+
+      <line x1="778" y1="88" x2="823" y2="120" stroke="#dc2626" stroke-width="2" marker-end="url(#ra)"/>
+      <line x1="778" y1="242" x2="823" y2="205" stroke="#dc2626" stroke-width="2" marker-end="url(#ra)"/>
+    </svg>
+  </div>
+  <div class="pm-cap">图 1：智慧酒店系统 2 前端 + 2 后端（4 仓库 / 4 制品版本）单 Key 绑定与待发版冻结闭环</div>
+</div>
+
+<h3 id="32-研发日常操作三步曲">3.2 研发日常操作三步曲</h3>
+
+<div class="pm-step-list">
+  <div class="pm-card is-dev">
+    <h4>👨‍💻 第 1 步 · 在 Jira 管好自己的开发子工单</h4>
+    认领本人「开发子工单」、填写个人初始预估、每日登记耗费工时（单次 ≤ 4~6h、描述 ≥ 40 字），开发完成后关闭本人子工单。
+  </div>
+  <div class="pm-card">
+    <h4>🌿 第 2 步 · 在 Git 统一使用 Story 单 Key</h4>
+    各前后端仓库统一拉 <code>feature/HMS-101</code>，Commit 只写 <code>[HMS-101]</code>；同仓多人并行时先拉个人分支 <code>feature/HMS-101-姓名</code>，再通过 MR 合回特性分支。
+  </div>
+  <div class="pm-card is-mgr">
+    <h4>🔄 第 3 步 · 延期拆版与撤包按规解冻</h4>
+    定版前延期将代码切至新拆出的 Story 分支 <code>feature/HMS-102</code> 并把对应 Sub-task「更改父级」；若在<code>待发版</code>撤包，等运维点击<code>发版回退</code>并由管理组退回开发后自动解冻，再推送修复代码。
+  </div>
+</div>
+
+<h2 id="4-pre-receive-hook-五步校验与分阶段推广">4. Pre-receive Hook 五步校验与分阶段推广</h2>
+
+<h3 id="41-服务端五步校验流水线">4.1 服务端五步校验流水线</h3>
+
+<p>在 GitLab / Gitea / Bitbucket 服务端部署 Pre-receive Hook 时，按以下 5 步依次校验（对 Jira 状态查询可加 3~5 秒短缓存以控制 API 负载）：</p>
+
+<ol>
+  <li><strong>解析 Commit Message</strong>：提取形如 <code>[HMS-101]</code> 的 Issue Key（纯 Merge Commit 或发版机器人账号按白名单豁免）。</li>
+  <li><strong>Issue Type 防呆检查</strong>：通过只读 PAT 查询 Jira Issue Type；若误填为 Sub-task Key，自动反查所属 Story Key 并提示「请改填 Story Key <code>HMS-101</code>」；若为线上 Bug Key 则按 Bug Workflow 状态放行。</li>
+  <li><strong>冻结态一票否决</strong>：检查 Story 当前状态；只要处于<code>11.待发版</code>或<code>12.关闭</code>，立即拦截并提示「该需求已进入发版冻结/封账状态，如需修改请走运维发版回退流程」。</li>
+  <li><strong>提交人 Sub-task 归属核查</strong>：按 Git 提交人邮箱核查该 Story 下是否存在<code>Assignee = 提交人</code>的开发 Sub-task，防止「写了代码却没建单、漏录 Worklog」。</li>
+  <li><strong>放行并记录审计日志</strong>：全部通过后允许推送，将 Commit 与 Jira Issue 自动关联，形成「需求 → 代码 → 发布」完整追溯链。</li>
+</ol>
+
+<h3 id="42-从软控到硬控的三阶段推广路线">4.2 从软控到硬控的三阶段推广路线</h3>
+
+<ul>
+  <li><strong>阶段一 · 软控试运行（2 周）</strong>：仅校验 Commit 格式并输出告警、写入异常看板，不阻断研发日常提交，让团队先养成写单 Key 的习惯。</li>
+  <li><strong>阶段二 · 冻码硬控</strong>：对<code>11.待发版 / 12.关闭</code>启用强制拦截，守住生产封版底线。</li>
+  <li><strong>阶段三 · 全量闭环</strong>：启用「无开发子工单拦截」，彻底打通代码提交与工时台账。</li>
+</ul>
+
+<h2 id="5-两个高频边界问题的标准解法">5. 两个高频边界问题的标准解法</h2>
+
+<h3 id="51-提交人在-story-下没有开发-sub-task-怎么办">5.1 提交人在 Story 下没有开发 Sub-task 怎么办？</h3>
+
+<div class="pm-callout is-red">
+  Hook 按提交人邮箱自动核查 <code>HMS-101</code> 下是否存在<code>Assignee = 提交人</code>的开发 Sub-task：<strong>硬控期直接拦截</strong>并提示「请先建/认领开发 Sub-task 再提码」（彻底防黑工/漏 Worklog）；<strong>软控过渡期</strong>放行并进入异常清单督办补单（纯 Merge Commit 可豁免）。
+</div>
+
+<h3 id="52-同一人在-story-下有多个开发-sub-task-怎么对应">5.2 同一人在 Story 下有多个开发 Sub-task 怎么对应？</h3>
+
+<div class="pm-callout is-green">
+  <strong>完全不冲突！</strong>Hook 只要校验该人在 <code>HMS-101</code> 下 <strong>≥ 1 个开发 Sub-task</strong>且 Story 未冻结即放行；无需把每笔 Commit 硬拆到具体 Sub-task，Worklog 由本人在 Jira 各 Sub-task 分别登记并 100% 自动汇总回 Story（最佳实践建议：同 Story 一人一仓库只建 1 个开发 Sub-task）。
+</div>
+
+<h2 id="6-本篇小结与官方参考资料">6. 本篇小结与官方参考资料</h2>
+
+<div class="pm-callout is-green">
+  <strong>小结：</strong>分清「业务上线窗口（Fix Version）」与「仓库制品版本（Git Tag）」，坚持「单 Key 绑定 Story + Pre-receive Hook 分阶段硬控」，就能在零心智负担的前提下管住多仓库发版与代码冻结。<br>
+  <strong>下篇预告：</strong>前四篇讲完了对象、流程、审计与 Git 门禁，第 5 篇《Jira 跨项目研发闭环实战沙盘》将把全部规则放进 1 个 Epic × 3 个 Story 的全真场景里，一次性跑通正向、异常与反例拦截！
+</div>
+
+<h3 id="参考资料atlassian-amp-git-官方文档">参考资料（Atlassian &amp; Git 官方文档）</h3>
+<ul>
+  <li><a href="https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/" target="_blank" rel="noopener">Reference issues in your development work — Atlassian Support</a>（在分支、Commit 与 PR/MR 中关联 Jira Issue Key 官方规范）</li>
+  <li><a href="https://support.atlassian.com/jira-software-cloud/docs/process-issues-with-smart-commits/" target="_blank" rel="noopener">Process issues with Smart Commits — Atlassian Support</a>（Jira Smart Commits 语法与限制）</li>
+  <li><a href="https://support.atlassian.com/jira-software-cloud/docs/enable-releases-and-versions/" target="_blank" rel="noopener">Enable releases and versions — Atlassian Support</a>（Jira Fix Version / Release 版本窗口管理）</li>
+  <li><a href="https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks" target="_blank" rel="noopener">Customizing Git — Git Hooks (Server-Side pre-receive)</a>（Git 官方服务端 Pre-receive Hook 门禁机制）</li>
+</ul>
+
+<script>
+function pmZoomDiagram(btn) {
+  var wrap = btn.closest('.pm-diagram');
+  var svg = wrap && wrap.querySelector('svg');
+  if (!svg) return;
+  var box = document.createElement('div');
+  box.className = 'pm-lightbox';
+  box.innerHTML = '<div class="pm-lightbox-head"><span>全屏预览（按 Esc 或点击关闭）</span><button type="button" class="pm-zoom-btn">✕ 关闭</button></div><div class="pm-lightbox-body"></div>';
+  box.querySelector('.pm-lightbox-body').appendChild(svg.cloneNode(true));
+  function close() { box.remove(); document.removeEventListener('keydown', onKey); }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  box.querySelector('.pm-zoom-btn').onclick = close;
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(box);
+}
+</script>
+
+            </div>
+
+            
+            <div class="article-tags">
+                <span class="article-tags-label" data-i18n="post_tags_label">标签</span>
+                
+                <a href="../../../../../../tag/Git/" class="article-tag-pill">#Git</a>
+                
+                <a href="../../../../../../tag/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/" class="article-tag-pill">#项目管理</a>
+                
+                <a href="../../../../../../tag/Jira/" class="article-tag-pill">#Jira</a>
+                
+                <a href="../../../../../../tag/%E7%A0%94%E5%8F%91%E6%95%88%E8%83%BD/" class="article-tag-pill">#研发效能</a>
+                
+            </div>
+            
+
+            
+            
+            <section class="related-posts">
+                <div class="related-heading">
+                    <span class="eyebrow">NEXT / KEEP READING</span>
+                    <h2 class="related-title" data-i18n="post_related_title">相关阅读</h2>
+                </div>
+                <div class="related-grid">
+                    
+                    <a href="../../../../../../pages/4cbc21/" class="related-card">
+                        <div class="related-meta">
+                            <span><span data-zh="代码管理" data-en="Version Control">代码管理</span></span>
+                            <span><time datetime="2020-11-18">2020-11-18</time> · 5m</span>
+                        </div>
+                        <div class="related-card-title">Git命令思维导图</div>
+                    </a>
+                    
+                    <a href="../../../../../../pages/8292d8/" class="related-card">
+                        <div class="related-meta">
+                            <span><span data-zh="代码管理" data-en="Version Control">代码管理</span></span>
+                            <span><time datetime="2020-11-18">2020-11-18</time> · 7m</span>
+                        </div>
+                        <div class="related-card-title">常用Git命令清单</div>
+                    </a>
+                    
+                    <a href="../../../../../../pages/c10281/" class="related-card">
+                        <div class="related-meta">
+                            <span><span data-zh="代码管理" data-en="Version Control">代码管理</span></span>
+                            <span><time datetime="2020-11-18">2020-11-18</time> · 5m</span>
+                        </div>
+                        <div class="related-card-title">Git变基合并</div>
+                    </a>
+                    
+                </div>
+            </section>
+            
+
+            
+            
+            <div class="article-nav">
+                
+                <a href="../03.Jira%E5%B7%A5%E6%97%B6%E6%B1%87%E6%80%BB%E7%AE%97%E6%B3%95%E3%80%81%E8%B4%A2%E5%8A%A1%E7%A7%91%E7%9B%AE%E9%9A%94%E7%A6%BB%E4%B8%8E%E9%98%B2%E7%AF%A1%E6%94%B9%E5%AE%A1%E8%AE%A1%E4%BD%93%E7%B3%BB/" class="nav-card">
+                    <div class="nav-label" data-i18n="post_series_prev_label">← 系列上一篇</div>
+                    <div class="nav-title">Jira 工时汇总算法、财务科目隔离与防篡改审计体系</div>
+                </a>
+                
+                
+                <a href="../05.Jira%E8%B7%A8%E9%A1%B9%E7%9B%AE%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF%E5%AE%9E%E6%88%98%E6%B2%99%E7%9B%98%EF%BC%9A%E6%8B%86%E7%89%88%E3%80%81%E9%87%8D%E5%BC%80%E3%80%81%E5%AE%89%E5%85%A8%E9%97%A8%E7%A6%81%E4%B8%8E%E5%85%A8%E8%A7%92%E8%89%B2%E6%BC%94%E7%BB%83/" class="nav-card nav-next">
+                    <div class="nav-label" data-i18n="post_series_next_label">系列下一篇 →</div>
+                    <div class="nav-title">Jira 跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练</div>
+                </a>
+                
+            </div>
+            
+        </div>
+
+        
+        
+            
+            
+        
+        
+        <aside class="toc">
+            <div class="toc-header" id="dyl-toc-header">
+                <div class="toc-label">// <span data-i18n="post_toc_label">本页目录</span></div>
+                <div class="toc-header-actions">
+                    <span class="toc-progress" id="dyl-toc-progress" data-read-mins="8" aria-hidden="true">0%</span>
+                    <button type="button" class="toc-toggle" id="dyl-toc-toggle" aria-expanded="true" aria-controls="dyl-toc-list" data-i18n-aria-label="toc_toggle" aria-label="展开或收起目录">&#9660;</button>
+                </div>
+            </div>
+            <div class="toc-list" id="dyl-toc-list">
+                
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#1-多仓库协作的痛点与两层版本原则" class="toc-item" data-toc-group="1">1. 多仓库协作的痛点与「两层版本」原则</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#2-为什么坚持单-key-绑定-story而不是-sub-task-或双-key" class="toc-item" data-toc-group="2">2. 为什么坚持单 Key 绑定 Story，而不是 Sub-task 或双 Key</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#3-多仓库单-key-关联与待发版冻码全景" class="toc-item" data-toc-group="3">3. 多仓库单 Key 关联与待发版冻码全景</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#31-4-仓库单-key-绑定与-pre-receive-hook-架构" class="toc-item toc-item--sub" data-toc-group="3">3.1 4 仓库单 Key 绑定与 Pre-receive Hook 架构</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#32-研发日常操作三步曲" class="toc-item toc-item--sub" data-toc-group="3">3.2 研发日常操作三步曲</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#4-pre-receive-hook-五步校验与分阶段推广" class="toc-item" data-toc-group="4">4. Pre-receive Hook 五步校验与分阶段推广</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#41-服务端五步校验流水线" class="toc-item toc-item--sub" data-toc-group="4">4.1 服务端五步校验流水线</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#42-从软控到硬控的三阶段推广路线" class="toc-item toc-item--sub" data-toc-group="4">4.2 从软控到硬控的三阶段推广路线</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#5-两个高频边界问题的标准解法" class="toc-item" data-toc-group="5">5. 两个高频边界问题的标准解法</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#51-提交人在-story-下没有开发-sub-task-怎么办" class="toc-item toc-item--sub" data-toc-group="5">5.1 提交人在 Story 下没有开发 Sub-task 怎么办？</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#52-同一人在-story-下有多个开发-sub-task-怎么对应" class="toc-item toc-item--sub" data-toc-group="5">5.2 同一人在 Story 下有多个开发 Sub-task 怎么对应？</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#6-本篇小结与官方参考资料" class="toc-item" data-toc-group="6">6. 本篇小结与官方参考资料</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#参考资料atlassian-amp-git-官方文档" class="toc-item toc-item--sub" data-toc-group="6">参考资料（Atlassian &amp; Git 官方文档）</a>
+                
+            </div>
+            <div class="toc-font-bar" role="group" data-i18n-aria-label="reader_font_label" aria-label="字号">
+                <span class="toc-font-label" data-i18n="reader_font_label">字号</span>
+                <div class="toc-font-btns">
+                    <button type="button" class="toc-font-btn" data-font-choice="sm" aria-pressed="false" data-i18n-aria-label="reader_font_sm" aria-label="偏小字号">A-</button>
+                    <button type="button" class="toc-font-btn active" data-font-choice="md" aria-pressed="true" data-i18n-aria-label="reader_font_md" aria-label="标准字号">A</button>
+                    <button type="button" class="toc-font-btn" data-font-choice="lg" aria-pressed="false" data-i18n-aria-label="reader_font_lg" aria-label="偏大字号">A+</button>
+                </div>
+            </div>
+        </aside>
+        
+    </div>
+</article>
+</main>
+    
+        
+<div id="dyl-search-overlay" class="search-overlay" aria-hidden="true">
+    <div class="search-modal" role="dialog" aria-modal="true" data-i18n-aria-label="search" aria-label="搜索">
+        <div class="search-header">
+            <input type="search" id="dyl-search-input" class="search-input" placeholder="搜索标题、标签或正文…" data-i18n-placeholder="search_placeholder" data-i18n-aria-label="search" autocomplete="off" aria-label="搜索">
+            <span class="search-hint" data-i18n="search_shortcut">输入关键词搜索，按 Esc 关闭</span>
+            <button type="button" id="dyl-search-close" class="search-close" data-i18n-aria-label="search_close" aria-label="关闭搜索">×</button>
+        </div>
+        <div id="dyl-search-results" class="search-results">
+            <div class="search-empty" data-i18n="search_shortcut">输入关键词搜索，按 Esc 关闭</div>
+        </div>
+        <div class="search-footer">
+            <span class="search-footer-keys">
+                <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="search_footer_nav">移动</span></span>
+                <span><kbd>↵</kbd> <span data-i18n="search_footer_open">打开</span></span>
+                <span><kbd>#</kbd> <span data-i18n="search_footer_headings">本页章节</span></span>
+            </span>
+            <span class="search-footer-hint" data-i18n="search_hint">Esc 关闭</span>
+        </div>
+    </div>
+</div>
+
+
+    
+    <div class="polelight-fish" id="dyl-bigfish" data-state="idle" data-fish-msgs="摸摸鱼头，代码零 Bug ✦|按 ⌘K 可秒搜全站与本页章节|咕噜… 架构灵感冒泡中！" data-fish-progress="已读 {pct}，继续加油 ✦" data-fish-done="整篇读完啦，点赞 ✨">
+    <div class="fish-bubble" id="dyl-fish-bubble" role="status" aria-live="polite" hidden></div>
+    <button type="button" class="fish-body-btn" id="dyl-fish-btn" data-i18n-aria-label="fish_label" aria-label="极光大肥鱼">
+        <img class="fish-sprite fish-sprite--idle" src="../../../../../../image/bigfish/idle.webp" alt="" width="112" height="94" loading="lazy" decoding="async" draggable="false">
+        <img class="fish-sprite fish-sprite--pat" src="../../../../../../image/bigfish/pat.webp" alt="" width="112" height="94" loading="lazy" decoding="async" draggable="false">
+        <img class="fish-sprite fish-sprite--drag" src="../../../../../../image/bigfish/drag.webp" alt="" width="112" height="94" loading="lazy" decoding="async" draggable="false">
+    </button>
+    <button type="button" class="fish-hide-btn" id="dyl-fish-hide" data-i18n-aria-label="fish_hide" aria-label="让大肥鱼打盹" title="让大肥鱼打盹">×</button>
+    <button type="button" class="fish-wake-pill" id="dyl-fish-wake" data-i18n-aria-label="fish_wake" aria-label="唤醒大肥鱼" hidden>
+        <span class="fish-wake-dot" aria-hidden="true"></span>
+        <img class="fish-wake-icon" src="../../../../../../image/bigfish/idle.webp" alt="" width="20" height="17" loading="lazy" decoding="async">
+    </button>
+</div>
+
+    <footer class="site-footer">
+    <div class="footer-row">
+        <div class="footer-brand">
+            <div class="footer-logo">DYL521</div>
+            <div class="footer-tagline" data-i18n="footer_tagline">简单地活着，肆意而又精彩。</div>
+        </div>
+        <div class="footer-social">
+            <a href="https://github.com/DYL521" target="_blank" rel="noopener">github</a>
+            
+            <a href="../../../../../../atom.xml">rss</a>
+            <a href="../../../../../../sitemap.xml">sitemap</a>
+            
+            <button type="button" class="footer-shortcuts-btn" data-open-shortcuts data-i18n-aria-label="shortcuts_title" aria-label="键盘快捷键" title="?">?</button>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        
+        
+        <span data-site-posts="250" data-site-tags="176" data-site-year="2020"><span class="status-dot">●</span> <span data-i18n="footer_stats">250 篇文章 · 176 标签 · 自 2020</span></span>
+        <span data-i18n="footer_copyright">© 2020–2026 DYL521 · built with hexo · Polelight</span>
+    </div>
+</footer>
+
+    <script>window.DYL_SEARCH = { url: "../../../../../../search.json?v=e06513849f22" }; window.DYL_I18N = { url: "../../../../../../i18n.json?v=03fce8646f0b" };</script>
+    
+    <script src="/js/polelight.js?v=794c0f2b11af" defer></script>
+</body>
+</html>

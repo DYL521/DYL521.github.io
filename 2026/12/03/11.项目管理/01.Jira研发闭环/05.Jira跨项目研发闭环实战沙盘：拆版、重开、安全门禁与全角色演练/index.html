@@ -1,0 +1,1042 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="origin">
+    
+    <meta name="description" content="以智慧酒店集团统一运营平台升级（1 Epic × 3 跨项目 Story）为例，跑通四类标准 Sub-task（开发/测试/安全/专项运维）、批次发布单与 Bug 分治的端到端实战沙盘。">
+    <meta property="og:site_name" content="DYL521">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Jira 跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练 - DYL521">
+    <meta property="og:description" content="以智慧酒店集团统一运营平台升级（1 Epic × 3 跨项目 Story）为例，跑通四类标准 Sub-task（开发/测试/安全/专项运维）、批次发布单与 Bug 分治的端到端实战沙盘。">
+    <meta property="og:url" content="https://dyl521.github.io/2026/12/03/11.%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/01.Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/05.Jira%E8%B7%A8%E9%A1%B9%E7%9B%AE%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF%E5%AE%9E%E6%88%98%E6%B2%99%E7%9B%98%EF%BC%9A%E6%8B%86%E7%89%88%E3%80%81%E9%87%8D%E5%BC%80%E3%80%81%E5%AE%89%E5%85%A8%E9%97%A8%E7%A6%81%E4%B8%8E%E5%85%A8%E8%A7%92%E8%89%B2%E6%BC%94%E7%BB%83/">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:image" content="https://dyl521.github.io/image/og-default.png?v=9c14b871d638">
+    <meta property="og:image:alt" content="Jira 跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练 - DYL521">
+    
+    <meta property="article:published_time" content="2026-12-03T06:40:00.000Z">
+    <meta property="article:modified_time" content="2026-12-03T07:22:30.000Z">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jira 跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练 - DYL521">
+    <meta name="twitter:description" content="以智慧酒店集团统一运营平台升级（1 Epic × 3 跨项目 Story）为例，跑通四类标准 Sub-task（开发/测试/安全/专项运维）、批次发布单与 Bug 分治的端到端实战沙盘。">
+    <meta name="twitter:image" content="https://dyl521.github.io/image/og-default.png?v=9c14b871d638">
+    <link rel="canonical" href="https://dyl521.github.io/2026/12/03/11.%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/01.Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/05.Jira%E8%B7%A8%E9%A1%B9%E7%9B%AE%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF%E5%AE%9E%E6%88%98%E6%B2%99%E7%9B%98%EF%BC%9A%E6%8B%86%E7%89%88%E3%80%81%E9%87%8D%E5%BC%80%E3%80%81%E5%AE%89%E5%85%A8%E9%97%A8%E7%A6%81%E4%B8%8E%E5%85%A8%E8%A7%92%E8%89%B2%E6%BC%94%E7%BB%83/">
+    
+    <meta name="theme-color" id="dyl-theme-color" content="#10131e">
+    <link rel="manifest" href="../../../../../../site.webmanifest">
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Jira 跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练","description":"以智慧酒店集团统一运营平台升级（1 Epic × 3 跨项目 Story）为例，跑通四类标准 Sub-task（开发/测试/安全/专项运维）、批次发布单与 Bug 分治的端到端实战沙盘。","image":"https://dyl521.github.io/image/og-default.png?v=9c14b871d638","datePublished":"2026-12-03T06:40:00.000Z","dateModified":"2026-12-03T07:22:30.000Z","author":{"@type":"Person","name":"DYL521"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dyl521.github.io/2026/12/03/11.%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/01.Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/05.Jira%E8%B7%A8%E9%A1%B9%E7%9B%AE%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF%E5%AE%9E%E6%88%98%E6%B2%99%E7%9B%98%EF%BC%9A%E6%8B%86%E7%89%88%E3%80%81%E9%87%8D%E5%BC%80%E3%80%81%E5%AE%89%E5%85%A8%E9%97%A8%E7%A6%81%E4%B8%8E%E5%85%A8%E8%A7%92%E8%89%B2%E6%BC%94%E7%BB%83/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DYL521","item":"https://dyl521.github.io/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://dyl521.github.io/posts/"},{"@type":"ListItem","position":3,"name":"项目管理","item":"https://dyl521.github.io/categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/"},{"@type":"ListItem","position":4,"name":"Jira研发闭环","item":"https://dyl521.github.io/categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/"},{"@type":"ListItem","position":5,"name":"Jira 跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练","item":"https://dyl521.github.io/2026/12/03/11.%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/01.Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/05.Jira%E8%B7%A8%E9%A1%B9%E7%9B%AE%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF%E5%AE%9E%E6%88%98%E6%B2%99%E7%9B%98%EF%BC%9A%E6%8B%86%E7%89%88%E3%80%81%E9%87%8D%E5%BC%80%E3%80%81%E5%AE%89%E5%85%A8%E9%97%A8%E7%A6%81%E4%B8%8E%E5%85%A8%E8%A7%92%E8%89%B2%E6%BC%94%E7%BB%83/"}]}]}</script>
+    
+    <script>
+    (function () {
+        var THEME_KEY = 'dyl_site_theme';
+        var theme;
+        try { theme = localStorage.getItem(THEME_KEY); } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light') {
+            // 未手动选择过：跟随系统；拿不到系统偏好时默认暗色
+            theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        var tc = document.getElementById('dyl-theme-color');
+        if (tc) tc.setAttribute('content', theme === 'light' ? '#f6f8fc' : '#10131e');
+        var lang;
+        try { lang = localStorage.getItem('dyl_site_lang'); } catch (e) {}
+        if (lang === 'en') {
+            document.documentElement.lang = 'en';
+            document.documentElement.setAttribute('data-i18n-pending', 'true');
+        }
+        var fontPref;
+        try { fontPref = localStorage.getItem('dyl_reader_font'); } catch (e) {}
+        if (fontPref === 'sm' || fontPref === 'md' || fontPref === 'lg') {
+            document.documentElement.setAttribute('data-font-size', fontPref);
+        }
+    })();
+    </script>
+    <title>Jira 跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练 - DYL521</title>
+    <link rel="shortcut icon" href="/image/mark.svg?v=e916ea0f132d">
+    <link rel="alternate" type="application/atom+xml" title="DYL521" href="../../../../../../atom.xml">
+    
+    <link rel="stylesheet" href="/css/polelight.css?v=57f4e1e48b64">
+    
+    <link rel="stylesheet" href="/css/prism-polelight.css?v=ed376e76414a">
+    
+    
+    <script type="application/json" id="site-i18n">
+    {"zh":{"zoom_out":"缩小","zoom_reset":"重置缩放","zoom_in":"放大","diagram_toggle":"切换图表与源码","search_recent_title":"最近搜索","search_recent_clear":"清空","search_quick_title":"快捷跳转","search_actions_title":"快捷操作","search_no_results":"没有找到相关文章","search_hits_count":"找到 {count} 篇相关文章","search_section_headings":"本页章节跳转","search_loading":"检索中…","search_index_missing":"搜索暂不可用，请通过文章列表浏览。","uncategorized":"未分类","posts_filter_empty":"没有匹配的文章","about_repos_no_desc":"暂无描述","about_repos_error":"项目暂时无法加载，前往 GitHub 查看。","back_to_top":"回到顶部","lightbox_close":"关闭图片预览","lightbox_download":"下载","media_image_label":"图片","media_image_broken":"图片暂不可用","heading_copy_link":"复制章节链接","heading_link_copied":"已复制链接","toc_open_drawer":"打开目录","post_toc_label":"本页目录","toc_close_drawer":"关闭目录","shortcuts_title":"键盘快捷键","shortcuts_search":"打开全局命令面板","shortcuts_toc":"折叠 / 展开文章目录","shortcuts_lightbox":"灯箱缩放 / 重置","shortcuts_close":"关闭当前弹窗或抽屉","shortcuts_help":"显示本快捷键面板","search_close":"关闭搜索","reading_resume_label":"上次读到 {pct}%","reading_resume_close":"关闭提示","code_wrap_toggle":"切换代码自动换行","diagram_copy":"复制图表源码","code_copy":"复制代码","diagram_view":"图表","diagram_source":"源码","diagram_expand":"展开","diagram_collapse":"折叠","diagram_compact_height":"限高视图","diagram_expand_height":"展开全图","diagram_zoom":"全屏","copy":"复制","copy_success":"已复制","copy_failed":"复制失败","posts_filter_reset":"重置筛选","media_zoom":"放大","media_collapse":"折叠","media_expand":"展开","reading_resume_jump":"继续阅读","post_link_copied":"已复制链接","post_copy_link":"复制链接","code_collapse":"折叠","code_expand":"展开","code_wrap":"换行","code_nowrap":"不换行","theme_toggle":"切换主题","lang_toggle_label":"切换语言","footer_stats":"{posts} 篇文章 · {tags} 标签 · 自 {year}","post_series_count":"第 {cur} / {total} 篇","nav_posts":"文章","category":"分类","archive":"归档","about_me":"关于我","resume_cn":"中文简历","resume_en":"英文简历"}}
+    </script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <a class="skip-link" href="#main-content" data-i18n="skip_link">跳转到正文</a>
+    <div id="dyl-progress" aria-hidden="true"></div>
+
+    
+
+<nav id="dyl-nav" aria-label="Main">
+    <div class="nav-brand">
+        <a href="../../../../../../index.html" class="logo"><span class="brand-symbol" aria-hidden="true">✳</span> DYL521<span class="brand-period">.</span></a>
+        <span class="tagline">THE ENGINEERING JOURNAL</span>
+    </div>
+    <div class="nav-links" id="dyl-nav-links">
+        <span class="nav-hover-pill" id="dyl-nav-pill" aria-hidden="true"></span>
+        
+            
+            
+            <a href="../../../../../../index.html" class="nav-link " data-i18n="index">首页</a>
+        
+            
+            
+            <a href="../../../../../../posts/" class="nav-link " data-i18n="nav_posts">文章</a>
+        
+            
+            
+            <a href="../../../../../../categories/" class="nav-link " data-i18n="category">分类</a>
+        
+            
+            
+            <a href="../../../../../../archives/" class="nav-link " data-i18n="archive">归档</a>
+        
+            
+            
+            <a href="../../../../../../tag/" class="nav-link " data-i18n="tag">标签</a>
+        
+            
+            
+            <a href="../../../../../../pages/dyl521/" class="nav-link " data-i18n="about">关于</a>
+        
+    </div>
+    <div class="nav-actions">
+        <button type="button" id="dyl-mobile-menu-toggle" class="mobile-menu-toggle" data-i18n-aria-label="nav_menu_toggle" aria-label="切换菜单" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <button type="button" id="dyl-lang-toggle" data-i18n-aria-label="lang_toggle_label" aria-label="切换语言">中 / EN</button>
+        <button type="button" id="dyl-theme-toggle" class="theme-toggle" data-i18n-aria-label="theme_toggle" aria-label="切换主题" aria-pressed="true">☀</button>
+        <button type="button" id="dyl-search-trigger" class="search-icon" data-i18n-aria-label="search" aria-label="搜索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><kbd class="search-kbd" aria-hidden="true">⌘K</kbd></button>
+    </div>
+</nav>
+<!-- Kept outside #dyl-nav: its backdrop-filter turns it into the containing
+     block for fixed descendants, which would clip this overlay to the bar. -->
+<div class="mobile-nav" id="dyl-mobile-nav" aria-hidden="true">
+    
+        
+        
+        <a href="../../../../../../index.html" class="mobile-nav-link " data-i18n="index">首页</a>
+    
+        
+        
+        <a href="../../../../../../posts/" class="mobile-nav-link " data-i18n="nav_posts">文章</a>
+    
+        
+        
+        <a href="../../../../../../categories/" class="mobile-nav-link " data-i18n="category">分类</a>
+    
+        
+        
+        <a href="../../../../../../archives/" class="mobile-nav-link " data-i18n="archive">归档</a>
+    
+        
+        
+        <a href="../../../../../../tag/" class="mobile-nav-link " data-i18n="tag">标签</a>
+    
+        
+        
+        <a href="../../../../../../pages/dyl521/" class="mobile-nav-link " data-i18n="about">关于</a>
+    
+</div>
+
+    <main id="main-content"><article class="article-page">
+    
+    <div class="article-grid">
+        <div class="article-main">
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../../../../posts/" data-i18n="nav_journal">文章</a><span> / </span><a href="../../../../../../categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/"><span data-zh="项目管理" data-en="Project Management">项目管理</span></a><span> / </span><a href="../../../../../../categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/Jira%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF/"><span data-zh="Jira研发闭环" data-en="Jira Delivery Loop">Jira研发闭环</span></a><span> / </span><a href="../../../../../../archives/2026/">2026</a></nav>
+            <h1 class="article-title">Jira 跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练</h1>
+            <div class="article-meta">
+                <a href="../../../../../../categories/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/" class="meta-badge"><span data-zh="项目管理" data-en="Project Management">项目管理</span></a>
+                <span>2026-12-03</span>
+                
+                <span>· 15 <span data-i18n="post_read_suffix">分钟阅读</span></span>
+                <span>· 4117 <span data-i18n="post_words_suffix">字</span></span>
+                <button type="button" class="article-share-btn" id="dyl-share-link" data-i18n="post_copy_link" data-i18n-aria-label="post_copy_link" aria-label="复制链接">复制链接</button>
+            </div>
+            
+
+            
+
+            
+            
+            
+            <details class="series-card" open>
+                <summary class="series-summary">
+                    <span class="series-kicker" data-i18n="post_series_label">同系列专栏</span>
+                    <span class="series-name" data-zh="Jira研发闭环" data-en="Jira Delivery Loop">Jira研发闭环</span>
+                    <span class="series-badge" data-series-cur="5" data-series-total="5">第 5 / 5 篇</span>
+                </summary>
+                <ol class="series-list">
+                    
+                    <li class="series-item">
+                        <span class="series-num">01</span>
+                        
+                        <a href="../01.Jira%E6%A0%B8%E5%BF%83%E5%AF%B9%E8%B1%A1%E6%A8%A1%E5%9E%8B%E4%B8%8E%E7%88%B6%E5%AD%90%E5%B7%A5%E6%97%B6%E8%B4%A6%E6%9C%AC%E8%AE%BE%E8%AE%A1/" class="series-link">Jira 核心对象模型与父子工时账本设计</a>
+                        
+                    </li>
+                    
+                    <li class="series-item">
+                        <span class="series-num">02</span>
+                        
+                        <a href="../02.Jira%E4%BA%94%E8%A7%92%E8%89%B2%E6%B3%B3%E9%81%93%E4%B8%8E12%E6%80%81%E7%A0%94%E5%8F%91%E9%97%AD%E7%8E%AF%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%AE%BE%E8%AE%A1/" class="series-link">Jira 五角色泳道与 12 态研发闭环工作流设计</a>
+                        
+                    </li>
+                    
+                    <li class="series-item">
+                        <span class="series-num">03</span>
+                        
+                        <a href="../03.Jira%E5%B7%A5%E6%97%B6%E6%B1%87%E6%80%BB%E7%AE%97%E6%B3%95%E3%80%81%E8%B4%A2%E5%8A%A1%E7%A7%91%E7%9B%AE%E9%9A%94%E7%A6%BB%E4%B8%8E%E9%98%B2%E7%AF%A1%E6%94%B9%E5%AE%A1%E8%AE%A1%E4%BD%93%E7%B3%BB/" class="series-link">Jira 工时汇总算法、财务科目隔离与防篡改审计体系</a>
+                        
+                    </li>
+                    
+                    <li class="series-item">
+                        <span class="series-num">04</span>
+                        
+                        <a href="../04.Git%E4%B8%8EJira%E5%8D%95Key%E5%BC%BA%E5%85%B3%E8%81%94%EF%BC%9A%E5%A4%9A%E4%BB%93%E5%BA%93%E5%8F%91%E7%89%88%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%86%BB%E7%BB%93%E9%97%A8%E7%A6%81%E5%AE%9E%E8%B7%B5/" class="series-link">Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践</a>
+                        
+                    </li>
+                    
+                    <li class="series-item active">
+                        <span class="series-num">05</span>
+                        
+                        <span class="series-link" aria-current="page">Jira 跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练</span>
+                        
+                    </li>
+                    
+                </ol>
+            </details>
+            
+
+            
+            
+            
+                
+                
+            
+            <div class="article-body">
+                
+<style>
+.pm-diagram {
+  border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+  margin: 22px 0; background: var(--bg-2);
+}
+.pm-diagram-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--text-2);
+}
+.pm-zoom-btn {
+  border: 1px solid var(--border-hover); background: var(--surface); color: var(--heading);
+  border-radius: 8px; padding: 4px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.pm-zoom-btn:hover { border-color: var(--accent); color: var(--accent); }
+.pm-diagram-scroll { overflow-x: auto; padding: 16px; background: #f8fafc; }
+.pm-diagram-scroll svg { display: block; margin: 0 auto; min-width: 980px; width: 100%; height: auto; }
+.pm-cap { padding: 10px 16px; font-size: 12.5px; color: var(--text-2); border-top: 1px solid var(--border); text-align: center; }
+.pm-callout {
+  border-radius: 12px; padding: 16px 18px; margin: 20px 0; font-size: 0.94em; line-height: 1.8;
+  border: 1px solid var(--border); border-left: 4px solid var(--sem-blue);
+  background: var(--bg-2); color: var(--text);
+}
+.pm-callout.is-green { border-left-color: var(--sem-green); }
+.pm-demo {
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px; margin: 20px 0; background: var(--bg-2);
+}
+.pm-demo-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+.pm-demo-title { font-size: 14px; font-weight: 700; color: var(--heading); }
+.pm-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pm-pill {
+  border: 1px solid var(--border-hover); background: var(--surface); color: var(--text-2);
+  padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pm-pill:hover { border-color: var(--accent); color: var(--accent); }
+.pm-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.pm-panel { display: none; }
+.pm-panel.active { display: block; }
+.pm-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pm-step {
+  border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+  background: var(--surface); font-size: 13.5px; line-height: 1.65; color: var(--text-2);
+}
+.pm-step-num {
+  display: inline-block; background: var(--teal-soft); color: var(--accent); font-size: 11.5px; font-weight: 700;
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
+}
+.pm-step-title { font-weight: 700; font-size: 14.5px; color: var(--heading); margin-bottom: 4px; }
+.pm-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+.pm-card {
+  border: 1px solid var(--border); border-top: 3px solid var(--sem-blue);
+  border-radius: 12px; padding: 14px 16px; background: var(--bg-2);
+  font-size: 13.5px; line-height: 1.65; color: var(--text-2);
+}
+.pm-card.is-dev { border-top-color: var(--sem-green); }
+.pm-card.is-mgr { border-top-color: var(--sem-amber); }
+.pm-card.is-ops { border-top-color: var(--sem-purple); }
+.pm-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--heading); }
+.pm-tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.pm-t-blue { background: var(--sem-blue-bg); color: var(--sem-blue); }
+.pm-t-green { background: var(--sem-green-bg); color: var(--sem-green); }
+.pm-t-amber { background: var(--sem-amber-bg); color: var(--sem-amber); }
+.pm-t-purple { background: var(--sem-purple-bg); color: var(--sem-purple); }
+.pm-t-teal { background: var(--accent-alt-soft); color: var(--accent-alt); }
+.pm-lightbox {
+  position: fixed; inset: 0; z-index: 9999; background: rgba(10, 14, 26, 0.86);
+  display: flex; flex-direction: column; padding: 20px; backdrop-filter: blur(4px);
+}
+.pm-lightbox-head { display: flex; justify-content: space-between; align-items: center; color: #e2e8f0; margin-bottom: 12px; font-size: 14px; }
+.pm-lightbox-body { flex: 1; overflow: auto; background: #f8fafc; border-radius: 12px; padding: 20px; }
+.pm-lightbox-body svg { display: block; margin: 0 auto; min-width: 1160px; width: 100%; height: auto; }
+@media (max-width: 680px) { .pm-steps, .pm-grid-2 { grid-template-columns: 1fr; } }
+</style>
+
+<h2 id="1-沙盘目标与四类高频场景速览">1. 沙盘目标与四类高频场景速览</h2>
+
+<p>纸上制度再完备，如果不在真实跨项目场景里跑通一遍「正向交付 + 异常拆版/重开 + 反例红线拦截」，正式切流时一定会遇到意外。本文作为《Jira 研发闭环》系列收官篇，用一套 <strong>1 个 Epic × 3 个跨项目 Story</strong> 的全真沙盘（覆盖 7 开发 + 5 测试 + 2 产品 + 1 安全 + 1 运维 + 1 管理），把前四篇所有规则一次性串联跑通。</p>
+
+<p>在进入跨项目沙盘之前，先通过下方交互面板快速回顾 4 类最高频的日常协作场景：</p>
+
+<div class="pm-demo">
+  <div class="pm-demo-bar">
+    <span class="pm-demo-title">🎬 点击切换场景，查看 4 步标准动作</span>
+    <div class="pm-pills">
+      <button type="button" class="pm-pill active" onclick="pmSwitchPanel(event, 'sc-multi')">多开发+多测试并行</button>
+      <button type="button" class="pm-pill" onclick="pmSwitchPanel(event, 'sc-split')">开发中临时拆分 Story</button>
+      <button type="button" class="pm-pill" onclick="pmSwitchPanel(event, 'sc-bug')">带 Bug 上线与回退</button>
+      <button type="button" class="pm-pill" onclick="pmSwitchPanel(event, 'sc-oa')">无立项调研审批</button>
+    </div>
+  </div>
+
+  <div id="sc-multi" class="pm-panel active">
+    <div class="pm-steps">
+      <div class="pm-step"><span class="pm-step-num">Step 1</span><div class="pm-step-title">产品定预算池</div>父级 <code>Story</code> 填总预算 18d（原生 <code>Original Estimate</code> 留 0），产品在 Story 记需求 Worklog。</div>
+      <div class="pm-step"><span class="pm-step-num">Step 2</span><div class="pm-step-title">评审拆四类 Sub-task</div>主开发推<code>评审完成</code>，按需拆开发/测试/安全/专项运维 Sub-task（研发 Σ≤18d）。</div>
+      <div class="pm-step"><span class="pm-step-num">Step 3</span><div class="pm-step-title">各记各单 · 共用 Story Key</div>各角色在各自 Sub-task 记 Worklog；多个 Git 仓库统一拉 <code>feature/StoryKey</code>。</div>
+      <div class="pm-step"><span class="pm-step-num">Step 4</span><div class="pm-step-title">自动把关 · 统一封账</div>全部必备 Sub-task 关闭才能流转；进<code>待发版评审</code>后 Story 与 Sub-task 同步封账。</div>
+    </div>
+  </div>
+
+  <div id="sc-split" class="pm-panel">
+    <div class="pm-steps">
+      <div class="pm-step"><span class="pm-step-num">Step 1</span><div class="pm-step-title">定版前拆分新 Story</div>原 Story 未进<code>待发版评审</code>时，同 Epic 下拆分出<strong>新的平级 Story</strong>（通过 <code>Issue Link: splits</code> 关联）并填 <code>Fix Version</code> = V2.0。</div>
+      <div class="pm-step"><span class="pm-step-num">Step 2</span><div class="pm-step-title">预算守恒划转</div>原 Story 预算 18d→12d，新 Story 核定 6d，总预算不虚增。</div>
+      <div class="pm-step"><span class="pm-step-num">Step 3</span><div class="pm-step-title">Sub-task 一键迁父</div>V2 对应开发/测试 Sub-task 点「更改父级（Change Parent）」，预估与已耗 Worklog 整体迁走。</div>
+      <div class="pm-step"><span class="pm-step-num">Step 4</span><div class="pm-step-title">代码剥离独立上线</div>V2 代码切到新分支 <code>feature/新StoryKey</code>，V1 按期冻结发版。</div>
+    </div>
+  </div>
+
+  <div id="sc-bug" class="pm-panel">
+    <div class="pm-steps">
+      <div class="pm-step"><span class="pm-step-num">Step 1</span><div class="pm-step-title">管理组发版评审</div>评估轻度 Bug 风险，确认放行点<code>发版评审通过</code>进<code>待发版</code>。</div>
+      <div class="pm-step"><span class="pm-step-num">Step 2</span><div class="pm-step-title">运维发版关单</div>上线成功点<code>发版成功</code>关闭 Story 封账（合版发版工时归批次发布单）。</div>
+      <div class="pm-step"><span class="pm-step-num">Step 3</span><div class="pm-step-title">遗留 Bug 独立跟进</div>遗留 Bug 通过 <code>Issue Link</code> 关联 Story 并移入缺陷池独立修复与计账，严禁拖着 Story 不关。</div>
+      <div class="pm-step"><span class="pm-step-num">Step 4</span><div class="pm-step-title">失败回退不阻塞</div>若撤包，运维点<code>发版回退</code>→评审退回开发，自动解冻代码与工时。</div>
+    </div>
+  </div>
+
+  <div id="sc-oa" class="pm-panel">
+    <div class="pm-steps">
+      <div class="pm-step"><span class="pm-step-num">Step 1</span><div class="pm-step-title">拒绝无审批投入</div>无立项文号严禁直接录 Worklog，须先发起调研审批。</div>
+      <div class="pm-step"><span class="pm-step-num">Step 2</span><div class="pm-step-title">经理批复额度</div>审批原因须 &gt; 50 字，限定周期与上限（内 5d / 外 30d）。</div>
+      <div class="pm-step"><span class="pm-step-num">Step 3</span><div class="pm-step-title">审批中禁录</div>进<code>审批中</code>全员禁录 Worklog，由业务方催办审批领导。</div>
+      <div class="pm-step"><span class="pm-step-num">Step 4</span><div class="pm-step-title">获批转正式研发</div>审批通过后无缝进入正常评审与开发闭环。</div>
+    </div>
+  </div>
+</div>
+
+<h2 id="2-跨项目沙盘全景1-个-epic--3-个-story">2. 跨项目沙盘全景：1 个 Epic × 3 个 Story</h2>
+
+<h3 id="21-立项背景与三项目分工">2.1 立项背景与三项目分工</h3>
+
+<div class="pm-callout">
+  <strong>🏨 沙盘立项背景：</strong>
+  大需求 <code>EPIC-01：智慧酒店集团统一运营平台升级</code>（立项文号 <code>PRJ-2026-001</code>，有立项直入评估），涉及 <strong>3 个独立项目团队</strong>，按「同 Epic 跨项目各建 1 个 Story、同项目默认唯一 Story，仅延期拆版时可拆分新平级 Story」规则，分别建 Story：
+  <ul>
+    <li><strong>Story A（预订与房态中心 · <code>HMS-101</code>）</strong>：演练多开发并行 + 专项运维 Sub-task + 临时拆分出平级 Story <code>HMS-102</code>（<code>splits</code> 关联，切入 V2.0）；</li>
+    <li><strong>Story B（会员与结算中心 · <code>MEM-201</code>）</strong>：演练测试退回修 Bug + 带轻度 Bug 上线（<code>MEM-901</code>）+ 管理组异常重开；</li>
+    <li><strong>Story C（门禁与安防中心 · <code>SEC-301</code>）</strong>：演练涉安全自动建「安全 Sub-task <code>SEC-305</code>」+ 安全门禁一次正常发版。</li>
+  </ul>
+</div>
+
+<h3 id="22-issue-关联关系全景图">2.2 Issue 关联关系全景图</h3>
+
+<div class="pm-diagram">
+  <div class="pm-diagram-bar">
+    <span>📐 跨项目 Issue 关系全景图 · 推荐点击右侧「全屏放大」浏览</span>
+    <button type="button" class="pm-zoom-btn" onclick="pmZoomDiagram(this)">🔍 全屏放大</button>
+  </div>
+  <div class="pm-diagram-scroll">
+    <svg viewBox="0 0 1180 540" xmlns="http://www.w3.org/2000/svg" aria-label="智慧酒店跨项目Jira Issue关系全景图">
+      <defs>
+        <marker id="xB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+        <marker id="xA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+        <marker id="xR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+        <marker id="xG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+        <marker id="xP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+        <filter id="ish" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#091e42" flood-opacity="0.14"/></filter>
+      </defs>
+      <rect width="1180" height="540" fill="#f8fafc"/>
+
+      <g filter="url(#ish)">
+        <rect x="290" y="10" width="600" height="50" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+        <text x="590" y="31" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">[Epic] EPIC-01 · 智慧酒店集团统一运营平台升级（PRJ-2026-001）</text>
+        <text x="590" y="49" text-anchor="middle" font-size="11" fill="#5b21b6">顶层立项归口 · 跨 3 项目各建 1 个 Story（拆版产生的新单仍为平级 Story）</text>
+      </g>
+
+      <path d="M 420 60 L 420 76 L 118 76 L 118 96" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#xB)"/>
+      <path d="M 480 60 L 480 82 L 352 82 L 352 96" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#xA)"/>
+      <path d="M 620 60 L 620 96" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#xR)"/>
+      <path d="M 760 60 L 760 76 L 995 76 L 995 96" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#xG)"/>
+      <text x="245" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Parent / Epic Link</text>
+      <text x="416" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">同 Epic (拆分)</text>
+      <text x="652" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">Epic Link</text>
+      <text x="880" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Parent / Epic Link</text>
+
+      <g filter="url(#ish)">
+        <rect x="14" y="98" width="208" height="84" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <rect x="22" y="104" width="54" height="16" rx="4" fill="#1d4ed8"/><text x="49" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Story</text>
+        <text x="84" y="117" font-size="12" font-weight="700" fill="#1e3a8a">HMS-101 (A)</text>
+        <text x="22" y="135" font-size="10.8" fill="#1e40af">客房预订与房态 · 预订中心</text>
+        <text x="22" y="152" font-size="10.5" fill="#334155">版本 V1.0 ｜ 预算 14d→9.5d</text>
+        <text x="22" y="170" font-size="10.2" font-weight="700" fill="#15803d">12.关闭 ｜ Story:产甲1.0+乙0.5</text>
+      </g>
+
+      <line x1="222" y1="138" x2="250" y2="138" stroke="#d97706" stroke-width="2" marker-end="url(#xA)"/>
+      <text x="236" y="130" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b45309">splits</text>
+      <text x="236" y="151" text-anchor="middle" font-size="8.8" fill="#b45309">4.5d</text>
+
+      <g filter="url(#ish)">
+        <rect x="252" y="98" width="200" height="84" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+        <rect x="260" y="104" width="54" height="16" rx="4" fill="#d97706"/><text x="287" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Story</text>
+        <text x="322" y="117" font-size="11.5" font-weight="700" fill="#92400e">HMS-102 (A1)</text>
+        <text x="260" y="135" font-size="10.8" fill="#b45309">团队预订与对账导出延期</text>
+        <text x="260" y="152" font-size="10.5" fill="#334155">版本 V2.0 ｜ 划入预算 4.5d</text>
+        <text x="260" y="170" font-size="10.5" font-weight="700" fill="#d97706">状态：7.待开发 ｜ 平级在途</text>
+      </g>
+
+      <path d="M 28 182 L 28 386 M 28 224 L 42 224 M 28 278 L 42 278 M 28 332 L 42 332 M 28 386 L 42 386" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="58" y="196" font-size="9.5" font-weight="700" fill="#2563eb">Parent / Sub-task (含专项运维 Sub-task)</text>
+
+      <rect x="42" y="204" width="180" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+      <text x="50" y="220" font-size="10.5" font-weight="700" fill="#166534">[开发 Sub-task] HMS-103</text>
+      <text x="50" y="237" font-size="10" fill="#334155">开发甲(前台Web) · 预3.5d/耗3.0d ✅</text>
+
+      <rect x="42" y="256" width="180" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+      <text x="50" y="272" font-size="10.5" font-weight="700" fill="#166534">[开发 Sub-task] HMS-104</text>
+      <text x="50" y="289" font-size="10" fill="#334155">开发乙(房态服务) · 预4.0d/耗3.0d ✅</text>
+
+      <rect x="42" y="308" width="180" height="42" rx="6" fill="#f0fdfa" stroke="#0d9488"/>
+      <text x="50" y="324" font-size="10.5" font-weight="700" fill="#115e59">[测试 Sub-task] HMS-105</text>
+      <text x="50" y="341" font-size="10" fill="#334155">测试甲(预订回归) · 预2.0d/耗1.5d ✅</text>
+
+      <rect x="42" y="362" width="180" height="42" rx="6" fill="#f5f3ff" stroke="#7c3aed"/>
+      <text x="50" y="378" font-size="10.5" font-weight="700" fill="#5b21b6">[运维 Sub-task] HMS-108</text>
+      <text x="50" y="395" font-size="10" fill="#4c1d95">DBA建表变更 · 耗0.5d(归运维科目) ✅</text>
+
+      <path d="M 266 182 L 266 284 M 266 224 L 278 224 M 266 278 L 278 278" fill="none" stroke="#d97706" stroke-width="1.6"/>
+      <text x="292" y="196" font-size="9.5" font-weight="700" fill="#b45309">由 HMS-101 更改父级迁入</text>
+
+      <rect x="278" y="204" width="174" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-dasharray="4,2"/>
+      <text x="286" y="220" font-size="10.5" font-weight="700" fill="#166534">[开发 Sub-task] HMS-106</text>
+      <text x="286" y="237" font-size="10" fill="#334155">开发丙(对账导出) · 预3.0d/耗1.5d</text>
+
+      <rect x="278" y="256" width="174" height="42" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-dasharray="4,2"/>
+      <text x="286" y="272" font-size="10.5" font-weight="700" fill="#115e59">[测试 Sub-task] HMS-107</text>
+      <text x="286" y="289" font-size="10" fill="#334155">测试乙(V2回归) · 预1.5d/耗0d</text>
+
+      <path d="M 222 224 L 276 224" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#xR)"/>
+      <text x="249" y="218" text-anchor="middle" font-size="8.8" font-weight="700" fill="#dc2626">迁父</text>
+
+      <g filter="url(#ish)">
+        <rect x="476" y="98" width="318" height="84" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <rect x="484" y="104" width="54" height="16" rx="4" fill="#dc2626"/><text x="511" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Story</text>
+        <text x="546" y="117" font-size="12" font-weight="700" fill="#991b1b">MEM-201 (B · 重开案例)</text>
+        <text x="484" y="135" font-size="10.8" fill="#b91c1c">会员积分与多渠道结算 · 预算 10d→特批11.5d</text>
+        <text x="484" y="152" font-size="10.5" fill="#334155">退回修Bug → 带Bug上线 → 仅管理重开追加</text>
+        <text x="484" y="170" font-size="10.5" font-weight="700" fill="#991b1b">状态：12.关闭(再封) ｜ 历史9.5d+重开1.5d</text>
+      </g>
+
+      <path d="M 490 182 L 490 332 M 490 224 L 504 224 M 490 278 L 504 278 M 490 332 L 504 332" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+      <text x="520" y="196" font-size="9.5" font-weight="700" fill="#b91c1c">Parent / Sub-task + 独立遗留 Bug 关联</text>
+
+      <rect x="504" y="204" width="290" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+      <text x="512" y="220" font-size="10.5" font-weight="700" fill="#166534">[开发 Sub-task] MEM-202</text>
+      <text x="512" y="237" font-size="10" fill="#334155">开发丁(积分规则) · 预4.0d / 耗3.5d + 退回0.5d = 4.0d ✅</text>
+
+      <rect x="504" y="256" width="290" height="42" rx="6" fill="#f0fdf4" stroke="#dc2626"/>
+      <text x="512" y="272" font-size="10.5" font-weight="700" fill="#166534">[开发 Sub-task] MEM-203</text>
+      <text x="512" y="289" font-size="10" fill="#334155">开发戊(挂账结算) · 预3.0d / 耗2.5d + <tspan font-weight="700" fill="#dc2626">重开追加1.0d</tspan> ✅</text>
+
+      <rect x="504" y="308" width="290" height="42" rx="6" fill="#f0fdfa" stroke="#0d9488"/>
+      <text x="512" y="324" font-size="10.5" font-weight="700" fill="#115e59">[测试 Sub-task] MEM-204 / 205</text>
+      <text x="512" y="341" font-size="10" fill="#334155">测试丙/丁 · 预2.0d / 耗2.0d + <tspan font-weight="700" fill="#dc2626">重开回归0.5d</tspan> ✅</text>
+
+      <g filter="url(#ish)">
+        <rect x="504" y="366" width="290" height="42" rx="7" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+        <rect x="512" y="372" width="44" height="15" rx="4" fill="#e11d48"/><text x="534" y="383" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Bug</text>
+        <text x="564" y="384" font-size="10.5" font-weight="700" fill="#9f1239">MEM-901（发票打印对齐小 Bug）</text>
+        <text x="512" y="401" font-size="9.8" fill="#881337">Issue Link = MEM-201 · 移入缺陷池独立修复</text>
+      </g>
+      <path d="M 504 387 L 480 387 L 480 182" fill="none" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#xR)"/>
+
+      <g filter="url(#ish)">
+        <rect x="820" y="98" width="346" height="84" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <rect x="828" y="104" width="54" height="16" rx="4" fill="#16a34a"/><text x="855" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Story</text>
+        <text x="890" y="117" font-size="12" font-weight="700" fill="#14532d">SEC-301 (C · 正常发版)</text>
+        <text x="828" y="135" font-size="10.8" fill="#166534">无接触入住与智能门锁接入 · 预算 8.0d · 涉安全=是</text>
+        <text x="828" y="152" font-size="10.5" fill="#334155">版本 V1.0 ｜ 零退回零拆版 · 安全 Sub-task 闭环通过</text>
+        <text x="828" y="170" font-size="10.5" font-weight="700" fill="#15803d">状态：12.关闭(封账) ｜ Story 1.0d</text>
+      </g>
+
+      <path d="M 834 182 L 834 386 M 834 224 L 848 224 M 834 278 L 848 278 M 834 332 L 848 332 M 834 386 L 848 386" fill="none" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="864" y="196" font-size="9.5" font-weight="700" fill="#15803d">Parent / Sub-task (含自动创建的安全 Sub-task)</text>
+
+      <rect x="848" y="204" width="318" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+      <text x="856" y="220" font-size="10.5" font-weight="700" fill="#166534">[开发 Sub-task] SEC-302</text>
+      <text x="856" y="237" font-size="10" fill="#334155">开发己(门锁协议) · 预3.0d / 耗2.8d ✅</text>
+
+      <rect x="848" y="256" width="318" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+      <text x="856" y="272" font-size="10.5" font-weight="700" fill="#166534">[开发 Sub-task] SEC-303</text>
+      <text x="856" y="289" font-size="10" fill="#334155">开发庚(鉴权网关) · 预2.0d / 耗2.0d ✅</text>
+
+      <rect x="848" y="308" width="318" height="42" rx="6" fill="#f0fdfa" stroke="#0d9488"/>
+      <text x="856" y="324" font-size="10.5" font-weight="700" fill="#115e59">[测试 Sub-task] SEC-304</text>
+      <text x="856" y="341" font-size="10" fill="#334155">测试戊(门禁回归) · 预2.0d / 耗2.0d ✅</text>
+
+      <rect x="848" y="362" width="318" height="42" rx="6" fill="#fffbeb" stroke="#d97706"/>
+      <text x="856" y="378" font-size="10.5" font-weight="700" fill="#92400e">[安全 Sub-task] SEC-305（涉安全自动建单）</text>
+      <text x="856" y="395" font-size="10" fill="#78350f">指派安全专员 · 发版评审前强校验已关闭 ✅</text>
+
+      <g filter="url(#ish)">
+        <rect x="14" y="440" width="1152" height="48" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+        <rect x="26" y="454" width="70" height="18" rx="4" fill="#7c3aed"/><text x="61" y="467" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">批次发布单</text>
+        <text x="106" y="461" font-size="12" font-weight="700" fill="#4c1d95">REL-501 · V1.0 生产合版发布单（合版发版耗费 1.5d · 与 HMS-108 一并归入运维科目）</text>
+        <text x="106" y="478" font-size="10.5" fill="#5b21b6">Issue Link 关联本批次上线 Story：HMS-101 (A) ＋ MEM-201 (B) ＋ SEC-301 (C) ｜ 不混入研发建设总账 29.3d</text>
+      </g>
+
+      <path d="M 118 440 L 118 408" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#xP)"/>
+      <path d="M 466 440 L 466 182" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#xP)"/>
+      <path d="M 995 440 L 995 408" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#xP)"/>
+
+      <g font-size="10.8" fill="#475569">
+        <line x1="18" y1="516" x2="44" y2="516" stroke="#2563eb" stroke-width="2" marker-end="url(#xB)"/><text x="50" y="520">Parent / Epic Link（归属）</text>
+        <line x1="205" y1="516" x2="231" y2="516" stroke="#16a34a" stroke-width="2"/><text x="237" y="520">Parent / 四类 Sub-task</text>
+        <line x1="380" y1="516" x2="406" y2="516" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#xR)"/><text x="412" y="520">Change Parent 迁单 / Bug 关联 Story</text>
+        <line x1="635" y1="516" x2="661" y2="516" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#xP)"/><text x="667" y="520">批次发布单 Issue Link（合版发版）</text>
+      </g>
+    </svg>
+  </div>
+  <div class="pm-cap">图 1：智慧酒店运营平台跨项目 Jira Issue Key 与 5 类关联关系全景图</div>
+</div>
+
+<h2 id="3-三条-story-线端到端时间线实录">3. 三条 Story 线端到端时间线实录</h2>
+
+<h3 id="31-交互式时间线推演story-a--b--c">3.1 交互式时间线推演（Story A / B / C）</h3>
+
+<div class="pm-demo">
+  <div class="pm-demo-bar">
+    <span class="pm-demo-title">📖 点击切换 Story 线，查看 T1 → T4 端到端演进</span>
+    <div class="pm-pills">
+      <button type="button" class="pm-pill active" onclick="pmSwitchPanel(event, 'sb-a')">Story A：多开发 + 运维 Sub-task + 拆版</button>
+      <button type="button" class="pm-pill" onclick="pmSwitchPanel(event, 'sb-b')">Story B：退回 + 带Bug上线 + 异常重开</button>
+      <button type="button" class="pm-pill" onclick="pmSwitchPanel(event, 'sb-c')">Story C：含安全 Sub-task 一次正常发版</button>
+    </div>
+  </div>
+
+  <div id="sb-a" class="pm-panel active">
+    <div class="pm-steps">
+      <div class="pm-step"><span class="pm-step-num">T1 · 立项拆单</span><div class="pm-step-title">多产品协同 + 拆 Sub-task</div>产品甲/乙建 <code>HMS-101</code>（预算 14d，V1.0），同在 Story 记 Worklog（1.5d）；拆 3 开发 + 2 测试 + 1 专项运维 Sub-task（DBA 建表 <code>HMS-108</code>）。</div>
+      <div class="pm-step"><span class="pm-step-num">T2 · 突发拆版</span><div class="pm-step-title">团队对账延期，拆分新 Story A1</div><code>7.待开发</code>期发现团队预订对账赶不上 V1.0；原 Story 未定版，同 Epic 下拆分出<strong>平级 Story <code>HMS-102</code></strong>（<code>Issue Link: splits</code>，<code>Fix Version</code> = V2.0），预算划转 14d→9.5d+4.5d。</div>
+      <div class="pm-step"><span class="pm-step-num">T3 · 迁父剥码</span><div class="pm-step-title">Sub-task 迁父 + Git 剥离</div>开发丙（已耗 1.5d）与测试乙 Sub-task 通过「更改父级（Change Parent）」迁至 <code>HMS-102</code>；开发丙把 V2 代码切到新分支 <code>feature/HMS-102</code>。</div>
+      <div class="pm-step"><span class="pm-step-num">T4 · 双线交付</span><div class="pm-step-title">A 按期上线 · A1 独立推进</div>DBA 运维 Sub-task 与研测 Sub-task 全关，A 过发版评审（🔒封账）→ 运维发版关闭（研发 9.0d + 专项运维 0.5d 自动分账）；A1 作为独立 Story 推 V2.0。</div>
+    </div>
+  </div>
+
+  <div id="sb-b" class="pm-panel">
+    <div class="pm-steps">
+      <div class="pm-step"><span class="pm-step-num">T1 · 正常研发</span><div class="pm-step-title">2 开发 + 2 测试拆单执行</div>产品乙建 <code>MEM-201</code>（预算 10d，Story 1.0d）；拆开发丁/戊 + 测试丙/丁共 4 张 Sub-task，全部在各自 Sub-task 录 Worklog。</div>
+      <div class="pm-step"><span class="pm-step-num">T2 · 退回与撤包</span><div class="pm-step-title">迭代内修 Bug 不重复记账</div><code>9.待测试</code>测出积分扣减超时退回开发，开发丁在开发 Sub-task 追加 0.5d；评审批准带轻度 Bug 上线（遗留 Bug <code>MEM-901</code> 移入缺陷池）→ 关闭封账（9.5d）。</div>
+      <div class="pm-step"><span class="pm-step-num">T3 · 管理重开</span><div class="pm-step-title">异常重开(仅管理组)</div>演练极端误关单场景：仅<strong>管理组</strong>在<code>12.关闭</code>点<code>重新开发 → 7.待开发</code>，原 9.5d 历史 Worklog <strong>绝对锁定不可改删</strong>（常规线上故障仍优先单建生产 Bug）。</div>
+      <div class="pm-step"><span class="pm-step-num">T4 · 追加闭环</span><div class="pm-step-title">只增不改 + 特批预算再上线</div>开发戊追加 1.0d、测试丙追加 0.5d（总耗 11.0d 走管理特批），完整重走代码评审→测试→发版评审→运维发版关闭。</div>
+    </div>
+  </div>
+
+  <div id="sb-c" class="pm-panel">
+    <div class="pm-steps">
+      <div class="pm-step"><span class="pm-step-num">T1 · 涉安全立项</span><div class="pm-step-title">自动触发安全 Sub-task</div>产品甲建 <code>SEC-301</code>（预算 8d，涉安全=是），Story 记 1.0d；<code>6.评审中</code>由 Jira Automation 自动创建<strong>安全 Sub-task <code>SEC-305</code></strong> 指派安全专员。</div>
+      <div class="pm-step"><span class="pm-step-num">T2 · 拆单编码</span><div class="pm-step-title">2 开发 + 1 测试零波折</div>拆开发己（3d）、开发庚（2d）、测试戊（2d）；开发在 Sub-task 录 Worklog（4.8d），Git 用 <code>feature/SEC-301</code>，非本人内部审码通过。</div>
+      <div class="pm-step"><span class="pm-step-num">T3 · 门禁全绿</span><div class="pm-step-title">测试与安全 Sub-task 全关</div>测试戊回归通过（2.0d）关闭测试 Sub-task；安全专员完成智能门锁安全验证并关闭 <code>SEC-305</code>；管理组在<code>10.待发版评审</code>一次通过。</div>
+      <div class="pm-step"><span class="pm-step-num">T4 · 正常发版</span><div class="pm-step-title">代码冻结 + 运维发版关闭</div>进<code>11.待发版</code>拦截一切提交；运维发版成功点<code>发版成功 → 12.关闭</code>（建设耗费 7.8d；合版发版统一记批次发布单 <code>REL-501</code>）。</div>
+    </div>
+  </div>
+</div>
+
+<h3 id="32-epic-全景工时与财务最终对账单">3.2 Epic 全景工时与财务最终对账单</h3>
+
+<div class="table-wrap"><table>
+  <thead>
+    <tr>
+      <th>Issue / Story 线</th>
+      <th>项目与 Fix Version</th>
+      <th>最终状态</th>
+      <th>预算池</th>
+      <th>工时构成（产 / 开 / 测安）</th>
+      <th>合计与财务分账</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Story A（HMS-101）</strong></td>
+      <td>预订中心 · <span class="pm-tag pm-t-blue">V1.0</span></td>
+      <td><span class="pm-tag pm-t-green">12.关闭</span></td>
+      <td>9.5d (原14d)</td>
+      <td>1.5d / 6.0d / 1.5d</td>
+      <td>研发 <strong>9.0d</strong>；另含运维 Sub-task 0.5d 归运维科目</td>
+    </tr>
+    <tr>
+      <td><strong>拆分 Story A1（HMS-102）</strong></td>
+      <td>预订中心 · <span class="pm-tag pm-t-amber">V2.0</span></td>
+      <td><span class="pm-tag pm-t-amber">7.待开发</span></td>
+      <td>4.5d (划入)</td>
+      <td>0d / 1.5d / 0d</td>
+      <td>研发 <strong>1.5d</strong>（平级 Story 在途推进中）</td>
+    </tr>
+    <tr>
+      <td><strong>Story B（MEM-201）</strong></td>
+      <td>会员中心 · <span class="pm-tag pm-t-blue">V1.0</span></td>
+      <td><span class="pm-tag pm-t-green">12.关闭</span></td>
+      <td>11.5d (特批)</td>
+      <td>1.0d / 7.5d / 2.5d</td>
+      <td>研发 <strong>11.0d</strong>（历史 9.5d 未篡改，重开追加 1.5d）</td>
+    </tr>
+    <tr>
+      <td><strong>Story C（SEC-301）</strong></td>
+      <td>安防中心 · <span class="pm-tag pm-t-blue">V1.0</span></td>
+      <td><span class="pm-tag pm-t-green">12.关闭</span></td>
+      <td>8.0d</td>
+      <td>1.0d / 4.8d / 2.0d</td>
+      <td>研发 <strong>7.8d</strong>（安全 Sub-task 一次闭环通过）</td>
+    </tr>
+    <tr>
+      <td><strong>发布单 / 遗留 Bug</strong></td>
+      <td>运维 / 缺陷 · V1.0</td>
+      <td>独立闭环</td>
+      <td>独立科目</td>
+      <td>发布单 1.5d + 运维 Sub-task 0.5d</td>
+      <td>运维科目 <strong>2.0d</strong>；<code>MEM-901</code> 归质量成本，<strong>不混入研发 29.3d</strong></td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="4-团队实战演练指南">4. 团队实战演练指南</h2>
+
+<h3 id="41-测试环境-1-小时演练准备清单">4.1 测试环境 1 小时演练准备清单</h3>
+
+<ul>
+  <li><strong>测试账号矩阵（至少 7 个）</strong>：产品 1 名、开发 2 名（验证非本人审码）、测试 1 名、运维 1 名（与开发严格互斥）、管理 1 名、安全专员 1 名，外加 1 个身兼「产品+开发」的复合角色账号用于边界测试。</li>
+  <li><strong>沙盒项目与仓库</strong>：在 Jira 测试环境建立 3 个关联项目（预订/会员/安防）及 1 个发布运维项目；在 Git 测试组准备 2 个示例仓库并挂载 Pre-receive Hook。</li>
+  <li><strong>演练验收记录表</strong>：每执行完下表中的「反例拦截」动作，截图留存拦截提示文案，确认非技术人员也能看懂报错原因与解决路径。</li>
+</ul>
+
+<h3 id="42-六类角色正反例操作卡正向--异常--反例拦截">4.2 六类角色正反例操作卡（正向 + 异常 + 反例拦截）</h3>
+
+<div class="table-wrap"><table>
+  <thead>
+    <tr>
+      <th>演练角色</th>
+      <th>✅ 正常必演</th>
+      <th>⚠️ 异常必演</th>
+      <th>🚫 故意踩红线反例（验证拦截）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>产品组</strong><br><span class="pm-tag pm-t-blue">需求负责</span></td>
+      <td>在 Epic 下建本项目 Story、填 <code>Fix Version</code> 与总预算池（<code>Original Estimate</code> 留 0）、Story 记 Worklog、推进入评审</td>
+      <td>① 无立项走<code>发起调研审批</code>；② <code>7.待开发</code>期延期时拆分出<strong>新平级 Story</strong>（<code>splits</code> 关联）、划转预算并将对应 Sub-task「更改父级」</td>
+      <td>① 同 Epic 同项目未经拆版新建第 2 个 Story（拦截）；② 进<code>10.待发版评审</code>后再拆分 Story（拦截）；③ 留空 Epic 后补填，在启动评估时复检拦截</td>
+    </tr>
+    <tr>
+      <td><strong>开发组</strong><br><span class="pm-tag pm-t-green">研发执行</span></td>
+      <td>拆「开发 Sub-task」填个人 <code>Original Estimate</code>、各自记 Worklog（≤4~6h、≥40字）、多仓共用 Story Key 拉分支、非本人内部审码、全关单后点<code>开发完成</code></td>
+      <td>① 测试退回时在本人开发 Sub-task <strong>追加</strong>修 Bug 工时（不在 Bug 单重复记）；② 临时拆版时将 V2 代码剥离至 <code>feature/新StoryKey</code></td>
+      <td>① Sub-task 预估总和超 Story 预算（拦截）；② 尚有未关开发 Sub-task 点<code>开发完成</code>（拦截）；③ Story 直录开发 Worklog 或封账后改/删 Sub-task 工时（拦截）</td>
+    </tr>
+    <tr>
+      <td><strong>测试组</strong><br><span class="pm-tag pm-t-teal">质量把关</span></td>
+      <td>拆「测试 Sub-task」填预估、回归验证并记本人 Sub-task Worklog、提 Bug 关联 Story、全关单后点<code>测试完毕</code></td>
+      <td>① 阻断 Bug 点<code>测试不通过</code>退回开发；② 批准带轻度 Bug 上线后将<code>MEM-901</code>移入缺陷池独立跟进</td>
+      <td>① 测试 Sub-task 零工时或未关单直接点<code>测试完毕</code>（拦截）；② 进<code>10.待发版评审</code>后尝试补录/修改测试 Worklog（拦截）</td>
+    </tr>
+    <tr>
+      <td><strong>运维组</strong><br><span class="pm-tag pm-t-purple">发布冻码</span></td>
+      <td>① 专项变更执行并关闭<code>运维 Sub-task HMS-108</code>；② 生产发版窗口认领<code>11.待发版</code>单据，上线关单并在<code>REL-501</code>记合版发版工时</td>
+      <td><strong>发版失败/临时撤包</strong>：在<code>11.待发版</code>直接点<code>发版回退 → 10.待发版评审</code>（不卡工时），通知管理退回开发解冻代码</td>
+      <td>① 用开发/测试账号打开<code>11.待发版</code>（不可见发版/回退按钮）；② 在<code>11.待发版</code>向 Git 强推代码（Hook 拦截）</td>
+    </tr>
+    <tr>
+      <td><strong>管理组</strong><br><span class="pm-tag pm-t-amber">审批拍板</span></td>
+      <td>在<code>10.待发版评审</code>审查测试、安全与运维 Sub-task 闭环，拍板<code>发版评审通过</code>；日常巡检漏工时看板</td>
+      <td>① 无立项调研审批（&gt;50字定 5d/30d 额度）；② 评审退回测试/开发；③ 批准带轻度 Bug 上线；④ 极端误关单重开（只增不改）</td>
+      <td>① 调研审批理由不足 50 字（拦截）；② <strong>安全 Sub-task 或运维 Sub-task 未关单</strong>时点<code>发版评审通过</code>（强拦截）</td>
+    </tr>
+    <tr>
+      <td><strong>安全专员 &amp;<br>外部专家</strong></td>
+      <td>① 安全专员接收自动建单<code>安全 Sub-task SEC-305</code>，完成智能门锁安全验证并关单；② 跨项目外部专家在公共项目独立登记评审工时</td>
+      <td>安全验证发现高危漏洞时拒绝关闭安全 Sub-task 并打回开发整改，复测通过后再关单放行</td>
+      <td>外部专家尝试直接在业务项目 Story 录 Worklog（无权限拦截，验证归口公共项目闭环）</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="5-切流推广前的四项硬核验收清单">5. 切流推广前的四项硬核验收清单</h2>
+
+<div class="pm-grid-2">
+  <div class="pm-card is-dev">
+    <h4>1. 报表 0 翻倍验算</h4>
+    拉出 Epic 报表，确认研发建设总账精准等于明细之和（29.3d），运维 Sub-task 与批次发布单准确归入运维科目（2.0d）。
+  </div>
+  <div class="pm-card">
+    <h4>2. 看板漏工时实测</h4>
+    验证<code>在途漏工时清单</code>准确检出零 Worklog 的 Sub-task，补录工时后立即自动从异常看板消失。
+  </div>
+  <div class="pm-card is-mgr">
+    <h4>3. 多角色与互斥审计</h4>
+    实测身兼多角色账号跨组看数/录 Worklog 表现；核查名单确认无人同时兼任开发组与运维组。
+  </div>
+  <div class="pm-card is-ops">
+    <h4>4. 存量零影响回归</h4>
+    抽检历史存量 Issue Type 及共用项目，确认旧 Workflow 界面、字段与流转 100% 不受新方案影响。
+  </div>
+</div>
+
+<h2 id="6-全系列总结与官方参考资料">6. 全系列总结与官方参考资料</h2>
+
+<div class="pm-callout is-green">
+  <strong>全系列总结：</strong>至此，《Jira 研发闭环》5 篇标准方案已全部完结——从 <code>Epic / Story / Sub-task / Bug</code> 对象建模、五角色 12 态 Workflow、Worklog 防篡改审计、Git 单 Key 冻码门禁到全真沙盘验收，形成了一套可直接复用的企业级研发管理基线。<br>
+  <strong>后续规划：</strong>本专栏后续还会继续补充 Jira Automation 自动化规则、JQL 高阶报表与敏捷研发度量指标等实战文章。
+</div>
+
+<h3 id="参考资料atlassian-官方文档">参考资料（Atlassian 官方文档）</h3>
+<ul>
+  <li><a href="https://support.atlassian.com/jira-software-cloud/docs/split-an-issue/" target="_blank" rel="noopener">Atlassian Docs — Split an issue in Jira（官方拆分 Story 指南：拆出的新单仍是平级 Story，无“子故事”层级）</a></li>
+  <li><a href="https://support.atlassian.com/jira-software-cloud/docs/link-an-issue/" target="_blank" rel="noopener">Atlassian Docs — Link an issue（Issue Link 关联类型：splits / relates to / blocks 等）</a></li>
+  <li><a href="https://support.atlassian.com/cloud-automation/docs/jira-cloud-automation/" target="_blank" rel="noopener">Atlassian Docs — Jira Automation（自动创建安全 Sub-task 与跨状态联动规则）</a></li>
+  <li><a href="https://support.atlassian.com/jira-software-cloud/docs/enable-releases-and-versions/" target="_blank" rel="noopener">Atlassian Docs — Enable Releases and Versions（Fix Version 版本与发版批次管理）</a></li>
+</ul>
+
+<script>
+function pmSwitchPanel(evt, targetId) {
+  var shell = evt.currentTarget.closest('.pm-demo');
+  if (!shell) return;
+  var panels = shell.querySelectorAll('.pm-panel');
+  var pills = evt.currentTarget.parentElement.querySelectorAll('.pm-pill');
+  for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+  for (var j = 0; j < pills.length; j++) pills[j].classList.remove('active');
+  var target = document.getElementById(targetId);
+  if (target) target.classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+function pmZoomDiagram(btn) {
+  var wrap = btn.closest('.pm-diagram');
+  var svg = wrap && wrap.querySelector('svg');
+  if (!svg) return;
+  var box = document.createElement('div');
+  box.className = 'pm-lightbox';
+  box.innerHTML = '<div class="pm-lightbox-head"><span>全屏预览（按 Esc 或点击关闭）</span><button type="button" class="pm-zoom-btn">✕ 关闭</button></div><div class="pm-lightbox-body"></div>';
+  box.querySelector('.pm-lightbox-body').appendChild(svg.cloneNode(true));
+  function close() { box.remove(); document.removeEventListener('keydown', onKey); }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  box.querySelector('.pm-zoom-btn').onclick = close;
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(box);
+}
+</script>
+
+            </div>
+
+            
+            <div class="article-tags">
+                <span class="article-tags-label" data-i18n="post_tags_label">标签</span>
+                
+                <a href="../../../../../../tag/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/" class="article-tag-pill">#项目管理</a>
+                
+                <a href="../../../../../../tag/Jira/" class="article-tag-pill">#Jira</a>
+                
+                <a href="../../../../../../tag/%E7%A0%94%E5%8F%91%E6%95%88%E8%83%BD/" class="article-tag-pill">#研发效能</a>
+                
+                <a href="../../../../../../tag/%E6%95%8F%E6%8D%B7%E7%AE%A1%E7%90%86/" class="article-tag-pill">#敏捷管理</a>
+                
+            </div>
+            
+
+            
+            
+            <section class="related-posts">
+                <div class="related-heading">
+                    <span class="eyebrow">NEXT / KEEP READING</span>
+                    <h2 class="related-title" data-i18n="post_related_title">相关阅读</h2>
+                </div>
+                <div class="related-grid">
+                    
+                    <a href="../01.Jira%E6%A0%B8%E5%BF%83%E5%AF%B9%E8%B1%A1%E6%A8%A1%E5%9E%8B%E4%B8%8E%E7%88%B6%E5%AD%90%E5%B7%A5%E6%97%B6%E8%B4%A6%E6%9C%AC%E8%AE%BE%E8%AE%A1/" class="related-card">
+                        <div class="related-meta">
+                            <span><span data-zh="项目管理" data-en="Project Management">项目管理</span></span>
+                            <span><time datetime="2026-12-03">2026-12-03</time> · 10m</span>
+                        </div>
+                        <div class="related-card-title">Jira 核心对象模型与父子工时账本设计</div>
+                    </a>
+                    
+                    <a href="../04.Git%E4%B8%8EJira%E5%8D%95Key%E5%BC%BA%E5%85%B3%E8%81%94%EF%BC%9A%E5%A4%9A%E4%BB%93%E5%BA%93%E5%8F%91%E7%89%88%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%86%BB%E7%BB%93%E9%97%A8%E7%A6%81%E5%AE%9E%E8%B7%B5/" class="related-card">
+                        <div class="related-meta">
+                            <span><span data-zh="项目管理" data-en="Project Management">项目管理</span></span>
+                            <span><time datetime="2026-12-03">2026-12-03</time> · 8m</span>
+                        </div>
+                        <div class="related-card-title">Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践</div>
+                    </a>
+                    
+                    <a href="../03.Jira%E5%B7%A5%E6%97%B6%E6%B1%87%E6%80%BB%E7%AE%97%E6%B3%95%E3%80%81%E8%B4%A2%E5%8A%A1%E7%A7%91%E7%9B%AE%E9%9A%94%E7%A6%BB%E4%B8%8E%E9%98%B2%E7%AF%A1%E6%94%B9%E5%AE%A1%E8%AE%A1%E4%BD%93%E7%B3%BB/" class="related-card">
+                        <div class="related-meta">
+                            <span><span data-zh="项目管理" data-en="Project Management">项目管理</span></span>
+                            <span><time datetime="2026-12-03">2026-12-03</time> · 8m</span>
+                        </div>
+                        <div class="related-card-title">Jira 工时汇总算法、财务科目隔离与防篡改审计体系</div>
+                    </a>
+                    
+                </div>
+            </section>
+            
+
+            
+            
+            <div class="article-nav">
+                
+                <a href="../04.Git%E4%B8%8EJira%E5%8D%95Key%E5%BC%BA%E5%85%B3%E8%81%94%EF%BC%9A%E5%A4%9A%E4%BB%93%E5%BA%93%E5%8F%91%E7%89%88%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%86%BB%E7%BB%93%E9%97%A8%E7%A6%81%E5%AE%9E%E8%B7%B5/" class="nav-card">
+                    <div class="nav-label" data-i18n="post_series_prev_label">← 系列上一篇</div>
+                    <div class="nav-title">Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践</div>
+                </a>
+                
+                
+                <a href="../04.Git%E4%B8%8EJira%E5%8D%95Key%E5%BC%BA%E5%85%B3%E8%81%94%EF%BC%9A%E5%A4%9A%E4%BB%93%E5%BA%93%E5%8F%91%E7%89%88%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%86%BB%E7%BB%93%E9%97%A8%E7%A6%81%E5%AE%9E%E8%B7%B5/" class="nav-card nav-next">
+                    <div class="nav-label" data-i18n="post_next_label">下一篇</div>
+                    <div class="nav-title">Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践</div>
+                </a>
+                
+            </div>
+            
+        </div>
+
+        
+        
+            
+            
+        
+        
+        <aside class="toc">
+            <div class="toc-header" id="dyl-toc-header">
+                <div class="toc-label">// <span data-i18n="post_toc_label">本页目录</span></div>
+                <div class="toc-header-actions">
+                    <span class="toc-progress" id="dyl-toc-progress" data-read-mins="15" aria-hidden="true">0%</span>
+                    <button type="button" class="toc-toggle" id="dyl-toc-toggle" aria-expanded="true" aria-controls="dyl-toc-list" data-i18n-aria-label="toc_toggle" aria-label="展开或收起目录">&#9660;</button>
+                </div>
+            </div>
+            <div class="toc-list" id="dyl-toc-list">
+                
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#1-沙盘目标与四类高频场景速览" class="toc-item" data-toc-group="1">1. 沙盘目标与四类高频场景速览</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#2-跨项目沙盘全景1-个-epic--3-个-story" class="toc-item" data-toc-group="2">2. 跨项目沙盘全景：1 个 Epic × 3 个 Story</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#21-立项背景与三项目分工" class="toc-item toc-item--sub" data-toc-group="2">2.1 立项背景与三项目分工</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#22-issue-关联关系全景图" class="toc-item toc-item--sub" data-toc-group="2">2.2 Issue 关联关系全景图</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#3-三条-story-线端到端时间线实录" class="toc-item" data-toc-group="3">3. 三条 Story 线端到端时间线实录</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#31-交互式时间线推演story-a--b--c" class="toc-item toc-item--sub" data-toc-group="3">3.1 交互式时间线推演（Story A / B / C）</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#32-epic-全景工时与财务最终对账单" class="toc-item toc-item--sub" data-toc-group="3">3.2 Epic 全景工时与财务最终对账单</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#4-团队实战演练指南" class="toc-item" data-toc-group="4">4. 团队实战演练指南</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#41-测试环境-1-小时演练准备清单" class="toc-item toc-item--sub" data-toc-group="4">4.1 测试环境 1 小时演练准备清单</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#42-六类角色正反例操作卡正向--异常--反例拦截" class="toc-item toc-item--sub" data-toc-group="4">4.2 六类角色正反例操作卡（正向 + 异常 + 反例拦截）</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#5-切流推广前的四项硬核验收清单" class="toc-item" data-toc-group="5">5. 切流推广前的四项硬核验收清单</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#6-全系列总结与官方参考资料" class="toc-item" data-toc-group="6">6. 全系列总结与官方参考资料</a>
+                
+                    
+                    
+                    
+                    
+                    
+                    <a href="#参考资料atlassian-官方文档" class="toc-item toc-item--sub" data-toc-group="6">参考资料（Atlassian 官方文档）</a>
+                
+            </div>
+            <div class="toc-font-bar" role="group" data-i18n-aria-label="reader_font_label" aria-label="字号">
+                <span class="toc-font-label" data-i18n="reader_font_label">字号</span>
+                <div class="toc-font-btns">
+                    <button type="button" class="toc-font-btn" data-font-choice="sm" aria-pressed="false" data-i18n-aria-label="reader_font_sm" aria-label="偏小字号">A-</button>
+                    <button type="button" class="toc-font-btn active" data-font-choice="md" aria-pressed="true" data-i18n-aria-label="reader_font_md" aria-label="标准字号">A</button>
+                    <button type="button" class="toc-font-btn" data-font-choice="lg" aria-pressed="false" data-i18n-aria-label="reader_font_lg" aria-label="偏大字号">A+</button>
+                </div>
+            </div>
+        </aside>
+        
+    </div>
+</article>
+</main>
+    
+        
+<div id="dyl-search-overlay" class="search-overlay" aria-hidden="true">
+    <div class="search-modal" role="dialog" aria-modal="true" data-i18n-aria-label="search" aria-label="搜索">
+        <div class="search-header">
+            <input type="search" id="dyl-search-input" class="search-input" placeholder="搜索标题、标签或正文…" data-i18n-placeholder="search_placeholder" data-i18n-aria-label="search" autocomplete="off" aria-label="搜索">
+            <span class="search-hint" data-i18n="search_shortcut">输入关键词搜索，按 Esc 关闭</span>
+            <button type="button" id="dyl-search-close" class="search-close" data-i18n-aria-label="search_close" aria-label="关闭搜索">×</button>
+        </div>
+        <div id="dyl-search-results" class="search-results">
+            <div class="search-empty" data-i18n="search_shortcut">输入关键词搜索，按 Esc 关闭</div>
+        </div>
+        <div class="search-footer">
+            <span class="search-footer-keys">
+                <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="search_footer_nav">移动</span></span>
+                <span><kbd>↵</kbd> <span data-i18n="search_footer_open">打开</span></span>
+                <span><kbd>#</kbd> <span data-i18n="search_footer_headings">本页章节</span></span>
+            </span>
+            <span class="search-footer-hint" data-i18n="search_hint">Esc 关闭</span>
+        </div>
+    </div>
+</div>
+
+
+    
+    <div class="polelight-fish" id="dyl-bigfish" data-state="idle" data-fish-msgs="摸摸鱼头，代码零 Bug ✦|按 ⌘K 可秒搜全站与本页章节|咕噜… 架构灵感冒泡中！" data-fish-progress="已读 {pct}，继续加油 ✦" data-fish-done="整篇读完啦，点赞 ✨">
+    <div class="fish-bubble" id="dyl-fish-bubble" role="status" aria-live="polite" hidden></div>
+    <button type="button" class="fish-body-btn" id="dyl-fish-btn" data-i18n-aria-label="fish_label" aria-label="极光大肥鱼">
+        <img class="fish-sprite fish-sprite--idle" src="../../../../../../image/bigfish/idle.webp" alt="" width="112" height="94" loading="lazy" decoding="async" draggable="false">
+        <img class="fish-sprite fish-sprite--pat" src="../../../../../../image/bigfish/pat.webp" alt="" width="112" height="94" loading="lazy" decoding="async" draggable="false">
+        <img class="fish-sprite fish-sprite--drag" src="../../../../../../image/bigfish/drag.webp" alt="" width="112" height="94" loading="lazy" decoding="async" draggable="false">
+    </button>
+    <button type="button" class="fish-hide-btn" id="dyl-fish-hide" data-i18n-aria-label="fish_hide" aria-label="让大肥鱼打盹" title="让大肥鱼打盹">×</button>
+    <button type="button" class="fish-wake-pill" id="dyl-fish-wake" data-i18n-aria-label="fish_wake" aria-label="唤醒大肥鱼" hidden>
+        <span class="fish-wake-dot" aria-hidden="true"></span>
+        <img class="fish-wake-icon" src="../../../../../../image/bigfish/idle.webp" alt="" width="20" height="17" loading="lazy" decoding="async">
+    </button>
+</div>
+
+    <footer class="site-footer">
+    <div class="footer-row">
+        <div class="footer-brand">
+            <div class="footer-logo">DYL521</div>
+            <div class="footer-tagline" data-i18n="footer_tagline">简单地活着，肆意而又精彩。</div>
+        </div>
+        <div class="footer-social">
+            <a href="https://github.com/DYL521" target="_blank" rel="noopener">github</a>
+            
+            <a href="../../../../../../atom.xml">rss</a>
+            <a href="../../../../../../sitemap.xml">sitemap</a>
+            
+            <button type="button" class="footer-shortcuts-btn" data-open-shortcuts data-i18n-aria-label="shortcuts_title" aria-label="键盘快捷键" title="?">?</button>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        
+        
+        <span data-site-posts="250" data-site-tags="176" data-site-year="2020"><span class="status-dot">●</span> <span data-i18n="footer_stats">250 篇文章 · 176 标签 · 自 2020</span></span>
+        <span data-i18n="footer_copyright">© 2020–2026 DYL521 · built with hexo · Polelight</span>
+    </div>
+</footer>
+
+    <script>window.DYL_SEARCH = { url: "../../../../../../search.json?v=e06513849f22" }; window.DYL_I18N = { url: "../../../../../../i18n.json?v=03fce8646f0b" };</script>
+    
+    <script src="/js/polelight.js?v=794c0f2b11af" defer></script>
+</body>
+</html>
