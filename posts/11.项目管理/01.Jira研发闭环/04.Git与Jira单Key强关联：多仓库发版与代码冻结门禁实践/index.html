@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践 // DYL521</title><meta name="description" content="以 4 个前后端仓库为例，区分 Jira 业务发版窗口（Fix Version）与各仓库制品版本，说明 Commit 绑定单个 Story Key、Pre-receive Hook 校验与超时降级，以及拆版和回滚时的核对方法。"><meta name="theme-color" content="#06090d"><link rel="alternate" type="application/atom+xml" title="DYL521" href="/atom.xml"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><link rel="stylesheet" href="/_astro/_slug_.BtTlUqtz.css"></head> <body class="relative min-h-screen bg-[#06090d] text-slate-100 antialiased"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="GcQUD" prefix="r6" component-url="/_astro/TacticalBackdrop.B7geOLtU.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;tactical-backdrop&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalBackdrop&quot;,&quot;value&quot;:true}" data-astro-transition-persist="tactical-backdrop" await-children><div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"><div class="bf-grid-bg absolute inset-0 opacity-60"></div><canvas class="absolute inset-0 h-full w-full"></canvas><div class="bf-scanlines absolute inset-0 opacity-70"></div><div class="absolute inset-0" style="background:radial-gradient(circle at 50% 45%, transparent 48%, rgba(4, 6, 10, 0.72) 100%)"></div></div><!--astro:end--></astro-island> <astro-island uid="22S5kJ" prefix="r7" component-url="/_astro/CommandNav.CUMO6XJq.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;command-nav&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;CommandNav&quot;,&quot;value&quot;:true}" data-astro-transition-persist="command-nav" await-children><header class="sticky top-0 z-40 border-b border-sky-400/20 bg-[#06090d]/85 backdrop-blur-md"><div class="hidden border-b border-sky-400/10 bg-[#080d14]/90 px-4 py-1 text-[10px] tracking-[0.18em] text-slate-400 sm:block"><div class="mx-auto flex max-w-7xl items-center justify-between font-mono-tech"><div class="flex items-center gap-4"><span class="inline-flex items-center gap-1.5 text-emerald-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radio h-3 w-3 animate-pulse"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>UPLINK // ONLINE</span><span>ENGINEERING COMMAND // SHANGHAI</span></div><div class="flex items-center gap-4"><span>COORDS: <!-- -->31.2304° N, 121.4737° E</span><span class="text-amber-400">SCROLL: <!-- -->000<!-- -->%</span></div></div></div><div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3"><a href="/" class="group flex items-center gap-3 text-left"><div class="bf-chamfer-sm flex h-9 w-9 items-center justify-center border border-amber-500/60 bg-amber-500/15 font-display text-sm font-bold tracking-wider text-amber-400 transition group-hover:bg-amber-500 group-hover:text-slate-950">BF</div><div><div class="font-display text-base font-bold tracking-[0.14em] text-slate-100">DYL521<span class="ml-2 text-xs font-medium text-sky-400">// CMD</span></div><div class="font-mono-tech text-[10px] tracking-[0.12em] text-slate-400">TACTICAL ENGINEERING LOG</div></div></a><nav class="hidden items-center gap-1 md:flex" aria-label="主导航"><a href="/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition bg-amber-500/18 text-amber-300 ring-1 ring-amber-400/50"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">01</span><span class="font-display font-semibold tracking-wider">指挥台</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">COMMAND</span></a><a href="/posts/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">02</span><span class="font-display font-semibold tracking-wider">战报库</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">ARCHIVE</span></a><a href="/#loadout" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">03</span><span class="font-display font-semibold tracking-wider">兵种配置</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">LOADOUT</span></a><a href="/about/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">04</span><span class="font-display font-semibold tracking-wider">单兵档案</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">DOSSIER</span></a></nav><div class="flex items-center gap-2"><button type="button" class="bf-chamfer-sm flex items-center gap-2 border border-sky-400/30 bg-sky-400/10 px-3 py-1.5 font-mono-tech text-xs text-sky-200 transition hover:border-amber-400/60 hover:bg-amber-500/15 hover:text-amber-200" title="打开战术终端 (Cmd/Ctrl + K)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3.5 w-3.5"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span class="hidden sm:inline">TERMINAL</span><kbd class="rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] text-slate-400">⌘K</kbd></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-sky-400/30 bg-sky-400/10 text-sky-300" title="切换动态战术背景"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3.5 w-3.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg><span>FX:<!-- -->ON</span></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-slate-700 bg-slate-900/60 text-slate-400 hover:text-slate-200" title="切换战术微音效"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume-x h-3.5 w-3.5"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></svg><span>SFX:<!-- -->OFF</span></button><button type="button" class="inline-flex h-9 w-9 items-center justify-center border border-sky-400/25 bg-slate-900/80 text-slate-200 md:hidden" aria-label="切换导航菜单"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-4 w-4"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div><div class="h-[2px] w-full bg-slate-900"><div class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-amber-500 transition-[width] duration-150" style="width:0%"></div></div></header><!--astro:end--></astro-island> <astro-island uid="Z3y6wg" prefix="r8" component-url="/_astro/TacticalTerminal.x_7-nYbR.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalTerminal&quot;,&quot;value&quot;:true}"></astro-island> <astro-island uid="2aNO1O" prefix="r9" component-url="/_astro/ShortcutCheatsheet.GcYf3YoE.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ShortcutCheatsheet&quot;,&quot;value&quot;:true}"></astro-island> <main class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:py-12">  <div class="mb-5 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-slate-400"> <a href="/" class="hover:text-amber-400">COMMAND</a> <span class="text-slate-600">/</span> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <span class="text-slate-600">/</span> <span class="text-sky-400">OP-011</span> </div>  <header class="bf-chamfer mb-8 overflow-hidden border border-sky-400/25 bg-[#0b121b]/90 backdrop-blur-md">  <div class="p-6 sm:p-8"> <div class="flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px] tracking-[0.16em]"> <div class="flex flex-wrap items-center gap-3"> <span class="border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 text-amber-300"> OP-011 </span> <span class="text-sky-400">SECTOR // 项目管理</span> </div> <span class="text-slate-400"> 2026-12-03 // 12 MIN READ // 4028 WORDS
+</span> </div> <h1 class="mt-4 font-display text-2xl font-bold leading-tight text-white sm:text-4xl"> Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践 </h1> <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base"> 以 4 个前后端仓库为例，区分 Jira 业务发版窗口（Fix Version）与各仓库制品版本，说明 Commit 绑定单个 Story Key、Pre-receive Hook 校验与超时降级，以及拆版和回滚时的核对方法。 </p> <div class="mt-5 flex flex-wrap items-center gap-2"> <span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> 项目管理 </span><span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> Jira研发闭环 </span> <span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#项目管理 </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#Jira </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#Git </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#研发效能 </span> </div> </div> </header>  <div class="grid gap-8 lg:grid-cols-12"> <article class="bf-prose-wrap bf-chamfer-tr min-w-0 border border-sky-400/18 bg-[#080d14]/92 p-6 backdrop-blur-md sm:p-9 lg:col-span-8"> <div class="bf-prose">
+<nav aria-label="研发闭环系列"><a href="../01.Jira核心对象模型与父子工时账本设计/">1 怎么拆单</a> · <a href="../02.Jira五角色泳道与12态研发闭环工作流设计/">2 谁来推进</a> · <a href="../03.Jira工时汇总算法、财务科目隔离与防篡改审计体系/">3 怎样对账</a> · <strong aria-current="page">4 怎样发版</strong> · <a href="../05.Jira跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练/">5 一起演练</a></nav>
+
+<div class="doc-hero">
+  <div class="doc-hero-title">四个仓库一起上线，回滚时该退哪一个？</div>
+  <p class="doc-hero-lead">房态页和预订接口约在同一晚发布。上线后只有预订接口报错，值班同事知道这次发版叫 V1.0，却查不到后端上一版镜像的编号。要把回滚范围缩小到单个服务，发版前就得把业务窗口和各仓库交付物拆开记录。</p>
+</div>
+
+<p>下面的做法以智慧酒店系统的 4 个独立代码仓库（2 个前端 + 2 个后端）为例，用同一张需求单 <code>HMS-101</code> 贯穿分支创建、提交校验、延期拆版和回滚核对。</p>
+
+<h2 id="1-多仓库协作的痛点与两层版本原则">业务发版窗口相同，仓库版本各自递增</h2>
+
+<p>Jira 会为每张工单生成唯一编号，称为 <strong>Issue Key（工单编号，如 <code>HMS-101</code>）</strong>。当一条需求跨越多个仓库时，如果强行把 4 个仓库的版本号拧成同一个 <code>v1.0.0</code>，只要其中一个服务单独修了一次线上缺陷，四边版本号就会立刻错位。</p>
+
+<p>更稳妥的做法是把版本号拆成两层：</p>
+
+<div class="cards">
+  <div class="card">
+    <div class="card-title"><span class="tag tag-b">第一层</span> 业务发版窗口</div>
+    由 Jira Story（需求故事单）的 <strong>Fix Version（修复版本，表示这条需求计划在哪个业务发版窗口交付）</strong> 统一管理，例如 <code>V1.0（2026-12-15）</code>。产品、测试和运维按这个窗口对齐交付范围。
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="tag tag-g">第二层</span> 仓库独立制品版本</div>
+    每个仓库保留各自的 <strong>SemVer（Semantic Versioning，语义化版本号，格式为 <code>主版本.次版本.修订号</code>）</strong>、<strong>Git Tag（代码标签，指向某次不可变提交的版本标记）</strong> 和 <strong>Artifact（构建制品，如容器镜像或前端静态资源包）</strong>，互不牵连。
+  </div>
+</div>
+
+<p>两层之间通过一张发布清单建立映射。发版前由流水线或发布负责人补齐下表，回滚时直接按表操作，同时核对接口字段和数据库迁移是否向下兼容：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>仓库</th>
+      <th>业务窗口（Fix Version）</th>
+      <th>本次 Git Tag（SemVer）</th>
+      <th>Commit SHA</th>
+      <th>本次 Artifact 摘要</th>
+      <th>回滚目标（上一版）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>hotel-admin-web</code></td>
+      <td><code>V1.0</code></td>
+      <td><code>v2.3.1</code></td>
+      <td><code>a18c4f2</code></td>
+      <td><code>web-admin:v2.3.1@sha256:9f12...</code></td>
+      <td><code>v2.3.0</code></td>
+    </tr>
+    <tr>
+      <td><code>guest-miniapp</code></td>
+      <td><code>V1.0</code></td>
+      <td><code>v1.8.0</code></td>
+      <td><code>7b03d19</code></td>
+      <td><code>miniapp-dist-v1.8.0.tar.gz</code></td>
+      <td><code>v1.7.4</code></td>
+    </tr>
+    <tr>
+      <td><code>room-booking-svc</code></td>
+      <td><code>V1.0</code></td>
+      <td><code>v4.1.2</code></td>
+      <td><code>e4219a0</code></td>
+      <td><code>booking-svc:v4.1.2@sha256:3c8e...</code></td>
+      <td><code>v4.1.1</code></td>
+    </tr>
+    <tr>
+      <td><code>billing-settle-svc</code></td>
+      <td><code>V2.0</code>（已拆版延期）</td>
+      <td><code>v3.0.5</code></td>
+      <td><code>5d91c77</code></td>
+      <td>本次不发布</td>
+      <td>维持 <code>v3.0.4</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="2-为什么坚持单-key-绑定-story而不是-sub-task-或双-key">为什么 Commit 只绑单个 Story Key</h2>
+
+<p>本系列里，开发工时记在个人名下的 <strong>Sub-task（子任务）</strong> 上，而 Git 分支名和 <strong>Commit Message（提交说明）</strong> 统一只写父级 Story 的 Issue Key（如 <code>[HMS-101]</code>）。选这种写法不是因为 Jira 只能这样配，而是另外两种常见方案在多仓库发版时会引入额外成本：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>关联方案</th>
+      <th>提交示例</th>
+      <th>换用该方案会遇到的具体问题</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>单 Key 绑 Story（本例选用）</strong></td>
+      <td><code>[HMS-101] 房态锁定校验</code></td>
+      <td>需配合服务端钩子核查提交人是否已在 Story 下建开发子任务，否则容易漏记工时。</td>
+    </tr>
+    <tr>
+      <td>只绑 Sub-task Key</td>
+      <td><code>[HMS-105] 房态锁定校验</code></td>
+      <td>Sub-task 没有“待发版”冻结状态；4 个仓库若按各自 Sub-task 拉分支，联调和合码容易冲突；要查 <code>V1.0</code> 涉及哪些提交，必须先把所有 Sub-task 编号拼全；服务端冻结校验也还是得反查父级 Story。</td>
+    </tr>
+    <tr>
+      <td>同时写 Story + Sub-task 双 Key</td>
+      <td><code>[HMS-101][HMS-105] 房态锁定校验</code></td>
+      <td>每条提交都要核对两个编号，变基或 <strong>Cherry-pick（挑选提交，将单个提交复制到另一分支）</strong> 时更容易漏写或写错；而 Git 提交本身已带提交人邮箱、仓库名和时间戳，追溯到具体研发并不需要第二个编号。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout note">
+  <strong>两种例外情况</strong>：第一，如果有人误填了 Sub-task Key，服务端钩子应反查其父级 Story Key 并提示改写；若父级 Story 已进入冻结态，照样拒绝推送。第二，需求关闭封账后的线上独立缺陷，直接按 Bug 工单号（如 <code>MEM-901</code>）拉 <strong>Hotfix（紧急修复，面向已上线缺陷的独立修复分支）</strong> 分支 <code>hotfix/MEM-901</code>，提交写 <code>[MEM-901]</code>，避免回溯修改已经归档的历史 Story 分支。
+</div>
+
+<p>此外，Jira 支持 <strong>Smart Commits（智能提交，在 Commit Message 中附加 <code>#time</code>、<code>#comment</code>、<code>#transition</code> 等指令，推送时自动在 Jira 登记工时或流转状态）</strong>。本例不建议在多仓库场景用 Smart Commits 自动记工时：Commit 绑在 Story 上，而工时账本要求记在个人开发 Sub-task 下，如果直接用 <code>#time</code> 写回 Story，会把工时记错层级（账本规则见第 3 篇）。</p>
+
+<h2 id="3-多仓库单-key-关联与待发版冻码全景">从一次提交追到线上制品</h2>
+
+<h3 id="31-4-仓库单-key-绑定与-pre-receive-hook-架构">四个仓库怎样共用同一个需求编号</h3>
+
+<div class="doc-diagram">
+  <div class="doc-diagram-bar"><span>图 4-1　四仓库单 Key 绑定、延期拆版与待发版冻结路径</span></div>
+  <div class="doc-diagram-scroll">
+    <svg role="img" viewBox="0 0 1160 325" xmlns="http://www.w3.org/2000/svg" aria-label="Git与Jira单Key关联图">
+      <defs>
+        <marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/></marker>
+        <marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+      </defs>
+      <rect width="1160" height="325" fill="#f8fafc"/>
+
+      <rect x="16" y="18" width="246" height="142" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="139" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Story：HMS-101</text>
+      <text x="139" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Fix Version：V1.0</text>
+      <text x="139" y="84" text-anchor="middle" font-size="11" fill="#15803d">7.待开发~9.待测试 → 允许提交</text>
+      <text x="139" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">11.待发版/12.关闭 → Hook 拦截</text>
+      <rect x="28" y="118" width="222" height="30" rx="5" fill="#dbeafe"/>
+      <text x="139" y="137" text-anchor="middle" font-size="10.5" fill="#1e3a8a">研发在 Sub-task 记工时 · Git 认本 Key</text>
+
+      <rect x="16" y="180" width="246" height="124" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+      <text x="139" y="204" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">拆分 Story：HMS-102</text>
+      <text x="139" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">Fix Version：V2.0（延期）</text>
+      <text x="139" y="246" text-anchor="middle" font-size="11" fill="#475569">不同批上线，拆出同级新 Story！</text>
+      <text x="139" y="266" text-anchor="middle" font-size="11" fill="#15803d">独立分支 · 与 V1 冻结互不阻塞</text>
+      <text x="139" y="288" text-anchor="middle" font-size="10.2" fill="#92400e">对应 Sub-task 同步「更改父级」</text>
+
+      <rect x="312" y="14" width="466" height="150" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+      <text x="545" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">同批 V1.0 上线：2 前端 + 1 后端（各自独立仓库与 Tag，共用单 Key）</text>
+      <rect x="326" y="46" width="438" height="26" rx="5" fill="#dbeafe"/>
+      <text x="336" y="63" font-size="10.5" font-family="monospace" fill="#1e3a8a">前端1 hotel-admin-web  (v2.3.1) → feature/HMS-101 | [HMS-101]</text>
+      <rect x="326" y="78" width="438" height="26" rx="5" fill="#dbeafe"/>
+      <text x="336" y="95" font-size="10.5" font-family="monospace" fill="#1e3a8a">前端2 guest-miniapp    (v1.8.0) → feature/HMS-101 | [HMS-101]</text>
+      <rect x="326" y="110" width="438" height="26" rx="5" fill="#dcfce7"/>
+      <text x="336" y="127" font-size="10.5" font-family="monospace" fill="#14532d">后端1 room-booking-svc (v4.1.2) → feature/HMS-101 | [HMS-101]</text>
+      <text x="545" y="154" text-anchor="middle" font-size="10.5" fill="#475569">同仓多人并行：各自拉 feature/HMS-101-姓名 → MR 合回 feature/HMS-101</text>
+
+      <rect x="312" y="180" width="466" height="124" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+      <text x="545" y="202" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">延期至 V2.0：后端 2 账务结算仓迁移（不阻塞 V1 封版）</text>
+      <rect x="326" y="214" width="438" height="28" rx="5" fill="#fef3c7"/>
+      <text x="336" y="232" font-size="10.5" font-family="monospace" fill="#92400e">后端2 billing-settle-svc(v3.0.5) → feature/HMS-102 | [HMS-102]</text>
+      <text x="545" y="264" text-anchor="middle" font-size="11" fill="#475569">1. 代码从 V1 分支剥离至 feature/HMS-102，Commit 改用 [HMS-102]</text>
+      <text x="545" y="286" text-anchor="middle" font-size="11" fill="#475569">2. Jira 中将后端 2 开发子工单「更改父级」至 HMS-102，工时整体迁走</text>
+
+      <line x1="262" y1="88" x2="309" y2="88" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ga)"/>
+      <line x1="262" y1="242" x2="309" y2="242" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ga)"/>
+
+      <rect x="826" y="18" width="318" height="286" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+      <text x="985" y="44" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">Git Pre-receive Hook 单 Key 门禁</text>
+
+      <rect x="842" y="58" width="286" height="54" rx="6" fill="#fff" stroke="#fecaca"/>
+      <text x="985" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">1. 坚持单 Key（零心智负担）</text>
+      <text x="985" y="94" text-anchor="middle" font-size="10.5" fill="#475569">Commit 只填 1 个 Story Key</text>
+      <text x="985" y="107" text-anchor="middle" font-size="10" fill="#64748b">靠 Git 提交人+仓库名自动追溯到具体研发</text>
+
+      <rect x="842" y="122" width="286" height="54" rx="6" fill="#fff" stroke="#fecaca"/>
+      <text x="985" y="141" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">2. 误填子工单 Key 自动防呆</text>
+      <text x="985" y="158" text-anchor="middle" font-size="10.5" fill="#b45309">自动识别父级并提示改填 Story Key</text>
+      <text x="985" y="171" text-anchor="middle" font-size="10" fill="#b91c1c">若父单已冻结，照样直接拒绝提交</text>
+
+      <rect x="842" y="186" width="286" height="48" rx="6" fill="#fff" stroke="#fecaca"/>
+      <text x="985" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">3. 实时查 Jira 状态一键冻结</text>
+      <text x="985" y="222" text-anchor="middle" font-size="10.5" fill="#b91c1c">处于「11.待发版 / 12.关闭」→ 全仓库拦截</text>
+
+      <rect x="842" y="244" width="286" height="46" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+      <text x="985" y="263" text-anchor="middle" font-size="10.8" font-weight="700" fill="#78350f">过渡期：分支保护 + MR 人工核对 Jira 状态</text>
+      <text x="985" y="280" text-anchor="middle" font-size="10.5" fill="#78350f">目标态：最小权限只读 PAT + Hook 硬控</text>
+
+      <line x1="778" y1="88" x2="823" y2="120" stroke="#dc2626" stroke-width="2" marker-end="url(#ra)"/>
+      <line x1="778" y1="242" x2="823" y2="205" stroke="#dc2626" stroke-width="2" marker-end="url(#ra)"/>
+    </svg>
+  </div>
+  <div class="doc-diagram-cap">图 4-1 重点看上下两条线的分离：上半部 3 个仓库共用 <code>HMS-101</code> 同步受 V1.0 状态冻结约束；下半部延期的 <code>billing-settle-svc</code> 拆出新单 <code>HMS-102</code> 后走独立分支，V1.0 封版时不会阻断 V2.0 继续提交。</div>
+</div>
+
+<h3 id="32-研发日常操作三步曲">开发、合码与延期拆版</h3>
+
+<ol class="doc-steps">
+  <li><strong>在 Jira 维护自己的开发 Sub-task</strong>：认领本人开发子任务，填好初始预估，按日登记 <strong>Worklog（工时日志）</strong>，开发完成后关闭该子任务。</li>
+  <li><strong>在 Git 统一使用 Story Key</strong>：涉及到的每个仓库都拉 <code>feature/HMS-101</code>，Commit Message 以 <code>[HMS-101]</code> 开头。如果同一仓库有两位研发并行改代码，各自先拉 <code>feature/HMS-101-姓名</code>，再通过 <strong>MR / PR（Merge Request / Pull Request，合并请求）</strong> 合回 <code>feature/HMS-101</code>。</li>
+  <li><strong>延期拆版或发版撤包</strong>：定版前确认某个仓库赶不上 <code>V1.0</code>，拆出同级新 Story <code>HMS-102</code>（Fix Version 改为 <code>V2.0</code>），在 Git 中把延期改动切到 <code>feature/HMS-102</code>（必要时用 <code>git cherry-pick</code> 迁移提交并改写提交前缀为 <code>[HMS-102]</code>），同时在 Jira 里把对应开发 Sub-task「更改父级」到 <code>HMS-102</code>。若代码已进入 <code>11.待发版</code> 才发现问题，需要运维执行「发版回退」并由管理组退回开发态后，仓库门禁才会重新放行推送。</li>
+</ol>
+
+<p>在 <code>room-booking-svc</code> 仓库中，研发日常拉分支和提交的输入如下：</p>
+
+<pre><code class="language-bash">git checkout -b feature/HMS-101
+git commit -m "[HMS-101] 新增房态库存乐观锁校验"
+git push -u origin feature/HMS-101</code></pre>
+
+<p>如果 <code>HMS-101</code> 正处于 <code>7.待开发</code> 到 <code>9.待测试</code> 之间，且提交人名下存在对应的开发 Sub-task，推送正常返回 <code>[new branch] feature/HMS-101 -&gt; feature/HMS-101</code>，同时 Jira 工单右侧的 Development 面板会自动关联这条分支和提交。</p>
+
+<h2 id="4-pre-receive-hook-五步校验与分阶段推广">在服务端检查推送</h2>
+
+<h3 id="41-服务端五步校验流水线">接收推送前检查哪五件事</h3>
+
+<p><strong>Pre-receive Hook（Git 服务端接收前钩子）</strong>运行在 Git 服务器上，在分支或标签引用被更新之前触发。它与本地 <strong>pre-commit hook（本地提交前钩子）</strong> 的核心区别在于：本地钩子依赖每台开发机自行安装，且一条 <code>git commit --no-verify</code> 就能绕过；而 <code>pre-receive</code> 在服务端强制执行，无法从客户端跳过，只要脚本返回非零退出码，整次推送的所有引用更新都会被原子拒绝。</p>
+
+<p>先确认所用的 Git 托管平台允许配置服务端钩子（例如自建 GitLab 的 Custom Hooks、Gitea / Bitbucket Server 服务端钩子；如果是托管 SaaS 平台不支持 <code>pre-receive</code>，则只能退而求其次用分支保护 + CI 状态检查在合并阶段拦截）。</p>
+
+<p>推送到达服务端时，Git 会通过标准输入向 <code>pre-receive</code> 传入本次要更新的每一条引用，格式为 <code>&lt;old-oid&gt; &lt;new-oid&gt; &lt;ref-name&gt;</code>：</p>
+
+<pre><code class="language-text">8c2e10a4d9... 3f71b2c8e1... refs/heads/feature/HMS-101</code></pre>
+
+<p>钩子拿到待合入的新增提交区间后，按下面 5 步依次检查：</p>
+
+<ol class="doc-steps">
+  <li><strong>解析 Commit Message</strong>：用正则提取形如 <code>[HMS-101]</code> 的 Issue Key。纯 Merge Commit（合并提交）和发版机器人账号按白名单放行，避免阻断自动打 Tag 或自动合码。</li>
+  <li><strong>查询 Jira Issue Type（问题类型）</strong>：使用最小权限的只读 <strong>PAT（Personal Access Token，个人访问令牌）</strong> 调用 Jira REST API（如 <code>GET /rest/api/2/issue/{key}?fields=issuetype,status,parent,subtasks</code>）。如果提交里误填了 Sub-task Key，反查其 <code>parent.key</code> 并拒绝推送，提示改填父级 Story Key；如果填的是线上 Bug Key，则按 Bug 工作流状态校验。</li>
+  <li><strong>检查冻结状态</strong>：读取工单的 <code>status.name</code>。只要 Story 处于 <code>11.待发版</code> 或 <code>12.关闭</code>，立即拒绝推送，避免已封版代码被静默改写。</li>
+  <li><strong>核查提交人名下的开发 Sub-task</strong>：按提交人邮箱（Git <code>author email</code> 与 Jira 用户邮箱对齐）核查该 Story 下是否至少存在一条 <code>Assignee = 提交人</code> 的开发 Sub-task，防止代码进了仓库却漏建单、漏录工时。</li>
+  <li><strong>放行并写入审计日志</strong>：全部通过后返回退出码 <code>0</code>，记录仓库名、提交哈希、提交人和校验耗时，便于后续排查误拦或超时。</li>
+</ol>
+
+<p>当开发误把代码推向已经进入 <code>11.待发版</code> 的 <code>HMS-101</code> 时，客户端终端会看到明确的拒绝原因（而不是模糊的权限报错）：</p>
+
+<pre><code class="language-text">remote: [Jira-Gate] REJECTED: commit 3f71b2c8e1 references HMS-101
+remote: [Jira-Gate] Story HMS-101 is in frozen status: 11.待发版
+remote: [Jira-Gate] 如需修复，请先联系运维执行「发版回退」并由管理组退回开发状态。
+To ssh://git.example.com/hotel/room-booking-svc.git
+ ! [remote rejected] feature/HMS-101 -&gt; feature/HMS-101 (pre-receive hook declined)</code></pre>
+
+<p><strong>接口超时与 Jira 不可用时的降级策略</strong>必须在上线前定清楚，不能等到 Jira 重启时让全员卡死：</p>
+
+<ul>
+  <li><strong>同次推送内缓存</strong>：一次推送可能包含 10 条指向 <code>HMS-101</code> 的提交，钩子在进程内存里按 Issue Key 去重，每个 Key 只查一次 Jira API，单次 HTTP 连接与读取超时控制在 2~3 秒内。</li>
+  <li><strong>按分支等级区分降级策略</strong>：</li>
+</ul>
+
+<table>
+  <thead>
+    <tr>
+      <th>目标分支</th>
+      <th>Jira 超时或 5xx 时的策略</th>
+      <th>原因与后续动作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>日常开发分支（<code>feature/*</code>）</td>
+      <td><strong>Fail-open（超时放行并告警）</strong></td>
+      <td>Jira 维护或短时抖动不应阻断全员开发提交；钩子把未校验的 Commit SHA 写入告警队列，Jira 恢复后异步补查。</td>
+    </tr>
+    <tr>
+      <td>受保护发布分支（<code>release/*</code>、<code>main</code>）</td>
+      <td><strong>Fail-closed（超时拒绝）</strong></td>
+      <td>发版窗口内宁可等待 Jira 恢复，也不能让未经状态确认的代码进入封版分支；同时为发布管理员保留明确的应急豁免通道并记录审计日志。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="42-从软控到硬控的三阶段推广路线">从只告警到拒绝不合规推送</h3>
+
+<p>第一天就对所有仓库开启全面拦截，通常会因为历史分支、邮箱不一致或机器人账号白名单遗漏而频繁误伤。更平滑的推进顺序是分三步：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>阶段</th>
+      <th>建议周期</th>
+      <th>门禁动作</th>
+      <th>退出本阶段的条件</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>阶段一：仅告警不阻断</strong></td>
+      <td>2 周</td>
+      <td>校验 Commit 格式和邮箱映射，不合规只在终端打印提示并记入异常统计，退出码仍返回 <code>0</code>。</td>
+      <td>不合规提交比例降到 5% 以下，且白名单与邮箱映射问题全部清零。</td>
+    </tr>
+    <tr>
+      <td><strong>阶段二：启用冻结态拦截</strong></td>
+      <td>2 周</td>
+      <td>只对 <code>11.待发版</code> 和 <code>12.关闭</code> 返回非零退出码；无 Sub-task 仍仅告警。</td>
+      <td>完整跑完至少 2 个发版周期，未出现因钩子超时导致的非预期阻塞。</td>
+    </tr>
+    <tr>
+      <td><strong>阶段三：全量校验</strong></td>
+      <td>持续运行</td>
+      <td>开启「无开发 Sub-task 拦截」，将代码提交与工时账本对齐。</td>
+      <td>保留临时支援与多子任务两类边界规则，定期抽查告警队列。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="5-两个高频边界问题的标准解法">两种容易误拦的提交</h2>
+
+<h3 id="51-提交人在-story-下没有开发-sub-task-怎么办">临时帮忙改代码的人没有开发子任务怎么办</h3>
+
+<div class="callout warn">
+  <strong>排查与处理</strong>：钩子按 Git 提交人邮箱核查 <code>HMS-101</code> 下是否存在 <code>Assignee = 提交人</code> 的开发 Sub-task。全量校验开启后，没有子任务的提交会被拒绝，终端提示先在 <code>HMS-101</code> 下新建或认领一条开发 Sub-task 再推送。这样临时支援的工作量也能记入对应需求，避免事后对不上工时账本。如果是负责点按钮合码的维护者，纯 Merge Commit 走白名单豁免，不需要为此单独建开发子任务。
+</div>
+
+<h3 id="52-同一人在-story-下有多个开发-sub-task-怎么对应">同一人在一个 Story 下有多个开发子任务怎么办</h3>
+
+<div class="callout tip">
+  <strong>规则边界</strong>：钩子只校验该提交人在 <code>HMS-101</code> 下是否存在 <strong>至少 1 个开发 Sub-task</strong>，且父级 Story 未冻结，满足即放行。不需要把每一条 Commit 拆开绑定到具体的 Sub-task，工时由研发本人在 Jira 各条子任务里分别登记，再自动汇总到 Story。为减少切换成本，建议同一人在同一 Story 的同一个仓库下只建 1 条开发 Sub-task。
+</div>
+
+<h2 id="6-本篇小结与官方参考资料">用一次回滚和一次测试推送验收</h2>
+
+<p>把门禁切到正式仓库前，先在测试仓库按下面清单逐项验证。只有正向和反向都能查通，发版夜值班同事才能按图索骥：</p>
+
+<ul class="doc-checklist">
+  <li><strong>反向可查</strong>：随便拿一条线上镜像摘要，能在发布清单里定位到对应的构建记录、Git Tag、Commit SHA 和需求单 <code>HMS-101</code>。</li>
+  <li><strong>正向可退</strong>：从 <code>HMS-101</code> 出发，能列出本次实际发布的 3 个仓库制品以及它们各自的上一版版本号（已拆版到 <code>HMS-102</code> 的第 4 个仓库不在回滚范围内）。</li>
+  <li><strong>多引用原子拒绝</strong>：在测试仓库同时推送两个分支，其中一个分支关联已进入 <code>11.待发版</code> 的 Story，确认整次推送都被 <code>pre-receive</code> 拒绝且返回可读提示。</li>
+  <li><strong>降级演练通过</strong>：在测试环境模拟 Jira API 超时，确认 <code>feature/*</code> 按预期放行并落盘告警日志，<code>release/*</code> 按预期拒绝推送。</li>
+</ul>
+
+<h3 id="参考资料atlassian-amp-git-官方文档">参考资料</h3>
+
+<ul>
+  <li><a href="https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/" target="_blank" rel="noopener">Reference issues in your development work — Atlassian Support</a>（在分支、Commit 与 PR/MR 中引用 Jira Issue Key 的说明）</li>
+  <li><a href="https://support.atlassian.com/jira-software-cloud/docs/process-issues-with-smart-commits/" target="_blank" rel="noopener">Process issues with Smart Commits — Atlassian Support</a>（Jira Smart Commits 语法与适用边界）</li>
+  <li><a href="https://support.atlassian.com/jira-software-cloud/docs/enable-releases-and-versions/" target="_blank" rel="noopener">Enable releases and versions — Atlassian Support</a>（Jira Fix Version / Release 发版窗口管理）</li>
+  <li><a href="https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks" target="_blank" rel="noopener">Customizing Git — Git Hooks (Server-Side pre-receive)</a>（Git 官方服务端 Pre-receive Hook 机制）</li>
+  <li><a href="https://git-scm.com/docs/githooks#pre-receive" target="_blank" rel="noopener">githooks — pre-receive</a>（<code>pre-receive</code> 钩子标准输入格式与退出码约定）</li>
+</ul>
+
+<nav aria-label="按顺序阅读"><a href="../03.Jira工时汇总算法、财务科目隔离与防篡改审计体系/">上一篇：怎样对账</a> · <a href="../05.Jira跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练/">下一篇：一起演练</a></nav>
+</div> <nav class="mt-12 grid gap-4 border-t border-sky-400/20 pt-6 sm:grid-cols-2" aria-label="相邻战报"> <a href="/posts/11.项目管理/01.Jira研发闭环/05.Jira跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-amber-400">&larr; PREV // OP-010</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> Jira 跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练 </div> </a> <a href="/posts/11.项目管理/01.Jira研发闭环/03.Jira工时汇总算法、财务科目隔离与防篡改审计体系/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 text-right transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-sky-400">NEXT // OP-012 &rarr;</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> Jira 工时汇总算法、财务科目隔离与防篡改审计体系 </div> </a> </nav> </article> <aside class="lg:col-span-4"> <div class="sticky top-24 space-y-5"> <div class="bf-chamfer-sm max-h-[70vh] overflow-y-auto border border-sky-400/22 bg-[#0b1119]/88 p-5 backdrop-blur-md"> <div class="flex items-center justify-between border-b border-sky-400/15 pb-2.5 font-mono-tech text-[11px] tracking-[0.16em]"> <span class="text-amber-400">SQUAD MAP // TOC</span> <span class="text-sky-300"> <span id="toc-progress-pct">0%</span> · <span id="toc-remaining-eta">~12 MIN LEFT</span> </span> </div> <nav class="mt-3 space-y-1.5" aria-label="文章目录"> <a href="#1-多仓库协作的痛点与两层版本原则" data-toc-slug="1-多仓库协作的痛点与两层版本原则" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 业务发版窗口相同，仓库版本各自递增 </a><a href="#2-为什么坚持单-key-绑定-story而不是-sub-task-或双-key" data-toc-slug="2-为什么坚持单-key-绑定-story而不是-sub-task-或双-key" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 为什么 Commit 只绑单个 Story Key </a><a href="#3-多仓库单-key-关联与待发版冻码全景" data-toc-slug="3-多仓库单-key-关联与待发版冻码全景" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 从一次提交追到线上制品 </a><a href="#31-4-仓库单-key-绑定与-pre-receive-hook-架构" data-toc-slug="31-4-仓库单-key-绑定与-pre-receive-hook-架构" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 四个仓库怎样共用同一个需求编号 </a><a href="#32-研发日常操作三步曲" data-toc-slug="32-研发日常操作三步曲" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 开发、合码与延期拆版 </a><a href="#4-pre-receive-hook-五步校验与分阶段推广" data-toc-slug="4-pre-receive-hook-五步校验与分阶段推广" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 在服务端检查推送 </a><a href="#41-服务端五步校验流水线" data-toc-slug="41-服务端五步校验流水线" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 接收推送前检查哪五件事 </a><a href="#42-从软控到硬控的三阶段推广路线" data-toc-slug="42-从软控到硬控的三阶段推广路线" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 从只告警到拒绝不合规推送 </a><a href="#5-两个高频边界问题的标准解法" data-toc-slug="5-两个高频边界问题的标准解法" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 两种容易误拦的提交 </a><a href="#51-提交人在-story-下没有开发-sub-task-怎么办" data-toc-slug="51-提交人在-story-下没有开发-sub-task-怎么办" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 临时帮忙改代码的人没有开发子任务怎么办 </a><a href="#52-同一人在-story-下有多个开发-sub-task-怎么对应" data-toc-slug="52-同一人在-story-下有多个开发-sub-task-怎么对应" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 同一人在一个 Story 下有多个开发子任务怎么办 </a><a href="#6-本篇小结与官方参考资料" data-toc-slug="6-本篇小结与官方参考资料" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 用一次回滚和一次测试推送验收 </a><a href="#参考资料atlassian-amp-git-官方文档" data-toc-slug="参考资料atlassian-amp-git-官方文档" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 参考资料 </a> </nav> </div> <div class="bf-chamfer-sm border border-sky-400/20 bg-[#0b1119]/82 p-5 font-mono-tech text-xs"> <div class="text-[11px] tracking-[0.16em] text-sky-400">BRIEFING ACTIONS</div> <div class="mt-3 flex flex-col gap-2"> <a href="/posts/" class="border border-sky-400/25 bg-slate-950/60 px-3 py-2 text-center text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">
+&larr; 返回战报档案库
+</a> </div> </div> </div> </aside> </div> <astro-island uid="2aq1gl" prefix="r5" component-url="/_astro/DossierEnhancer.WOT-3qKV.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;totalMinutes&quot;:[0,12]}" ssr client="load" opts="{&quot;name&quot;:&quot;DossierEnhancer&quot;,&quot;value&quot;:true}" await-children><div class="fixed right-5 bottom-6 z-30 flex flex-col items-end gap-2.5"><button type="button" class="bf-chamfer-sm flex items-center gap-1.5 border px-3 py-2 font-mono-tech text-[11px] backdrop-blur-md transition border-sky-400/30 bg-[#0b1119]/85 text-slate-300 hover:border-amber-400/60 hover:text-amber-300" title="切换专注阅读模式（弱化背景特效）"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye h-3.5 w-3.5"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="hidden sm:inline">FOCUS</span></button></div><!--astro:end--></astro-island>  </main> <footer class="relative z-10 mt-16 border-t border-sky-400/15 bg-[#06090d]/85 backdrop-blur-md"> <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-6 font-mono-tech text-xs text-slate-400 sm:flex-row sm:items-center"> <div> <span class="text-amber-400">DYL521</span> <span class="mx-2 text-slate-600">//</span> <span>BATTLEFIELD TACTICAL ENGINEERING JOURNAL</span> </div> <div class="flex flex-wrap items-center gap-4"> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <a href="/about/" class="hover:text-amber-400">DOSSIER</a> <a href="/posts/dyl521-resume/" class="hover:text-amber-400">RESUME</a> <a href="/atom.xml" class="hover:text-sky-400">RSS</a> <button type="button" onclick="window.dispatchEvent(new CustomEvent('bf:open-shortcuts'))" class="border border-sky-400/25 bg-slate-900/70 px-1.5 py-0.5 text-[10px] text-sky-300 hover:border-amber-400 hover:text-amber-300" title="快捷键速查 (?)">
+[?] KEYS
+</button> <a href="https://github.com/DYL521" target="_blank" rel="noreferrer" class="hover:text-sky-400">
+GITHUB
+</a> </div> </div> </footer> </body></html> <script type="module" src="/_astro/_...slug_.astro_astro_type_script_index_0_lang.xY3YbTYz.js"></script>

@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Jira 工时汇总算法、财务科目隔离与防篡改审计体系 // DYL521</title><meta name="description" content="以智慧酒店管理系统（HMS）为例，拆解 Jira 工时三级汇总验算、按单据类型区分研发与运维财务科目，以及 12 个工作流状态下的防篡改权限边界与巡检做法。"><meta name="theme-color" content="#06090d"><link rel="alternate" type="application/atom+xml" title="DYL521" href="/atom.xml"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><link rel="stylesheet" href="/_astro/_slug_.BtTlUqtz.css"></head> <body class="relative min-h-screen bg-[#06090d] text-slate-100 antialiased"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="GcQUD" prefix="r6" component-url="/_astro/TacticalBackdrop.B7geOLtU.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;tactical-backdrop&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalBackdrop&quot;,&quot;value&quot;:true}" data-astro-transition-persist="tactical-backdrop" await-children><div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"><div class="bf-grid-bg absolute inset-0 opacity-60"></div><canvas class="absolute inset-0 h-full w-full"></canvas><div class="bf-scanlines absolute inset-0 opacity-70"></div><div class="absolute inset-0" style="background:radial-gradient(circle at 50% 45%, transparent 48%, rgba(4, 6, 10, 0.72) 100%)"></div></div><!--astro:end--></astro-island> <astro-island uid="22S5kJ" prefix="r7" component-url="/_astro/CommandNav.CUMO6XJq.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;command-nav&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;CommandNav&quot;,&quot;value&quot;:true}" data-astro-transition-persist="command-nav" await-children><header class="sticky top-0 z-40 border-b border-sky-400/20 bg-[#06090d]/85 backdrop-blur-md"><div class="hidden border-b border-sky-400/10 bg-[#080d14]/90 px-4 py-1 text-[10px] tracking-[0.18em] text-slate-400 sm:block"><div class="mx-auto flex max-w-7xl items-center justify-between font-mono-tech"><div class="flex items-center gap-4"><span class="inline-flex items-center gap-1.5 text-emerald-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radio h-3 w-3 animate-pulse"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>UPLINK // ONLINE</span><span>ENGINEERING COMMAND // SHANGHAI</span></div><div class="flex items-center gap-4"><span>COORDS: <!-- -->31.2304° N, 121.4737° E</span><span class="text-amber-400">SCROLL: <!-- -->000<!-- -->%</span></div></div></div><div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3"><a href="/" class="group flex items-center gap-3 text-left"><div class="bf-chamfer-sm flex h-9 w-9 items-center justify-center border border-amber-500/60 bg-amber-500/15 font-display text-sm font-bold tracking-wider text-amber-400 transition group-hover:bg-amber-500 group-hover:text-slate-950">BF</div><div><div class="font-display text-base font-bold tracking-[0.14em] text-slate-100">DYL521<span class="ml-2 text-xs font-medium text-sky-400">// CMD</span></div><div class="font-mono-tech text-[10px] tracking-[0.12em] text-slate-400">TACTICAL ENGINEERING LOG</div></div></a><nav class="hidden items-center gap-1 md:flex" aria-label="主导航"><a href="/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition bg-amber-500/18 text-amber-300 ring-1 ring-amber-400/50"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">01</span><span class="font-display font-semibold tracking-wider">指挥台</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">COMMAND</span></a><a href="/posts/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">02</span><span class="font-display font-semibold tracking-wider">战报库</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">ARCHIVE</span></a><a href="/#loadout" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">03</span><span class="font-display font-semibold tracking-wider">兵种配置</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">LOADOUT</span></a><a href="/about/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">04</span><span class="font-display font-semibold tracking-wider">单兵档案</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">DOSSIER</span></a></nav><div class="flex items-center gap-2"><button type="button" class="bf-chamfer-sm flex items-center gap-2 border border-sky-400/30 bg-sky-400/10 px-3 py-1.5 font-mono-tech text-xs text-sky-200 transition hover:border-amber-400/60 hover:bg-amber-500/15 hover:text-amber-200" title="打开战术终端 (Cmd/Ctrl + K)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3.5 w-3.5"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span class="hidden sm:inline">TERMINAL</span><kbd class="rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] text-slate-400">⌘K</kbd></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-sky-400/30 bg-sky-400/10 text-sky-300" title="切换动态战术背景"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3.5 w-3.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg><span>FX:<!-- -->ON</span></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-slate-700 bg-slate-900/60 text-slate-400 hover:text-slate-200" title="切换战术微音效"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume-x h-3.5 w-3.5"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></svg><span>SFX:<!-- -->OFF</span></button><button type="button" class="inline-flex h-9 w-9 items-center justify-center border border-sky-400/25 bg-slate-900/80 text-slate-200 md:hidden" aria-label="切换导航菜单"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-4 w-4"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div><div class="h-[2px] w-full bg-slate-900"><div class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-amber-500 transition-[width] duration-150" style="width:0%"></div></div></header><!--astro:end--></astro-island> <astro-island uid="Z3y6wg" prefix="r8" component-url="/_astro/TacticalTerminal.x_7-nYbR.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalTerminal&quot;,&quot;value&quot;:true}"></astro-island> <astro-island uid="2aNO1O" prefix="r9" component-url="/_astro/ShortcutCheatsheet.GcYf3YoE.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ShortcutCheatsheet&quot;,&quot;value&quot;:true}"></astro-island> <main class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:py-12">  <div class="mb-5 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-slate-400"> <a href="/" class="hover:text-amber-400">COMMAND</a> <span class="text-slate-600">/</span> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <span class="text-slate-600">/</span> <span class="text-sky-400">OP-012</span> </div>  <header class="bf-chamfer mb-8 overflow-hidden border border-sky-400/25 bg-[#0b121b]/90 backdrop-blur-md">  <div class="p-6 sm:p-8"> <div class="flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px] tracking-[0.16em]"> <div class="flex flex-wrap items-center gap-3"> <span class="border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 text-amber-300"> OP-012 </span> <span class="text-sky-400">SECTOR // 项目管理</span> </div> <span class="text-slate-400"> 2026-12-03 // 14 MIN READ // 4927 WORDS
+</span> </div> <h1 class="mt-4 font-display text-2xl font-bold leading-tight text-white sm:text-4xl"> Jira 工时汇总算法、财务科目隔离与防篡改审计体系 </h1> <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base"> 以智慧酒店管理系统（HMS）为例，拆解 Jira 工时三级汇总验算、按单据类型区分研发与运维财务科目，以及 12 个工作流状态下的防篡改权限边界与巡检做法。 </p> <div class="mt-5 flex flex-wrap items-center gap-2"> <span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> 项目管理 </span><span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> Jira研发闭环 </span> <span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#项目管理 </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#Jira </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#工时审计 </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#研发效能 </span> </div> </div> </header>  <div class="grid gap-8 lg:grid-cols-12"> <article class="bf-prose-wrap bf-chamfer-tr min-w-0 border border-sky-400/18 bg-[#080d14]/92 p-6 backdrop-blur-md sm:p-9 lg:col-span-8"> <div class="bf-prose">
+<nav aria-label="研发闭环系列"><a href="../01.Jira核心对象模型与父子工时账本设计/">1 怎么拆单</a> · <a href="../02.Jira五角色泳道与12态研发闭环工作流设计/">2 谁来推进</a> · <strong aria-current="page">3 怎样对账</strong> · <a href="../04.Git与Jira单Key强关联：多仓库发版与代码冻结门禁实践/">4 怎样发版</a> · <a href="../05.Jira跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练/">5 一起演练</a></nav>
+
+<div class="doc-hero">
+  <div class="doc-hero-title">为什么两张报表都没算错，总数却不同？</div>
+  <p class="doc-hero-lead">项目经理在 Jira 里看需求单 HMS-201 的汇总耗时是 11.7 人天，财务导出的研发建设报表却只认 11.2 人天。少掉的 0.5 人天没有丢，它来自挂在同一条需求下的专项运维子任务，出数时按单据类型剥离到了生产运维科目。先把每一笔工时替谁干活、该进哪张账表理清楚，再去配权限和锁账。</p>
+</div>
+
+<h2 id="1-工时审计要解决的两个核心问题">先确认两张报表各算什么</h2>
+
+<p>排查工时差额前，先统一五个容易混淆的 Jira 字段含义：</p>
+
+<ul>
+  <li><strong>Worklog（工时记录）</strong>：挂在某一张工单上的单条耗时明细，带独立记录 ID、填报人、工作日期、耗时秒数和工作描述。对账时以这条记录为最小单元。</li>
+  <li><strong>Original Estimate（原始预估）</strong>：任务开工前估算的总工作量。在父子拆单模式下，父单 <strong>Story（用户故事，代表一条业务需求）</strong>的原始预估保持为 0，由各 <strong>Sub-task（子任务）</strong>分别填写，避免父子预估重复累加。</li>
+  <li><strong>Remaining Estimate（剩余预估）</strong>：预计完成这张工单还需要的时间。每次登记 Worklog 时 Jira 默认自动扣减，也可手动修正。</li>
+  <li><strong>Time Spent（已耗时）</strong>：只统计当前这张工单自身登记的 Worklog 之和，不包含名下任何子任务。</li>
+  <li><strong>Σ Time Spent（汇总已耗时）</strong>：Jira 在父单上自动把「父单自身 Time Spent + 名下全部 Sub-task 的 Time Spent」加总后的结果；对应的还有 <strong>Σ Original Estimate（汇总原始预估）</strong>。报表导出时若同时拉取父单的 <code>Σ Time Spent</code> 和子任务明细，就会把子任务工时算两遍。</li>
+</ul>
+
+<p>本篇以智慧酒店管理系统（HMS）为例说明对账口径：一条 Story 在评审通过后，按岗位拆出开发、测试、安全、专项运维四类 Sub-task；跨需求合版上线另建批次发布单（Release）；Story 全流程经过 12 个工作流状态。这套结构要同时解决两个问题：一是父子层级汇总不重复，二是让财务能按单据类型区分 <strong>CapEx / OpEx（资本化研发支出 / 费用化运维支出）</strong>。</p>
+
+<h2 id="2-三级工时汇聚与按类型自动分科目">一笔工时怎样汇总到需求和项目</h2>
+
+<h3 id="21-源头明细--story-汇总--财务总账全景验算">从明细到汇总，逐笔核对</h3>
+
+<p>先看一个最小算例：某条需求评审半天、开发两天、回归半天。按每天 8 小时换算，三条 Worklog 分别是 4h、16h、4h，合计 24h。如果父单只记了 4h 评审，名下子任务记了 20h，父单的 <code>Σ Time Spent</code> 会显示 24h；此时就不能再把 24h 和子任务的 20h 相加。实际换算比例以 Jira 实例 <code>Time Tracking</code> 配置的工作日长度为准。</p>
+
+<p>放到 HMS 项目的真实拆单里，把需求 <code>HMS-201</code>（V1.0 客房预订，预算池 12.0d）、拆入下个版本的 <code>HMS-202</code>（V2.0 迁入，划转预算 6.0d）以及 V1.0 批次发布单放在一起验算：</p>
+
+<ul>
+  <li><strong>HMS-201（父单 Original Estimate = 0）</strong>：产品甲 1.0d + 产品乙 0.5d = 1.5d；开发子工单预估 8.5d、实耗 7.5d；测试与安全子工单预估 3.0d、实耗 2.2d；专项运维子工单（DBA 建表）实耗 0.5d。研发预估汇总为 <code>0 + 8.5 + 3.0 = 11.5d</code>（未超 12.0d 预算池）。Jira 原生 <code>Σ Time Spent</code> 显示 <code>1.5 + 7.5 + 2.2 + 0.5 = 11.7d</code>，报表按单据类型剥离运维子工单 0.5d 后，归入研发建设科目的是 <strong>11.2d</strong>。</li>
+  <li><strong>HMS-202</strong>：开发子工单预估 4.0d、实耗 3.0d；测试子工单预估 2.0d、实耗 2.0d。研发预估汇总 6.0d，实际耗费 <strong>5.0d</strong>。</li>
+  <li><strong>横向协同单据</strong>：V1.0 批次发布单（运维组合版上线）实耗 <strong>1.0d</strong>；上线后遗留 Bug 单与公共评审单分别独立归集。</li>
+  <li><strong>项目总账（EPIC-01）验算</strong>：研发建设科目合计 <code>11.2 + 5.0 = 16.2d</code>，按角色拆账为产品组 1.5d + 开发组 10.5d + 测/安组 4.2d = 16.2d；生产运维科目合计 <code>0.5 + 1.0 = 1.5d</code>；两类科目相加正好等于全部原始明细之和 <strong>17.7d</strong>。</li>
+</ul>
+
+<div class="doc-diagram">
+  <div class="doc-diagram-bar">
+    <span>图 3-1　智慧酒店系统（HMS）工时三级汇总与分科目验算</span>
+  </div>
+  <div class="doc-diagram-scroll">
+    <svg role="img" viewBox="0 0 1160 365" xmlns="http://www.w3.org/2000/svg" aria-label="项目工时汇总计算逻辑图">
+      <defs>
+        <marker id="sB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+        <marker id="sG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+        <marker id="sP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+      </defs>
+      <rect width="1160" height="365" fill="#f8fafc"/>
+
+      <rect x="14" y="10" width="340" height="32" rx="6" fill="#dbeafe"/>
+      <text x="184" y="31" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">① 源头录入明细（每人只记自己的单）</text>
+
+      <rect x="394" y="10" width="360" height="32" rx="6" fill="#dcfce7"/>
+      <text x="574" y="31" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">② 自动汇总层（Story 原生预估=0 · 按类型识别）</text>
+
+      <rect x="794" y="10" width="352" height="32" rx="6" fill="#ede9fe"/>
+      <text x="970" y="31" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">③ 项目与财务出数（按版本 / 角色 / 科目）</text>
+
+      <rect x="14" y="54" width="340" height="126" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+      <text x="26" y="74" font-size="11.5" font-weight="700" fill="#1d4ed8">归属 Story（HMS-201 · V1.0 客房预订）：</text>
+      <text x="26" y="94" font-size="11.2" fill="#334155">• 产品甲/乙（父单）：1.0d + 0.5d = <tspan font-weight="700">1.5d</tspan>（按人拆）</text>
+      <text x="26" y="114" font-size="11.3" fill="#166534">• 开发甲/乙（开发子工单）：预 8.5d ｜ <tspan font-weight="700">耗 7.5d</tspan></text>
+      <text x="26" y="134" font-size="11.3" fill="#0f766e">• 测试甲/安全（测/安子工单）：预 3.0d ｜ <tspan font-weight="700">耗 2.2d</tspan></text>
+      <text x="26" y="154" font-size="11.2" fill="#6d28d9">• 运维甲（专项运维子工单-DBA建表）：<tspan font-weight="700">耗 0.5d</tspan></text>
+
+      <rect x="14" y="190" width="340" height="74" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+      <text x="26" y="210" font-size="11.5" font-weight="700" fill="#b45309">归属拆分 Story（HMS-202 · V2.0 迁入）：</text>
+      <text x="26" y="230" font-size="11.3" fill="#166534">• 开发丙（开发子工单-账务结算）：预 4.0d ｜ <tspan font-weight="700">耗 3.0d</tspan></text>
+      <text x="26" y="250" font-size="11.3" fill="#0f766e">• 测试乙（测试子工单-对账接口）：预 2.0d ｜ <tspan font-weight="700">耗 2.0d</tspan></text>
+
+      <rect x="14" y="274" width="340" height="76" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+      <text x="26" y="294" font-size="11.5" font-weight="700" fill="#6d28d9">横向协同单据（跨 Story 共享 / 售后质量）：</text>
+      <text x="26" y="314" font-size="11.3" fill="#5b21b6">• 运维组（V1.0 批次发布单-合版上线）：<tspan font-weight="700">耗 1.0d</tspan></text>
+      <text x="26" y="334" font-size="11.3" fill="#9f1239">• 上线后遗留 Bug 单 / 公共评审单：<tspan font-weight="700">独立归集</tspan></text>
+
+      <rect x="394" y="54" width="360" height="126" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="408" y="76" font-size="12.5" font-weight="700" fill="#1e3a8a">Story HMS-201（V1.0 研发预算池：12.0d）</text>
+      <text x="408" y="98" font-size="11.3" fill="#334155">研发预估汇总 = 父(0) + 8.5 + 3.0 = <tspan font-weight="700">11.5d</tspan> ≤ 12d ✅</text>
+      <text x="408" y="118" font-size="11.3" fill="#0f172a">研发实际耗费 = 1.5 + 7.5 + 2.2 = <tspan font-weight="700" fill="#1d4ed8">11.2d</tspan></text>
+      <text x="408" y="138" font-size="11" fill="#6d28d9">名下运维子工单 0.5d → 报表按类型自动剥离至运维科目</text>
+      <rect x="408" y="148" width="332" height="24" rx="5" fill="#dbeafe"/>
+      <text x="574" y="164" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1e3a8a">状态：12.关闭 → 🔒 父子永久封账，数字锁定不变</text>
+
+      <rect x="394" y="190" width="360" height="74" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+      <text x="408" y="212" font-size="12.5" font-weight="700" fill="#92400e">拆分 Story HMS-202（V2.0 划转预算：6.0d）</text>
+      <text x="408" y="232" font-size="11.3" fill="#334155">研发预估汇总 = 父(0) + 4.0 + 2.0 = <tspan font-weight="700">6.0d</tspan> ≤ 6d ✅</text>
+      <text x="408" y="252" font-size="11.3" fill="#0f172a">研发实际耗费 = 3.0 + 2.0 = <tspan font-weight="700" fill="#b45309">5.0d</tspan>（待测试进行中）</text>
+
+      <rect x="394" y="274" width="360" height="76" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+      <text x="408" y="296" font-size="12" font-weight="700" fill="#6d28d9">按「单据类型」自动分科目规则</text>
+      <text x="408" y="316" font-size="11.2" fill="#475569">• 运维子工单(0.5d) + 批次发布单(1.0d) → 生产运维科目</text>
+      <text x="408" y="336" font-size="11.2" fill="#475569">• 线上/遗留 Bug → 质量成本科目；公共评审 → 公共支持</text>
+
+      <rect x="794" y="54" width="352" height="210" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="810" y="78" font-size="13" font-weight="700" fill="#14532d">📊 智慧酒店平台建设总账（EPIC-01）</text>
+      <text x="810" y="102" font-size="12" fill="#0f172a">• <tspan font-weight="700">总预算池</tspan>：12.0 + 6.0 = <tspan font-weight="700">18.0d</tspan>（≤ 30d 上限）</text>
+      <text x="810" y="124" font-size="12" fill="#0f172a">• <tspan font-weight="700">总初始预估</tspan>：11.5 + 6.0 = <tspan font-weight="700">17.5d</tspan>（0 翻倍）</text>
+      <text x="810" y="146" font-size="12" fill="#0f172a">• <tspan font-weight="700">总实际耗费</tspan>：11.2 + 5.0 = <tspan font-weight="700" fill="#15803d">16.2d</tspan></text>
+      <line x1="810" y1="160" x2="1130" y2="160" stroke="#bbf7d0" stroke-width="1.2"/>
+      <text x="810" y="180" font-size="11.5" font-weight="700" fill="#166534">按角色自动拆账（每一分都对得上）：</text>
+      <text x="810" y="200" font-size="11.5" fill="#334155">① 产品组：甲 1.0 + 乙 0.5 = <tspan font-weight="700">1.5d</tspan>（父单按人拆）</text>
+      <text x="810" y="218" font-size="11.5" fill="#334155">② 开发组：7.5 + 3.0 = <tspan font-weight="700">10.5d</tspan>（开发子工单）</text>
+      <text x="810" y="236" font-size="11.5" fill="#334155">③ 测/安组：2.2 + 2.0 = <tspan font-weight="700">4.2d</tspan>（测试/安全子工单）</text>
+      <text x="810" y="254" font-size="11" font-weight="700" fill="#15803d">验算：1.5 + 10.5 + 4.2 = 16.2d（100% 严丝合缝）</text>
+
+      <rect x="794" y="274" width="352" height="76" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+      <text x="810" y="298" font-size="12.5" font-weight="700" fill="#4c1d95">🧾 财务非建设科目（按单据类型自动结算）</text>
+      <text x="810" y="319" font-size="11.5" fill="#5b21b6">• 生产运维科目：0.5d(运维子单) + 1.0d(发布单) = <tspan font-weight="700">1.5d</tspan></text>
+      <text x="810" y="338" font-size="11" fill="#64748b">• 质量成本科目：按上线后独立 Bug 单自动归集</text>
+
+      <line x1="354" y1="115" x2="391" y2="115" stroke="#2563eb" stroke-width="2" marker-end="url(#sB)"/>
+      <line x1="354" y1="227" x2="391" y2="227" stroke="#d97706" stroke-width="2" marker-end="url(#sB)"/>
+      <line x1="354" y1="312" x2="391" y2="312" stroke="#7c3aed" stroke-width="2" marker-end="url(#sP)"/>
+      <line x1="754" y1="115" x2="791" y2="115" stroke="#16a34a" stroke-width="2" marker-end="url(#sG)"/>
+      <line x1="754" y1="227" x2="791" y2="210" stroke="#16a34a" stroke-width="2" marker-end="url(#sG)"/>
+      <line x1="754" y1="312" x2="791" y2="312" stroke="#7c3aed" stroke-width="2" marker-end="url(#sP)"/>
+    </svg>
+  </div>
+  <div class="doc-diagram-cap">图 3-1 中间列 HMS-201 的研发实际耗费是 11.2d，而非 Jira 原生 Σ Time Spent 显示的 11.7d——多出的 0.5d 来自其名下的专项运维子工单，在右侧出数层与 V1.0 批次发布单的 1.0d 合并计入生产运维科目（1.5d）。</div>
+</div>
+
+<div class="callout note">
+  <strong>对账换算提醒</strong>：Jira 底层按秒（<code>timeSpentSeconds</code>）存储每条 Worklog。导出给财务或 BI 系统时，先按秒汇总再除以实例配置的工作日秒数（如 8h = 28800 秒），不要先把单条记录四舍五入成「人天」再相加，否则几百条明细叠起来会出现小数尾差。另外，若父单 Story 误填了 <code>Original Estimate</code>，<code>Σ Original Estimate</code> 会把父单和子任务一起累加，预算上限检查会直接失真。
+</div>
+
+<h3 id="22-四类财务科目的自动归集规则">四类工作怎样归集</h3>
+
+<p>财务报表不靠员工在填工时时手动下拉选科目（手选出错率高且难复核），而是直接按 <strong>Issue Type（问题类型）</strong>映射到四类科目：</p>
+
+<div class="cards">
+  <div class="card">
+    <div class="card-title">研发建设科目 <span class="tag tag-g">CapEx</span></div>
+    <p>包含 Story 父单的前置评估/评审工时，以及名下的开发、测试、安全三类 Sub-task。对应新功能建设，满足会计准则时可纳入资本化研发支出。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">生产运维科目 <span class="tag tag-b">OpEx</span></div>
+    <p>包含挂在 Story 下的专项运维 Sub-task（如 DBA 建表、中间件扩容）和跨 Story 合版的批次发布单（Release）。若运维直接把工时记在开发子单里，这笔费用就会误入资本化口径。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">质量成本科目 <span class="tag tag-r">OpEx</span></div>
+    <p>包含 Story 上线关闭后的遗留 Bug 与线上生产 Bug。迭代测试阶段发现的缺陷直接在开发 Sub-task 内修复并计时，不另算质量成本，避免重复统计。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">公共支持科目 <span class="tag">OpEx</span></div>
+    <p>包含跨项目架构评审、专项技术支持、工具维护等独立公共单据，不挂靠具体业务 Story，按公共项目或分摊规则核算。</p>
+  </div>
+</div>
+
+<h2 id="3-防篡改审计体系三条铁律与权限矩阵">谁可以改工时，改完怎么追溯</h2>
+
+<h3 id="31-零歧义三条防篡改铁律">新增、修改和删除分开授权</h3>
+
+<p>Jira 的 <strong>Permission Scheme（权限方案）</strong>默认把工时操作拆成五项独立权限：<code>Work On Issues</code>（登记工时）、<code>Edit Own Worklogs</code>（修改本人）、<code>Edit All Worklogs</code>（修改他人）、<code>Delete Own Worklogs</code>（删除本人）和 <code>Delete All Worklogs</code>（删除他人）。对账口径稳定与否，取决于这五项权限怎么收口：</p>
+
+<div class="callout danger">
+  <p><strong>本例的工时变更边界</strong>：</p>
+  <ol>
+    <li><strong>不跨人改删</strong>：权限方案中收回普通角色与项目经理的 <code>Edit All Worklogs</code> 和 <code>Delete All Worklogs</code>，任何时候都不允许修改或删除他人的工时记录。</li>
+    <li><strong>过阶段锁历史</strong>：只在当前激活状态允许本人修正当期笔误；工单流转进入下一阶段后，前序工时不再回改；进入 <code>10.待发版评审</code> 后，父单和名下全部子任务一并禁止新增、修改和删除。</li>
+    <li><strong>返工重开只增不改</strong>：评审退回或经审批重开后，返工投入只能新增一条 Worklog，不覆盖已结算的历史记录，保留完整的 <strong>Audit Log（审计日志）</strong>与工单历史轨迹。</li>
+  </ol>
+</div>
+
+<div class="callout warn">
+  <strong>原生能力与插件边界</strong>：Jira 原生的 <strong>Workflow Properties（工作流属性）</strong>是按<strong>工单当前状态</strong>生效，而不是按<strong>单条 Worklog 的工作日期</strong>生效。这意味着，如果工单重开后回到允许 <code>Edit Own Worklogs</code> 的状态，仅靠原生工作流属性拦不住员工顺手修改上一轮已结算的旧工时。工程上通常二选一：
+  <ul>
+    <li><strong>纯原生取舍</strong>：全流程关闭普通角色的 <code>Edit Own Worklogs</code> 和 <code>Delete Own Worklogs</code>。填错时由本人新增一条说明性冲正记录，或提单由系统管理员代为更正并留痕。好处是零插件依赖，代价是日常纠错步骤多。</li>
+    <li><strong>插件/脚本方案</strong>：使用带账期锁账的工时插件（如 Tempo Timesheets Period Management）或 ScriptRunner 事件监听，按 Worklog 的 <code>started</code> 日期拦截对已关账日期的修改。体验更顺手，但增加插件许可与升级维护成本。</li>
+  </ul>
+</div>
+
+<h3 id="32-12-态全量工时权限矩阵--">按十二个状态核对工时权限</h3>
+
+<p>下表按 Story 的 12 个状态列出本例允许登记和修改工时的范围。其中「谁能录、能否删」由权限方案与工作流属性直接控制；「改本态笔误而不动前序历史」「父子联动封账」以及「预估上限拦截」需配合脚本或工时插件落地。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Story 状态</th>
+      <th>父单新增</th>
+      <th>开发子单</th>
+      <th>测/安/运子单</th>
+      <th>改本态笔误</th>
+      <th>改他人/历史</th>
+      <th>删除工时</th>
+      <th>关键管控点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. 待处理</strong></td>
+      <td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td>
+      <td>未启动评估前不录工时</td>
+    </tr>
+    <tr>
+      <td><strong>2. 待调研审批</strong></td>
+      <td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td>
+      <td>审批意见（&gt;50 字）通过前禁录</td>
+    </tr>
+    <tr>
+      <td><strong>3. 调研中</strong></td>
+      <td><span class="tag tag-g">调研人</span></td><td>禁止</td><td>禁止</td><td><span class="tag tag-b">仅本人</span></td><td>禁止</td><td>禁止</td>
+      <td>受内部 5d / 外部 30d 上限约束</td>
+    </tr>
+    <tr>
+      <td><strong>4. 待需求评估</strong></td>
+      <td><span class="tag tag-g">产/开/测</span></td><td>禁止</td><td>禁止</td><td><span class="tag tag-b">仅本人</span></td><td>禁止</td><td>禁止</td>
+      <td>定方案与 Story 总预算池</td>
+    </tr>
+    <tr>
+      <td><strong>5. 审批中(立项)</strong></td>
+      <td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td>
+      <td>等待立项结论，全员禁录</td>
+    </tr>
+    <tr>
+      <td><strong>6. 评审中(并行)</strong></td>
+      <td><span class="tag tag-g">三审人</span></td><td>仅填预估</td><td>仅填预估</td><td><span class="tag tag-b">仅本人</span></td><td>禁止</td><td>禁止</td>
+      <td>拆四类子单，校验子预估合计不超预算</td>
+    </tr>
+    <tr>
+      <td><strong>7. 待开发</strong></td>
+      <td>禁止</td><td><span class="tag tag-g">开发</span></td><td><span class="tag tag-g">运维</span></td><td><span class="tag tag-b">仅本态</span></td><td>禁止</td><td>禁止</td>
+      <td>父单停录，执行工时全部进各自子任务</td>
+    </tr>
+    <tr>
+      <td><strong>8. 待代码评审</strong></td>
+      <td>禁止</td><td><span class="tag tag-g">开发/审码</span></td><td><span class="tag tag-g">运维</span></td><td><span class="tag tag-b">仅本态</span></td><td>禁止</td><td>禁止</td>
+      <td>由非本人内部研发审码并记审码工时</td>
+    </tr>
+    <tr>
+      <td><strong>9. 待测试</strong></td>
+      <td>禁止</td><td><span class="tag tag-g">修 Bug</span></td><td><span class="tag tag-g">测/安/运</span></td><td><span class="tag tag-b">仅本态</span></td><td>禁止</td><td>禁止</td>
+      <td>迭代修 Bug 记开发子单，前序历史锁死</td>
+    </tr>
+    <tr>
+      <td><strong>10. 待发版评审</strong></td>
+      <td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td>
+      <td>父单触发子任务联动锁账</td>
+    </tr>
+    <tr>
+      <td><strong>11. 待发版</strong></td>
+      <td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td>
+      <td>代码冻结，合版上线记批次发布单</td>
+    </tr>
+    <tr>
+      <td><strong>12. 关闭</strong></td>
+      <td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td>
+      <td>封账留档，审批重开后只许追加新记录</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="33-事前事中事后四道审计防线">事前限制、过程记录和事后核对</h3>
+
+<p>把管控拆成四个环节，先分清哪些靠 Jira 原生配置就能管住，哪些需要脚本或外部看板补齐：</p>
+
+<div class="cards">
+  <div class="card">
+    <div class="card-title">入口隔离 <span class="tag tag-g">Jira 原生</span></div>
+    <p>通过权限方案和工作流属性，在非授权状态或非授权角色下直接隐藏「Log work」入口，减少填错单、填错阶段的概率。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">填报阈值校验 <span class="tag tag-b">插件 / 脚本</span></div>
+    <p>Jira 原生对话框不校验单次时长上限和描述字数。需借助 ScriptRunner 或工时插件控制单次 ≤ 4h（超 6h 提示）、描述 ≥ 40 字，并在评审流转时校验子任务预估总和不超过父单预算池。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">跨阶段与父子联锁 <span class="tag tag-b">原生 + 自动化</span></div>
+    <p>父单状态变化不会自动改写子任务状态。父单进入 <code>10.待发版评审</code> 时，需通过 Jira Automation 或 ScriptRunner Listener 把名下未锁定的子任务一并流转到锁定状态。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">事后巡检与留痕 <span class="tag">JQL + 审计日志</span></div>
+    <p>日常用巡检看板曝光在途漏报、超预算和异常大额记录；配置变更走系统 Audit Log，工时变动靠工单历史与数据库 Worklog 留痕复核。</p>
+  </div>
+</div>
+
+<h2 id="4-jira-落地配置与日常巡检">怎样验证限制真的生效</h2>
+
+<h3 id="41-工作流属性workflow-properties实操配置">先验证一张父单和一张子任务</h3>
+
+<p>在工作流的单个状态上配置 <strong>Workflow Properties（工作流属性）</strong>，可以覆盖权限方案里的默认授权。工时锁账最常用的是以下五个属性键（具体键名在 Jira Data Center 与 Cloud 不同版本间略有差异，配置后务必用测试账号和 Permission Helper 实测）：</p>
+
+<ul>
+  <li><code>jira.permission.work.denied = true</code>：禁止在该状态下新增工时。</li>
+  <li><code>jira.permission.worklog.edit.own.denied = true</code> / <code>jira.permission.worklog.edit.all.denied = true</code>：禁止编辑本人或他人的工时记录。</li>
+  <li><code>jira.permission.worklog.delete.own.denied = true</code> / <code>jira.permission.worklog.delete.all.denied = true</code>：禁止删除本人或他人的工时记录。</li>
+</ul>
+
+<p>常见疏漏是只在关闭状态配了 <code>jira.permission.work.denied</code>，以为已经锁账，结果用户虽然不能新增，却仍能点开旧记录修改或删除；或者权限方案把 <code>Edit All Worklogs</code> 授给了管理员组，状态上漏配 <code>edit.all.denied</code>，导致特权账号依然能改历史数字。</p>
+
+<ol class="doc-steps">
+  <li>在项目权限方案中先列出所有拥有 <code>Work On Issues</code>、<code>Edit/Delete Own Worklogs</code>、<code>Edit/Delete All Worklogs</code> 的角色与用户组，收回非必要人员的跨人改删权限。</li>
+  <li>在 Story 工作流的禁止态（状态 1、2、5、7–12）和 Sub-task 工作流的锁定态，分别挂上对应的 <code>denied</code> 属性并发布草稿。</li>
+  <li>准备一个普通执行人账号和一个项目管理员账号，用一张测试 Story 和一张测试 Sub-task，按下表逐个状态做正反例验证。</li>
+</ol>
+
+<table>
+  <thead>
+    <tr>
+      <th>测试位置</th>
+      <th>操作</th>
+      <th>本例的预期结果</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>待处理、待调研审批、审批中</td>
+      <td>以执行人身份尝试在父单新增工时</td>
+      <td>入口隐藏或接口拒绝，确认允许计时的起点。</td>
+    </tr>
+    <tr>
+      <td>状态 7 到 9（开发至测试）</td>
+      <td>同一人分别在 Story 和开发 Sub-task 登记工时</td>
+      <td>父单拒绝，本人负责的执行子任务允许。</td>
+    </tr>
+    <tr>
+      <td>待发版评审到关闭</td>
+      <td>在父单和子任务上分别尝试新增、修改、删除</td>
+      <td>三项操作全部拒绝；换用管理员账号再复测一次 <code>edit.all</code> 与 <code>delete.all</code>。</td>
+    </tr>
+    <tr>
+      <td>审批重开后</td>
+      <td>新增一条返工 Worklog，再尝试修改上一轮旧记录</td>
+      <td>新增成功且可追溯；若采用插件或纯原生关掉 <code>Edit Own</code>，旧记录应拒绝修改。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>最后单独测一次父子联动：把测试 Story 推入 <code>10.待发版评审</code>，检查下属子任务是否按预期同步进入锁定状态。若同步依赖 Automation 或 Listener，务必给脚本加上失败告警与重试队列，并记录同步延迟窗口内是否会出现并发写入。</p>
+
+<h3 id="42-角色互斥基线与三大日常巡检看板">分开授权后，日常看哪三张表</h3>
+
+<p>工时能防篡改，还要配合 <strong>SoD（职责分离，Segregation of Duties）</strong>——在用户组与项目角色层面强制「开发组」和「运维组」互斥，避免同一账号既提交代码又执行生产发版。对于身兼多职的骨干或管理账号，在测试环境提前核对权限叠加后的实际边界，防止通过高权限组绕过状态限制。</p>
+
+<p>权限配好后，日常配合 <strong>JQL（Jira 查询语言，Jira Query Language）</strong>和定时抽检脚本维护三张巡检表：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>巡检表</th>
+      <th>关注条件</th>
+      <th>实现方式</th>
+      <th>触发后的处理</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>在途漏工时清单</strong></td>
+      <td>处于待开发或待测试超过 2 个工作日，但 <code>timespent = 0</code> 或为空的 Sub-task</td>
+      <td>原生 JQL 过滤器 + 仪表盘即可直接展示</td>
+      <td>每日站会前提醒经办人补录，防止月末集中补账失真</td>
+    </tr>
+    <tr>
+      <td><strong>预算超支预警</strong></td>
+      <td>Story 下研发类 <code>Σ Time Spent</code> 达到预算池 85% 及以上</td>
+      <td>原生 JQL 不支持字段相除，需由脚本或 BI 定时计算比率</td>
+      <td>自动通知项目经理评估是否拆版或申请追加预算</td>
+    </tr>
+    <tr>
+      <td><strong>异常大额抽检</strong></td>
+      <td>单条 Worklog 超过 6h，或工作描述不足 40 字</td>
+      <td>原生 JQL 只能按工单汇总检索，需经 REST API 或插件按 Worklog 粒度扫描</td>
+      <td>每周标黄抽查，核对是否有实质产出或误把多天工作并成一条</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>上线前或每月末封账前，可按下面清单核对一遍：</p>
+
+<ul class="doc-checklist">
+  <li>抽查本月新开的 Story，确认父单 <code>Original Estimate</code> 均为 0，没有与子任务重复估算。</li>
+  <li>核对所有专项运维 Sub-task 与批次发布单的 Issue Type，确认未混入研发建设（CapEx）报表。</li>
+  <li>抽测一条已进入 <code>10.待发版评审</code> 的 Story 及其子任务，确认增、改、删三项工时权限均已拦截。</li>
+  <li>检查开发组与运维组成员名单，确认无未报备的重叠账号。</li>
+  <li>核对 Automation / Listener 执行日志，确认无未处理的父子联动锁账失败记录。</li>
+</ul>
+
+<h2 id="5-本篇小结与官方参考资料">差额从哪一笔开始出现</h2>
+
+<p>两张报表依然对不上时，不要先争论总数。把两边的原始明细按 <code>Worklog ID</code> 做差集，先找出只出现在一边的记录；如果两边 ID 完全一致，再逐条比对 <code>timeSpentSeconds</code>（秒数）、工作日期（<code>started</code>）和单据类型对应的财务科目。报表重跑时也必须按 <code>Worklog ID</code> 幂等更新，不能把同一批明细再追加一遍。</p>
+
+<h3 id="参考资料atlassian-官方文档">参考资料</h3>
+<ul>
+  <li><a href="https://support.atlassian.com/jira-software-cloud/docs/log-time-on-an-issue/" target="_blank" rel="noopener">Log time on an issue — Atlassian Support</a>（Jira Worklog 登记与 Sub-task 工时汇总机制）</li>
+  <li><a href="https://support.atlassian.com/jira-cloud-administration/docs/use-workflow-properties/" target="_blank" rel="noopener">Use workflow properties — Atlassian Support</a>（<code>jira.permission.*</code> 工作流状态权限属性官方参考）</li>
+  <li><a href="https://support.atlassian.com/jira-cloud-administration/docs/manage-project-permissions/" target="_blank" rel="noopener">Manage project permissions — Atlassian Support</a>（Work On Issues / Edit &amp; Delete Worklogs 权限项说明）</li>
+</ul>
+
+<nav aria-label="按顺序阅读"><a href="../02.Jira五角色泳道与12态研发闭环工作流设计/">上一篇：谁来推进</a> · <a href="../04.Git与Jira单Key强关联：多仓库发版与代码冻结门禁实践/">下一篇：怎样发版</a></nav>
+</div> <nav class="mt-12 grid gap-4 border-t border-sky-400/20 pt-6 sm:grid-cols-2" aria-label="相邻战报"> <a href="/posts/11.项目管理/01.Jira研发闭环/04.Git与Jira单Key强关联：多仓库发版与代码冻结门禁实践/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-amber-400">&larr; PREV // OP-011</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> Git 与 Jira 单 Key 强关联：多仓库发版与代码冻结门禁实践 </div> </a> <a href="/posts/11.项目管理/01.Jira研发闭环/02.Jira五角色泳道与12态研发闭环工作流设计/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 text-right transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-sky-400">NEXT // OP-013 &rarr;</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> Jira 五角色泳道与 12 态研发闭环工作流设计 </div> </a> </nav> </article> <aside class="lg:col-span-4"> <div class="sticky top-24 space-y-5"> <div class="bf-chamfer-sm max-h-[70vh] overflow-y-auto border border-sky-400/22 bg-[#0b1119]/88 p-5 backdrop-blur-md"> <div class="flex items-center justify-between border-b border-sky-400/15 pb-2.5 font-mono-tech text-[11px] tracking-[0.16em]"> <span class="text-amber-400">SQUAD MAP // TOC</span> <span class="text-sky-300"> <span id="toc-progress-pct">0%</span> · <span id="toc-remaining-eta">~14 MIN LEFT</span> </span> </div> <nav class="mt-3 space-y-1.5" aria-label="文章目录"> <a href="#1-工时审计要解决的两个核心问题" data-toc-slug="1-工时审计要解决的两个核心问题" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 先确认两张报表各算什么 </a><a href="#2-三级工时汇聚与按类型自动分科目" data-toc-slug="2-三级工时汇聚与按类型自动分科目" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 一笔工时怎样汇总到需求和项目 </a><a href="#21-源头明细--story-汇总--财务总账全景验算" data-toc-slug="21-源头明细--story-汇总--财务总账全景验算" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 从明细到汇总，逐笔核对 </a><a href="#22-四类财务科目的自动归集规则" data-toc-slug="22-四类财务科目的自动归集规则" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 四类工作怎样归集 </a><a href="#3-防篡改审计体系三条铁律与权限矩阵" data-toc-slug="3-防篡改审计体系三条铁律与权限矩阵" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 谁可以改工时，改完怎么追溯 </a><a href="#31-零歧义三条防篡改铁律" data-toc-slug="31-零歧义三条防篡改铁律" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 新增、修改和删除分开授权 </a><a href="#32-12-态全量工时权限矩阵--" data-toc-slug="32-12-态全量工时权限矩阵--" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 按十二个状态核对工时权限 </a><a href="#33-事前事中事后四道审计防线" data-toc-slug="33-事前事中事后四道审计防线" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 事前限制、过程记录和事后核对 </a><a href="#4-jira-落地配置与日常巡检" data-toc-slug="4-jira-落地配置与日常巡检" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 怎样验证限制真的生效 </a><a href="#41-工作流属性workflow-properties实操配置" data-toc-slug="41-工作流属性workflow-properties实操配置" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 先验证一张父单和一张子任务 </a><a href="#42-角色互斥基线与三大日常巡检看板" data-toc-slug="42-角色互斥基线与三大日常巡检看板" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 分开授权后，日常看哪三张表 </a><a href="#5-本篇小结与官方参考资料" data-toc-slug="5-本篇小结与官方参考资料" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 差额从哪一笔开始出现 </a><a href="#参考资料atlassian-官方文档" data-toc-slug="参考资料atlassian-官方文档" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 参考资料 </a> </nav> </div> <div class="bf-chamfer-sm border border-sky-400/20 bg-[#0b1119]/82 p-5 font-mono-tech text-xs"> <div class="text-[11px] tracking-[0.16em] text-sky-400">BRIEFING ACTIONS</div> <div class="mt-3 flex flex-col gap-2"> <a href="/posts/" class="border border-sky-400/25 bg-slate-950/60 px-3 py-2 text-center text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">
+&larr; 返回战报档案库
+</a> </div> </div> </div> </aside> </div> <astro-island uid="2aq1LQ" prefix="r5" component-url="/_astro/DossierEnhancer.WOT-3qKV.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;totalMinutes&quot;:[0,14]}" ssr client="load" opts="{&quot;name&quot;:&quot;DossierEnhancer&quot;,&quot;value&quot;:true}" await-children><div class="fixed right-5 bottom-6 z-30 flex flex-col items-end gap-2.5"><button type="button" class="bf-chamfer-sm flex items-center gap-1.5 border px-3 py-2 font-mono-tech text-[11px] backdrop-blur-md transition border-sky-400/30 bg-[#0b1119]/85 text-slate-300 hover:border-amber-400/60 hover:text-amber-300" title="切换专注阅读模式（弱化背景特效）"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye h-3.5 w-3.5"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="hidden sm:inline">FOCUS</span></button></div><!--astro:end--></astro-island>  </main> <footer class="relative z-10 mt-16 border-t border-sky-400/15 bg-[#06090d]/85 backdrop-blur-md"> <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-6 font-mono-tech text-xs text-slate-400 sm:flex-row sm:items-center"> <div> <span class="text-amber-400">DYL521</span> <span class="mx-2 text-slate-600">//</span> <span>BATTLEFIELD TACTICAL ENGINEERING JOURNAL</span> </div> <div class="flex flex-wrap items-center gap-4"> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <a href="/about/" class="hover:text-amber-400">DOSSIER</a> <a href="/posts/dyl521-resume/" class="hover:text-amber-400">RESUME</a> <a href="/atom.xml" class="hover:text-sky-400">RSS</a> <button type="button" onclick="window.dispatchEvent(new CustomEvent('bf:open-shortcuts'))" class="border border-sky-400/25 bg-slate-900/70 px-1.5 py-0.5 text-[10px] text-sky-300 hover:border-amber-400 hover:text-amber-300" title="快捷键速查 (?)">
+[?] KEYS
+</button> <a href="https://github.com/DYL521" target="_blank" rel="noreferrer" class="hover:text-sky-400">
+GITHUB
+</a> </div> </div> </footer> </body></html> <script type="module" src="/_astro/_...slug_.astro_astro_type_script_index_0_lang.xY3YbTYz.js"></script>

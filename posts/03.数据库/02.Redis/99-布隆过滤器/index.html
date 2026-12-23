@@ -1,0 +1,629 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>布隆过滤器使用 // DYL521</title><meta name="description" content="Redis 布隆过滤器实现与使用笔记 概述 当 S3 对象存储和 Weaviate 向量库各自存有数百万条文档 URL，需要定期找出“向量库里还有、但 S3 已删除”的孤立文档时，直接把全量 URL 拉到应用进程内存做集合比对，内存开销很大。本文记录一套基于 Redis Bitm…"><meta name="theme-color" content="#06090d"><link rel="alternate" type="application/atom+xml" title="DYL521" href="/atom.xml"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><link rel="stylesheet" href="/_astro/_slug_.BtTlUqtz.css"></head> <body class="relative min-h-screen bg-[#06090d] text-slate-100 antialiased"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="GcQUD" prefix="r6" component-url="/_astro/TacticalBackdrop.B7geOLtU.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;tactical-backdrop&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalBackdrop&quot;,&quot;value&quot;:true}" data-astro-transition-persist="tactical-backdrop" await-children><div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"><div class="bf-grid-bg absolute inset-0 opacity-60"></div><canvas class="absolute inset-0 h-full w-full"></canvas><div class="bf-scanlines absolute inset-0 opacity-70"></div><div class="absolute inset-0" style="background:radial-gradient(circle at 50% 45%, transparent 48%, rgba(4, 6, 10, 0.72) 100%)"></div></div><!--astro:end--></astro-island> <astro-island uid="22S5kJ" prefix="r7" component-url="/_astro/CommandNav.CUMO6XJq.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;command-nav&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;CommandNav&quot;,&quot;value&quot;:true}" data-astro-transition-persist="command-nav" await-children><header class="sticky top-0 z-40 border-b border-sky-400/20 bg-[#06090d]/85 backdrop-blur-md"><div class="hidden border-b border-sky-400/10 bg-[#080d14]/90 px-4 py-1 text-[10px] tracking-[0.18em] text-slate-400 sm:block"><div class="mx-auto flex max-w-7xl items-center justify-between font-mono-tech"><div class="flex items-center gap-4"><span class="inline-flex items-center gap-1.5 text-emerald-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radio h-3 w-3 animate-pulse"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>UPLINK // ONLINE</span><span>ENGINEERING COMMAND // SHANGHAI</span></div><div class="flex items-center gap-4"><span>COORDS: <!-- -->31.2304° N, 121.4737° E</span><span class="text-amber-400">SCROLL: <!-- -->000<!-- -->%</span></div></div></div><div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3"><a href="/" class="group flex items-center gap-3 text-left"><div class="bf-chamfer-sm flex h-9 w-9 items-center justify-center border border-amber-500/60 bg-amber-500/15 font-display text-sm font-bold tracking-wider text-amber-400 transition group-hover:bg-amber-500 group-hover:text-slate-950">BF</div><div><div class="font-display text-base font-bold tracking-[0.14em] text-slate-100">DYL521<span class="ml-2 text-xs font-medium text-sky-400">// CMD</span></div><div class="font-mono-tech text-[10px] tracking-[0.12em] text-slate-400">TACTICAL ENGINEERING LOG</div></div></a><nav class="hidden items-center gap-1 md:flex" aria-label="主导航"><a href="/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition bg-amber-500/18 text-amber-300 ring-1 ring-amber-400/50"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">01</span><span class="font-display font-semibold tracking-wider">指挥台</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">COMMAND</span></a><a href="/posts/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">02</span><span class="font-display font-semibold tracking-wider">战报库</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">ARCHIVE</span></a><a href="/#loadout" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">03</span><span class="font-display font-semibold tracking-wider">兵种配置</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">LOADOUT</span></a><a href="/about/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">04</span><span class="font-display font-semibold tracking-wider">单兵档案</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">DOSSIER</span></a></nav><div class="flex items-center gap-2"><button type="button" class="bf-chamfer-sm flex items-center gap-2 border border-sky-400/30 bg-sky-400/10 px-3 py-1.5 font-mono-tech text-xs text-sky-200 transition hover:border-amber-400/60 hover:bg-amber-500/15 hover:text-amber-200" title="打开战术终端 (Cmd/Ctrl + K)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3.5 w-3.5"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span class="hidden sm:inline">TERMINAL</span><kbd class="rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] text-slate-400">⌘K</kbd></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-sky-400/30 bg-sky-400/10 text-sky-300" title="切换动态战术背景"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3.5 w-3.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg><span>FX:<!-- -->ON</span></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-slate-700 bg-slate-900/60 text-slate-400 hover:text-slate-200" title="切换战术微音效"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume-x h-3.5 w-3.5"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></svg><span>SFX:<!-- -->OFF</span></button><button type="button" class="inline-flex h-9 w-9 items-center justify-center border border-sky-400/25 bg-slate-900/80 text-slate-200 md:hidden" aria-label="切换导航菜单"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-4 w-4"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div><div class="h-[2px] w-full bg-slate-900"><div class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-amber-500 transition-[width] duration-150" style="width:0%"></div></div></header><!--astro:end--></astro-island> <astro-island uid="Z3y6wg" prefix="r8" component-url="/_astro/TacticalTerminal.x_7-nYbR.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalTerminal&quot;,&quot;value&quot;:true}"></astro-island> <astro-island uid="2aNO1O" prefix="r9" component-url="/_astro/ShortcutCheatsheet.GcYf3YoE.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ShortcutCheatsheet&quot;,&quot;value&quot;:true}"></astro-island> <main class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:py-12">  <div class="mb-5 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-slate-400"> <a href="/" class="hover:text-amber-400">COMMAND</a> <span class="text-slate-600">/</span> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <span class="text-slate-600">/</span> <span class="text-sky-400">OP-023</span> </div>  <header class="bf-chamfer mb-8 overflow-hidden border border-sky-400/25 bg-[#0b121b]/90 backdrop-blur-md">  <div class="p-6 sm:p-8"> <div class="flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px] tracking-[0.16em]"> <div class="flex flex-wrap items-center gap-3"> <span class="border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 text-amber-300"> OP-023 </span> <span class="text-sky-400">SECTOR // 数据库</span> </div> <span class="text-slate-400"> 2025-07-28 // 5 MIN READ // 1647 WORDS
+</span> </div> <h1 class="mt-4 font-display text-2xl font-bold leading-tight text-white sm:text-4xl"> 布隆过滤器使用 </h1> <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base"> Redis 布隆过滤器实现与使用笔记 概述 当 S3 对象存储和 Weaviate 向量库各自存有数百万条文档 URL，需要定期找出“向量库里还有、但 S3 已删除”的孤立文档时，直接把全量 URL 拉到应用进程内存做集合比对，内存开销很大。本文记录一套基于 Redis Bitm… </p> <div class="mt-5 flex flex-wrap items-center gap-2"> <span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> 数据库 </span><span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> Redis </span> <span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#Redis </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#布隆过滤器使用 </span> </div> </div> </header>  <div class="grid gap-8 lg:grid-cols-12"> <article class="bf-prose-wrap bf-chamfer-tr min-w-0 border border-sky-400/18 bg-[#080d14]/92 p-6 backdrop-blur-md sm:p-9 lg:col-span-8"> <div class="bf-prose"><h2 id="概述">概述</h2>
+<p>当 S3 对象存储和 Weaviate 向量库各自存有数百万条文档 URL，需要定期找出“向量库里还有、但 S3 已删除”的孤立文档时，直接把全量 URL 拉到应用进程内存做集合比对，内存开销很大。本文记录一套基于 Redis Bitmap 的**布隆过滤器（Bloom Filter）**封装方案，用于先快速筛出“一定不在 S3 中”的 URL，再结合精确集合做二次校验，避免误删。</p>
+<h2 id="实现原理">实现原理</h2>
+<h3 id="核心概念与常见术语">核心概念与常见术语</h3>
+<ul>
+<li><strong>Bloom Filter（布隆过滤器）</strong>：一种空间占用很小的概率型数据结构，只回答两个结论——“<strong>一定不存在</strong>”或“<strong>可能存在</strong>”。</li>
+<li><strong>Bit Array（位数组）</strong>：一段长度为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> 的二进制数组，初始全为 <code>0</code>。在 Redis 中可以直接复用 String 类型的 <code>SETBIT</code> / <code>GETBIT</code> 命令当作位数组使用。</li>
+<li><strong>Hash Collision（哈希冲突）</strong>：不同的输入经过哈希函数后落到了相同的位数组下标上。这是布隆过滤器产生误判的直接原因。</li>
+<li><strong>False Positive（假阳性 / 误判）</strong>：元素实际不在集合中，但它映射到的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> 个位置恰好都被其他元素置为了 <code>1</code>，过滤器因此返回“可能存在”。误判率记为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>。</li>
+<li><strong>False Negative（假阴性 / 漏判）</strong>：元素实际在集合中却被判为不存在。<strong>标准布隆过滤器不会出现假阴性</strong>（前提是不随意把位从 <code>1</code> 清回 <code>0</code>）。</li>
+<li><strong>Cache Penetration（缓存穿透）</strong>：大量请求查询缓存和数据库中都不存在的 key，导致每次都打穿缓存直连后端存储。线上常把布隆过滤器放在缓存之前拦掉明显不存在的 key（注意区分于单个热点 key 过期导致的<strong>缓存击穿</strong>，以及大批 key 同时过期导致的<strong>缓存雪崩</strong>）。</li>
+</ul>
+<h3 id="为什么不支持直接删除常见变体怎么选">为什么不支持直接删除？常见变体怎么选</h3>
+<p>标准布隆过滤器不能把某元素的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> 个位直接改回 <code>0</code>，因为同一个位可能同时被其他元素共用，清零会引入<strong>假阴性</strong>。如果业务确实需要删除元素，常见替代结构有两种：</p>
+<ul>
+<li><strong>Counting Bloom Filter（计数布隆过滤器）</strong>：把位数组里的每个 bit 换成多位计数器（如 4 bit），插入时加 1、删除时减 1。支持删除，但内存占用会膨胀数倍，且需防计数器溢出。</li>
+<li><strong>Cuckoo Filter（布谷鸟过滤器）</strong>：基于布谷鸟哈希存储元素的短指纹，支持删除操作，在较低误判率（如 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>3</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">&lt;3\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">3%</span></span></span></span>）场景下空间利用率常优于标准布隆过滤器。</li>
+</ul>
+<h3 id="架构取舍说明">架构取舍说明</h3>
+<p>下文源码采用了“<strong>布隆过滤器 + Redis 精确集合（Set）</strong>”双结构：</p>
+<ol>
+<li>判断某个 Weaviate URL 是否在 S3 中时，先查布隆过滤器；返回 <code>False</code> 说明<strong>一定不在 S3</strong>，直接归入孤立列表，省去后续查询。</li>
+<li>返回 <code>True</code> 说明“可能存在”（含假阳性），再去精确集合 <code>SISMEMBER</code> 复核，消除误删风险。</li>
+</ol>
+<blockquote>
+<p>取舍提醒：同时维护精确集合后，主要内存开销落在精确集合（100 万条 URL 约占 50–100 MB），而不是布隆过滤器本身。如果 Redis 内存已经能容纳全量精确集合，直接查 <code>SISMEMBER</code> 本身也是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>；引入布隆过滤器的价值主要在于需要跨进程/本地轻量过滤，或后续把精确复核下沉到磁盘/数据库时挡掉绝大部分不存在的查询。另外，文末 <code>redis_bloom_filter.py</code> 在 <code>async def</code> 方法内直接调用了同步 <code>redis.Redis</code> 客户端，高并发异步服务里建议替换为 <code>redis.asyncio</code> 以免阻塞事件循环。</p>
+</blockquote>
+<h3 id="算法流程">算法流程</h3>
+<h4>1. 添加元素</h4>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> add_url</span><span style="color:#E6EDF3">(self, url: </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">) -> </span><span style="color:#79C0FF">bool</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">    # 1. 使用k个哈希函数计算url的k个位置</span></span>
+<span class="line"><span style="color:#E6EDF3">    positions </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._get_hash_positions(url)</span></span>
+<span class="line"><span style="color:#E6EDF3">    </span></span>
+<span class="line"><span style="color:#8B949E">    # 2. 将位数组中这k个位置设置为1</span></span>
+<span class="line"><span style="color:#FF7B72">    for</span><span style="color:#E6EDF3"> pos </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> positions:</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.redis_client.setbit(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.bloom_key, pos, </span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#E6EDF3">    </span></span>
+<span class="line"><span style="color:#8B949E">    # 3. 同时将URL添加到精确集合中（用于消除误判）</span></span>
+<span class="line"><span style="color:#79C0FF">    self</span><span style="color:#E6EDF3">.redis_client.sadd(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.exact_key, url)</span></span>
+<span class="line"></span></code></pre>
+<h4>2. 查询元素</h4>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> might_contain</span><span style="color:#E6EDF3">(self, url: </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">) -> </span><span style="color:#79C0FF">bool</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">    # 1. 使用相同的k个哈希函数计算位置</span></span>
+<span class="line"><span style="color:#E6EDF3">    positions </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._get_hash_positions(url)</span></span>
+<span class="line"><span style="color:#E6EDF3">    </span></span>
+<span class="line"><span style="color:#8B949E">    # 2. 检查位数组中这k个位置是否都为1</span></span>
+<span class="line"><span style="color:#FF7B72">    for</span><span style="color:#E6EDF3"> pos </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> positions:</span></span>
+<span class="line"><span style="color:#FF7B72">        if</span><span style="color:#FF7B72"> not</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.redis_client.getbit(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.bloom_key, pos):</span></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#79C0FF"> False</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#79C0FF"> True</span></span>
+<span class="line"></span></code></pre>
+<h3 id="性能与内存控制要点">性能与内存控制要点</h3>
+<h4>1. 内存参数计算</h4>
+<ul>
+<li><strong>位数组大小 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></strong>：按预期元素数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 与目标误判率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> 计算，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>n</mi><mi>ln</mi><mo>⁡</mo><mi>p</mi></mrow><mrow><mo stretchy="false">(</mo><mi>ln</mi><mo>⁡</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">m = -\frac{n \ln p}{(\ln 2)^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.4522em;vertical-align:-0.52em;"></span><span class="mord">−</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9322em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mop mtight"><span class="mtight">l</span><span class="mtight">n</span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mtight">2</span><span class="mclose mtight"><span class="mclose mtight">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7463em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.4461em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mop mtight"><span class="mtight">l</span><span class="mtight">n</span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mathnormal mtight">p</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.52em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></li>
+<li><strong>哈希函数个数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></strong>：取 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mfrac><mi>m</mi><mi>n</mi></mfrac><mi>ln</mi><mo>⁡</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k = \frac{m}{n} \ln 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0404em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6954em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span></span></span></span>，在查询次数和冲突率之间取平衡</li>
+<li><strong>双哈希模拟</strong>：源码用 MD5 和 SHA-1 两个基础哈希通过 <code>(h1 + i * h2) % m</code> 生成 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> 个位置，减少重复计算开销</li>
+</ul>
+<h4>2. 查询优化</h4>
+<ul>
+<li><strong>批量操作</strong>：使用 Redis Pipeline 把多次 <code>SETBIT</code> / <code>GETBIT</code> 合并为一次网络往返（RTT）</li>
+<li><strong>二次校验</strong>：布隆过滤器负责快速排除不存在的元素，精确集合负责兜底消除假阳性</li>
+</ul>
+<h2 id="使用方法">使用方法</h2>
+<h3 id="1-基本使用">1. 基本使用</h3>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> celery_task.s3.redis_bloom_filter </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> S3UrlCacheManager</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 创建缓存管理器</span></span>
+<span class="line"><span style="color:#E6EDF3">cache_manager </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> S3UrlCacheManager()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 添加单个URL</span></span>
+<span class="line"><span style="color:#FF7B72">await</span><span style="color:#E6EDF3"> cache_manager.add_url(</span><span style="color:#A5D6FF">"s3://bucket/file1.pdf"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 批量添加URL</span></span>
+<span class="line"><span style="color:#E6EDF3">urls </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> [</span><span style="color:#A5D6FF">"s3://bucket/file1.pdf"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"s3://bucket/file2.txt"</span><span style="color:#E6EDF3">]</span></span>
+<span class="line"><span style="color:#FF7B72">await</span><span style="color:#E6EDF3"> cache_manager.add_urls_batch(urls)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 检查URL是否存在</span></span>
+<span class="line"><span style="color:#E6EDF3">exists </span><span style="color:#FF7B72">=</span><span style="color:#FF7B72"> await</span><span style="color:#E6EDF3"> cache_manager.might_contain(</span><span style="color:#A5D6FF">"s3://bucket/file1.pdf"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#E6EDF3">exact_exists </span><span style="color:#FF7B72">=</span><span style="color:#FF7B72"> await</span><span style="color:#E6EDF3"> cache_manager.contains_exact(</span><span style="color:#A5D6FF">"s3://bucket/file1.pdf"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span></code></pre>
+<h3 id="2-从s3迭代器缓存url">2. 从S3迭代器缓存URL</h3>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#8B949E"># 获取S3文件迭代器</span></span>
+<span class="line"><span style="color:#E6EDF3">s3_iterator </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> s3_service.get_files_async_iterator(</span></span>
+<span class="line"><span style="color:#FFA657">    batch_size</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">1000</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#FFA657">    cache_urls_for_cleanup</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">True</span></span>
+<span class="line"><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 定义进度回调函数</span></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> progress_callback</span><span style="color:#E6EDF3">(cached_count):</span></span>
+<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#E6EDF3"> cached_count </span><span style="color:#FF7B72">%</span><span style="color:#79C0FF"> 50000</span><span style="color:#FF7B72"> ==</span><span style="color:#79C0FF"> 0</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#79C0FF">        print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"已缓存 </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">cached_count</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> 个URL"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 缓存所有S3 URL</span></span>
+<span class="line"><span style="color:#E6EDF3">total_cached </span><span style="color:#FF7B72">=</span><span style="color:#FF7B72"> await</span><span style="color:#E6EDF3"> cache_manager.cache_s3_urls_from_iterator(</span></span>
+<span class="line"><span style="color:#E6EDF3">    s3_iterator, </span></span>
+<span class="line"><span style="color:#E6EDF3">    progress_callback</span></span>
+<span class="line"><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span></code></pre>
+<h3 id="3-查找孤立url">3. 查找孤立URL</h3>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#8B949E"># 获取Weaviate中的所有URL</span></span>
+<span class="line"><span style="color:#E6EDF3">weaviate_urls </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> [</span><span style="color:#A5D6FF">"s3://bucket/file1.pdf"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"s3://bucket/file2.txt"</span><span style="color:#E6EDF3">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 使用布隆过滤器快速识别孤立URL</span></span>
+<span class="line"><span style="color:#E6EDF3">orphaned_urls </span><span style="color:#FF7B72">=</span><span style="color:#FF7B72"> await</span><span style="color:#E6EDF3"> cache_manager.find_orphaned_urls(weaviate_urls)</span></span>
+<span class="line"></span></code></pre>
+<h3 id="4-缓存管理">4. 缓存管理</h3>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#8B949E"># 获取缓存统计信息</span></span>
+<span class="line"><span style="color:#E6EDF3">stats </span><span style="color:#FF7B72">=</span><span style="color:#FF7B72"> await</span><span style="color:#E6EDF3"> cache_manager.get_stats()</span></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"布隆过滤器存在: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">stats.get(</span><span style="color:#A5D6FF">'bloom_exists'</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">False</span><span style="color:#E6EDF3">)</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"精确URL数量: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">stats.get(</span><span style="color:#A5D6FF">'exact_urls_count'</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">)</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"位数组大小: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">stats.get(</span><span style="color:#A5D6FF">'bit_array_size'</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">)</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 清空缓存</span></span>
+<span class="line"><span style="color:#FF7B72">await</span><span style="color:#E6EDF3"> cache_manager.clear_cache()</span></span>
+<span class="line"></span></code></pre>
+<h2 id="性能与内存估算">性能与内存估算</h2>
+<h3 id="内存使用按-100-万条-url-粗略估算">内存使用（按 100 万条 URL 粗略估算）</h3>
+<ul>
+<li><strong>布隆过滤器</strong>：误判率 1% 时每个元素约需 9.6 bit（约 1.2 字节），100 万条约 1.2 MB；误判率 0.1% 时约 1.8 MB</li>
+<li><strong>精确集合（Redis Set）</strong>：每个 URL 字符串及元数据开销约 50–100 字节</li>
+<li><strong>总内存</strong>：100 万条 URL 合计约 50–100 MB（主要来自精确集合）</li>
+</ul>
+<h3 id="查询复杂度">查询复杂度</h3>
+<ul>
+<li><strong>布隆过滤器查询</strong>：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span>，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> 为哈希函数数量，配合 Pipeline 仅需 1 次网络往返</li>
+<li><strong>精确查询</strong>：Redis <code>SISMEMBER</code> 平均时间复杂度 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></li>
+</ul>
+<h3 id="误判率控制">误判率控制</h3>
+<ul>
+<li><strong>示例默认误判率</strong>：配置示例为 <code>0.01</code>（1%），<code>S3UrlCacheManager</code> 中针对 200 万条 URL 设为 <code>0.001</code>（0.1%）</li>
+<li><strong>消除假阳性</strong>：命中布隆过滤器后，再查精确集合确认</li>
+</ul>
+<h2 id="配置参数">配置参数</h2>
+<h3 id="redis配置">Redis配置</h3>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#8B949E"># Redis连接配置</span></span>
+<span class="line"><span style="color:#79C0FF">REDIS_HOST</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "localhost"</span></span>
+<span class="line"><span style="color:#79C0FF">REDIS_PORT</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 6379</span></span>
+<span class="line"><span style="color:#79C0FF">REDIS_DB</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 0</span></span>
+<span class="line"><span style="color:#79C0FF">REDIS_PASSWORD</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> None</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 布隆过滤器配置</span></span>
+<span class="line"><span style="color:#79C0FF">BLOOM_FILTER_KEY</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "s3_urls_bloom"</span></span>
+<span class="line"><span style="color:#79C0FF">EXACT_URLS_KEY</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "s3_urls_exact"</span></span>
+<span class="line"></span></code></pre>
+<h3 id="布隆过滤器参数">布隆过滤器参数</h3>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#8B949E"># 预期元素数量（影响内存使用）</span></span>
+<span class="line"><span style="color:#79C0FF">EXPECTED_ELEMENTS</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 1000000</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 误判率（影响内存使用和查询性能）</span></span>
+<span class="line"><span style="color:#79C0FF">FALSE_POSITIVE_RATE</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 0.01</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 哈希函数数量（影响查询性能）</span></span>
+<span class="line"><span style="color:#79C0FF">NUM_HASH_FUNCTIONS</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 7</span></span>
+<span class="line"></span></code></pre>
+<h2 id="监控和调试">监控和调试</h2>
+<h3 id="缓存统计">缓存统计</h3>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#8B949E"># 获取详细统计信息</span></span>
+<span class="line"><span style="color:#E6EDF3">stats </span><span style="color:#FF7B72">=</span><span style="color:#FF7B72"> await</span><span style="color:#E6EDF3"> cache_manager.get_stats()</span></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"""</span></span>
+<span class="line"><span style="color:#A5D6FF">缓存统计:</span></span>
+<span class="line"><span style="color:#A5D6FF">- 布隆过滤器存在: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">stats.get(</span><span style="color:#A5D6FF">'bloom_exists'</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">False</span><span style="color:#E6EDF3">)</span><span style="color:#FF7B72">}</span></span>
+<span class="line"><span style="color:#A5D6FF">- 精确URL数量: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">stats.get(</span><span style="color:#A5D6FF">'exact_urls_count'</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">)</span><span style="color:#FF7B72">}</span></span>
+<span class="line"><span style="color:#A5D6FF">- 位数组大小: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">stats.get(</span><span style="color:#A5D6FF">'bit_array_size'</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">)</span><span style="color:#FF7B72">}</span></span>
+<span class="line"><span style="color:#A5D6FF">- 哈希函数数量: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">stats.get(</span><span style="color:#A5D6FF">'num_hash_functions'</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">)</span><span style="color:#FF7B72">}</span></span>
+<span class="line"><span style="color:#A5D6FF">- 预期误判率: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">stats.get(</span><span style="color:#A5D6FF">'false_positive_rate'</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">)</span><span style="color:#FF7B72">}</span></span>
+<span class="line"><span style="color:#A5D6FF">"""</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span></code></pre>
+<h3 id="性能测试">性能测试</h3>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> time</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 测试添加性能</span></span>
+<span class="line"><span style="color:#E6EDF3">start_time </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> time.time()</span></span>
+<span class="line"><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> i </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">10000</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#FF7B72">    await</span><span style="color:#E6EDF3"> cache_manager.add_url(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"s3://bucket/file</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">i</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">.pdf"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#E6EDF3">add_time </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> time.time() </span><span style="color:#FF7B72">-</span><span style="color:#E6EDF3"> start_time</span></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"添加10000个URL耗时: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">add_time</span><span style="color:#FF7B72">:.2f}</span><span style="color:#A5D6FF">秒"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 测试查询性能</span></span>
+<span class="line"><span style="color:#E6EDF3">start_time </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> time.time()</span></span>
+<span class="line"><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> i </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">10000</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#FF7B72">    await</span><span style="color:#E6EDF3"> cache_manager.might_contain(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"s3://bucket/file</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">i</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">.pdf"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#E6EDF3">query_time </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> time.time() </span><span style="color:#FF7B72">-</span><span style="color:#E6EDF3"> start_time</span></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"查询10000个URL耗时: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">query_time</span><span style="color:#FF7B72">:.2f}</span><span style="color:#A5D6FF">秒"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span></code></pre>
+<h2 id="故障排除">故障排除</h2>
+<h3 id="常见问题">常见问题</h3>
+<h4>1. Redis连接失败</h4>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#8B949E"># 检查Redis连接</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> redis</span></span>
+<span class="line"><span style="color:#E6EDF3">r </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> redis.Redis(</span><span style="color:#FFA657">host</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'localhost'</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">port</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">6379</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">db</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">try</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    r.ping()</span></span>
+<span class="line"><span style="color:#79C0FF">    print</span><span style="color:#E6EDF3">(</span><span style="color:#A5D6FF">"Redis连接正常"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">except</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#79C0FF">    print</span><span style="color:#E6EDF3">(</span><span style="color:#A5D6FF">"Redis连接失败"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span></code></pre>
+<h4>2. 内存不足</h4>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#8B949E"># 检查Redis内存使用</span></span>
+<span class="line"><span style="color:#E6EDF3">info </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> r.info(</span><span style="color:#A5D6FF">'memory'</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"Redis内存使用: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">info[</span><span style="color:#A5D6FF">'used_memory_human'</span><span style="color:#E6EDF3">]</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"Redis内存峰值: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">info[</span><span style="color:#A5D6FF">'used_memory_peak_human'</span><span style="color:#E6EDF3">]</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span></code></pre>
+<h4>3. 误判率过高</h4>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#8B949E"># 调整布隆过滤器参数</span></span>
+<span class="line"><span style="color:#8B949E"># 增加位数组大小或减少预期元素数量</span></span>
+<span class="line"><span style="color:#79C0FF">EXPECTED_ELEMENTS</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 500000</span><span style="color:#8B949E">  # 减少预期元素数量</span></span>
+<span class="line"><span style="color:#79C0FF">FALSE_POSITIVE_RATE</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 0.005</span><span style="color:#8B949E">  # 降低误判率</span></span>
+<span class="line"></span></code></pre>
+<h3 id="调试技巧">调试技巧</h3>
+<h4>1. 启用详细日志</h4>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> logging</span></span>
+<span class="line"><span style="color:#E6EDF3">logging.basicConfig(</span><span style="color:#FFA657">level</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">logging.</span><span style="color:#79C0FF">DEBUG</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span></code></pre>
+<h4>2. 监控Redis操作</h4>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#8B949E"># 使用Redis MONITOR命令监控操作</span></span>
+<span class="line"><span style="color:#8B949E"># redis-cli monitor</span></span>
+<span class="line"></span></code></pre>
+<h4>3. 性能分析</h4>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> cProfile</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> pstats</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 性能分析</span></span>
+<span class="line"><span style="color:#E6EDF3">profiler </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> cProfile.Profile()</span></span>
+<span class="line"><span style="color:#E6EDF3">profiler.enable()</span></span>
+<span class="line"><span style="color:#8B949E"># 执行操作</span></span>
+<span class="line"><span style="color:#E6EDF3">profiler.disable()</span></span>
+<span class="line"><span style="color:#E6EDF3">stats </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> pstats.Stats(profiler)</span></span>
+<span class="line"><span style="color:#E6EDF3">stats.sort_stats(</span><span style="color:#A5D6FF">'cumulative'</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#E6EDF3">stats.print_stats(</span><span style="color:#79C0FF">10</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span></code></pre>
+<h2 id="上线前核对要点">上线前核对要点</h2>
+<ol>
+<li><strong>容量留余量</strong>：<code>expected_items</code> 应按未来一段时间的峰值 URL 数预估；实际写入数大幅超过预估值后，位数组接近饱和，假阳性率会迅速飙升，届时必须清空并按新容量重建。</li>
+<li><strong>避免单条循环发请求</strong>：批量写入和查询都走 <code>add_urls_batch</code> 与 Pipeline，减少网络往返耗时。</li>
+<li><strong>核对同步/异步客户端</strong>：如果运行在 FastAPI / Celery asyncio 事件循环中，把 <code>redis.Redis</code> 换成 <code>redis.asyncio.Redis</code> 并 <code>await pipe.execute()</code>。</li>
+<li><strong>关注两项指标</strong>：通过 <code>get_stats()</code> 定期查看 <code>bloom_memory_bytes</code>、<code>exact_urls_count</code>，并结合日志里的 <code>bloom_filtered</code> 比例确认过滤器是否仍处于有效区间。</li>
+</ol>
+<h2 id="相关链接">相关链接</h2>
+<ul>
+<li><a href="https://redis.io/documentation">Redis官方文档</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bloom_filter">布隆过滤器原理（Wikipedia）</a></li>
+<li><a href="https://redis-py.readthedocs.io/">Python Redis客户端（redis-py）</a></li>
+</ul>
+<hr>
+<h2 id="完整参考代码redis_bloom_filterpy">完整参考代码（<code>redis_bloom_filter.py</code>）</h2>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">"""</span></span>
+<span class="line"><span style="color:#A5D6FF">Redis-based Bloom Filter for S3 URL caching and efficient orphaned document detection</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">This module implements a scalable solution for handling millions of S3 URLs using:</span></span>
+<span class="line"><span style="color:#A5D6FF">1. Redis-based Bloom Filter for fast membership testing</span></span>
+<span class="line"><span style="color:#A5D6FF">2. Redis Sets for exact URL storage</span></span>
+<span class="line"><span style="color:#A5D6FF">3. Optimized batch processing for large-scale data</span></span>
+<span class="line"><span style="color:#A5D6FF">"""</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> hashlib</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> math</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> typing </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> Iterator, List, Optional, Set</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> redis</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> app.config.config </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> settings</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> app.utils.logger </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> celery_logger </span><span style="color:#FF7B72">as</span><span style="color:#E6EDF3"> logger</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> RedisBloomFilter</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#A5D6FF">    """</span></span>
+<span class="line"><span style="color:#A5D6FF">    Redis-based Bloom Filter implementation for S3 URL caching</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">    Features:</span></span>
+<span class="line"><span style="color:#A5D6FF">    - False positive rate configurable</span></span>
+<span class="line"><span style="color:#A5D6FF">    - Memory efficient for millions of URLs</span></span>
+<span class="line"><span style="color:#A5D6FF">    - Automatic bit array sizing</span></span>
+<span class="line"><span style="color:#A5D6FF">    - Batch operations for better performance</span></span>
+<span class="line"><span style="color:#A5D6FF">    """</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#79C0FF"> __init__</span><span style="color:#E6EDF3">(self, redis_client: redis.Redis, key_prefix: </span><span style="color:#79C0FF">str</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "s3_bloom"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#E6EDF3">                 expected_items: </span><span style="color:#79C0FF">int</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 1000000</span><span style="color:#E6EDF3">, false_positive_rate: </span><span style="color:#79C0FF">float</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 0.01</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#A5D6FF">        Initialize Redis Bloom Filter</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Args:</span></span>
+<span class="line"><span style="color:#A5D6FF">            redis_client: Redis client instance</span></span>
+<span class="line"><span style="color:#A5D6FF">            key_prefix: Redis key prefix for bloom filter</span></span>
+<span class="line"><span style="color:#A5D6FF">            expected_items: Expected number of items (for optimal sizing)</span></span>
+<span class="line"><span style="color:#A5D6FF">            false_positive_rate: Desired false positive rate (0.01 = 1%)</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.redis </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> redis_client</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.key_prefix </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> key_prefix</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.expected_items </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> expected_items</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.false_positive_rate </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> false_positive_rate</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">        # Calculate optimal parameters</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.bit_size </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._calculate_bit_size()</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.hash_count </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._calculate_hash_count()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">        # Redis keys</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.bloom_key </span><span style="color:#FF7B72">=</span><span style="color:#FF7B72"> f</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">key_prefix</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">:bloom"</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.urls_set_key </span><span style="color:#FF7B72">=</span><span style="color:#FF7B72"> f</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">key_prefix</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">:urls"</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.metadata_key </span><span style="color:#FF7B72">=</span><span style="color:#FF7B72"> f</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">key_prefix</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">:meta"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">        logger.info(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"🎯 Initialized RedisBloomFilter: "</span></span>
+<span class="line"><span style="color:#FF7B72">                    f</span><span style="color:#A5D6FF">"bit_size=</span><span style="color:#FF7B72">{</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.bit_size</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">, hash_count=</span><span style="color:#FF7B72">{</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.hash_count</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">, "</span></span>
+<span class="line"><span style="color:#FF7B72">                    f</span><span style="color:#A5D6FF">"expected_items=</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">expected_items</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">, fpr=</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">false_positive_rate</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> _calculate_bit_size</span><span style="color:#E6EDF3">(self) -> </span><span style="color:#79C0FF">int</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#A5D6FF">        """Calculate optimal bit array size"""</span></span>
+<span class="line"><span style="color:#8B949E">        # m = -n * ln(p) / (ln(2)^2)</span></span>
+<span class="line"><span style="color:#E6EDF3">        n </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.expected_items</span></span>
+<span class="line"><span style="color:#E6EDF3">        p </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.false_positive_rate</span></span>
+<span class="line"><span style="color:#E6EDF3">        m </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> int</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">-</span><span style="color:#E6EDF3">n </span><span style="color:#FF7B72">*</span><span style="color:#E6EDF3"> math.log(p) </span><span style="color:#FF7B72">/</span><span style="color:#E6EDF3"> (math.log(</span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">**</span><span style="color:#79C0FF"> 2</span><span style="color:#E6EDF3">))</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#E6EDF3"> m</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> _calculate_hash_count</span><span style="color:#E6EDF3">(self) -> </span><span style="color:#79C0FF">int</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#A5D6FF">        """Calculate optimal number of hash functions"""</span></span>
+<span class="line"><span style="color:#8B949E">        # k = (m/n) * ln(2)</span></span>
+<span class="line"><span style="color:#E6EDF3">        k </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> int</span><span style="color:#E6EDF3">((</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.bit_size </span><span style="color:#FF7B72">/</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.expected_items) </span><span style="color:#FF7B72">*</span><span style="color:#E6EDF3"> math.log(</span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">))</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#79C0FF"> max</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">, k)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> _hash_functions</span><span style="color:#E6EDF3">(self, item: </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">) -> List[</span><span style="color:#79C0FF">int</span><span style="color:#E6EDF3">]:</span></span>
+<span class="line"><span style="color:#A5D6FF">        """Generate multiple hash values for an item"""</span></span>
+<span class="line"><span style="color:#E6EDF3">        hashes </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> []</span></span>
+<span class="line"><span style="color:#8B949E">        # Use different hash algorithms for diversity</span></span>
+<span class="line"><span style="color:#E6EDF3">        hash1 </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> int</span><span style="color:#E6EDF3">(hashlib.md5(item.encode()).hexdigest(), </span><span style="color:#79C0FF">16</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#E6EDF3">        hash2 </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> int</span><span style="color:#E6EDF3">(hashlib.sha1(item.encode()).hexdigest(), </span><span style="color:#79C0FF">16</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">        # Generate k hash values using double hashing</span></span>
+<span class="line"><span style="color:#FF7B72">        for</span><span style="color:#E6EDF3"> i </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.hash_count):</span></span>
+<span class="line"><span style="color:#E6EDF3">            hash_val </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> (hash1 </span><span style="color:#FF7B72">+</span><span style="color:#E6EDF3"> i </span><span style="color:#FF7B72">*</span><span style="color:#E6EDF3"> hash2) </span><span style="color:#FF7B72">%</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.bit_size</span></span>
+<span class="line"><span style="color:#E6EDF3">            hashes.append(hash_val)</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#E6EDF3"> hashes</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> add_url</span><span style="color:#E6EDF3">(self, url: </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">) -> </span><span style="color:#79C0FF">bool</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#A5D6FF">        Add a URL to both bloom filter and exact set</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Args:</span></span>
+<span class="line"><span style="color:#A5D6FF">            url: S3 URL to add</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Returns:</span></span>
+<span class="line"><span style="color:#A5D6FF">            True if added successfully</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#FF7B72">        try</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">            # Add to bloom filter</span></span>
+<span class="line"><span style="color:#E6EDF3">            hash_positions </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._hash_functions(url)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">            # Use pipeline for atomic operations</span></span>
+<span class="line"><span style="color:#E6EDF3">            pipe </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.redis.pipeline()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">            # Set bits in bloom filter</span></span>
+<span class="line"><span style="color:#FF7B72">            for</span><span style="color:#E6EDF3"> pos </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> hash_positions:</span></span>
+<span class="line"><span style="color:#E6EDF3">                pipe.setbit(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.bloom_key, pos, </span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">            # Add to exact URLs set</span></span>
+<span class="line"><span style="color:#E6EDF3">            pipe.sadd(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.urls_set_key, url)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">            # Execute pipeline</span></span>
+<span class="line"><span style="color:#E6EDF3">            pipe.execute()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#79C0FF"> True</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">        except</span><span style="color:#79C0FF"> Exception</span><span style="color:#FF7B72"> as</span><span style="color:#E6EDF3"> e:</span></span>
+<span class="line"><span style="color:#E6EDF3">            logger.error(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"❌ Failed to add URL to bloom filter: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">e</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#79C0FF"> False</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> add_urls_batch</span><span style="color:#E6EDF3">(self, urls: List[</span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">], batch_size: </span><span style="color:#79C0FF">int</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 1000</span><span style="color:#E6EDF3">) -> </span><span style="color:#79C0FF">int</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#A5D6FF">        Add multiple URLs in batches for better performance</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Args:</span></span>
+<span class="line"><span style="color:#A5D6FF">            urls: List of S3 URLs to add</span></span>
+<span class="line"><span style="color:#A5D6FF">            batch_size: Number of URLs to process in each batch</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Returns:</span></span>
+<span class="line"><span style="color:#A5D6FF">            Number of URLs successfully added</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#E6EDF3">        added_count </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> 0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">        for</span><span style="color:#E6EDF3"> i </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">len</span><span style="color:#E6EDF3">(urls), batch_size):</span></span>
+<span class="line"><span style="color:#E6EDF3">            batch </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> urls[i:i </span><span style="color:#FF7B72">+</span><span style="color:#E6EDF3"> batch_size]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">            try</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">                # Use pipeline for batch operations</span></span>
+<span class="line"><span style="color:#E6EDF3">                pipe </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.redis.pipeline()</span></span>
+<span class="line"><span style="color:#FF7B72">                for</span><span style="color:#E6EDF3"> url </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> batch:</span></span>
+<span class="line"><span style="color:#8B949E">                    # Add to bloom filter</span></span>
+<span class="line"><span style="color:#E6EDF3">                    hash_positions </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._hash_functions(url)</span></span>
+<span class="line"><span style="color:#FF7B72">                    for</span><span style="color:#E6EDF3"> pos </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> hash_positions:</span></span>
+<span class="line"><span style="color:#E6EDF3">                        pipe.setbit(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.bloom_key, pos, </span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">                    # Add to exact URLs set</span></span>
+<span class="line"><span style="color:#E6EDF3">                    pipe.sadd(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.urls_set_key, url)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">                # Execute batch</span></span>
+<span class="line"><span style="color:#E6EDF3">                pipe.execute()</span></span>
+<span class="line"><span style="color:#E6EDF3">                added_count </span><span style="color:#FF7B72">+=</span><span style="color:#79C0FF"> len</span><span style="color:#E6EDF3">(batch)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">                logger.debug(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"📦 Added batch of </span><span style="color:#FF7B72">{</span><span style="color:#79C0FF">len</span><span style="color:#E6EDF3">(batch)</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> URLs to bloom filter"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">            except</span><span style="color:#79C0FF"> Exception</span><span style="color:#FF7B72"> as</span><span style="color:#E6EDF3"> e:</span></span>
+<span class="line"><span style="color:#E6EDF3">                logger.error(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"❌ Failed to add URL batch: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">e</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">                continue</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">        logger.info(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"✅ Added </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">added_count</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> URLs to bloom filter"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#E6EDF3"> added_count</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> might_contain</span><span style="color:#E6EDF3">(self, url: </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">) -> </span><span style="color:#79C0FF">bool</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#A5D6FF">        Check if URL might be in the set (bloom filter check)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Args:</span></span>
+<span class="line"><span style="color:#A5D6FF">            url: URL to check</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Returns:</span></span>
+<span class="line"><span style="color:#A5D6FF">            True if URL might be in set (could be false positive)</span></span>
+<span class="line"><span style="color:#A5D6FF">            False if URL is definitely not in set</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#FF7B72">        try</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">            hash_positions </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._hash_functions(url)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">            # Check all bit positions</span></span>
+<span class="line"><span style="color:#E6EDF3">            pipe </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.redis.pipeline()</span></span>
+<span class="line"><span style="color:#FF7B72">            for</span><span style="color:#E6EDF3"> pos </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> hash_positions:</span></span>
+<span class="line"><span style="color:#E6EDF3">                pipe.getbit(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.bloom_key, pos)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">            results </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> pipe.execute()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">            # URL might be in set only if all bits are set</span></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#79C0FF"> all</span><span style="color:#E6EDF3">(bit </span><span style="color:#FF7B72">==</span><span style="color:#79C0FF"> 1</span><span style="color:#FF7B72"> for</span><span style="color:#E6EDF3"> bit </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> results)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">        except</span><span style="color:#79C0FF"> Exception</span><span style="color:#FF7B72"> as</span><span style="color:#E6EDF3"> e:</span></span>
+<span class="line"><span style="color:#E6EDF3">            logger.error(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"❌ Bloom filter check failed: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">e</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#79C0FF"> True</span><span style="color:#8B949E">  # Conservative approach</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> contains_exact</span><span style="color:#E6EDF3">(self, url: </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">) -> </span><span style="color:#79C0FF">bool</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#A5D6FF">        Check if URL exists in exact set (no false positives)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Args:</span></span>
+<span class="line"><span style="color:#A5D6FF">            url: URL to check</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Returns:</span></span>
+<span class="line"><span style="color:#A5D6FF">            True if URL exists in exact set</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#FF7B72">        try</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#79C0FF"> bool</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.redis.sismember(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.urls_set_key, url))</span></span>
+<span class="line"><span style="color:#FF7B72">        except</span><span style="color:#79C0FF"> Exception</span><span style="color:#FF7B72"> as</span><span style="color:#E6EDF3"> e:</span></span>
+<span class="line"><span style="color:#E6EDF3">            logger.error(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"❌ Exact set check failed: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">e</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#79C0FF"> False</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> get_missing_urls</span><span style="color:#E6EDF3">(self, urls_to_check: List[</span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">],</span></span>
+<span class="line"><span style="color:#E6EDF3">                               batch_size: </span><span style="color:#79C0FF">int</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 10000</span><span style="color:#E6EDF3">) -> Set[</span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">]:</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#A5D6FF">        Efficiently find URLs that are NOT in S3 (missing URLs)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        This is optimized for the orphaned document cleanup use case:</span></span>
+<span class="line"><span style="color:#A5D6FF">        1. First use bloom filter to quickly eliminate definitely present URLs</span></span>
+<span class="line"><span style="color:#A5D6FF">        2. Then check exact set for potential matches</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Args:</span></span>
+<span class="line"><span style="color:#A5D6FF">            urls_to_check: List of URLs to check (from Weaviate)</span></span>
+<span class="line"><span style="color:#A5D6FF">            batch_size: Batch size for processing</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Returns:</span></span>
+<span class="line"><span style="color:#A5D6FF">            Set of URLs that are missing from S3</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#E6EDF3">        missing_urls </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> set</span><span style="color:#E6EDF3">()</span></span>
+<span class="line"><span style="color:#E6EDF3">        total_checked </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> 0</span></span>
+<span class="line"><span style="color:#E6EDF3">        bloom_filtered </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> 0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">        logger.info(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"🔍 Checking </span><span style="color:#FF7B72">{</span><span style="color:#79C0FF">len</span><span style="color:#E6EDF3">(urls_to_check)</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> URLs for missing entries"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">        for</span><span style="color:#E6EDF3"> i </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">len</span><span style="color:#E6EDF3">(urls_to_check), batch_size):</span></span>
+<span class="line"><span style="color:#E6EDF3">            batch </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> urls_to_check[i:i </span><span style="color:#FF7B72">+</span><span style="color:#E6EDF3"> batch_size]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">            for</span><span style="color:#E6EDF3"> url </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> batch:</span></span>
+<span class="line"><span style="color:#E6EDF3">                total_checked </span><span style="color:#FF7B72">+=</span><span style="color:#79C0FF"> 1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">                # Step 1: Bloom filter check (fast elimination)</span></span>
+<span class="line"><span style="color:#FF7B72">                if</span><span style="color:#FF7B72"> not</span><span style="color:#FF7B72"> await</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.might_contain(url):</span></span>
+<span class="line"><span style="color:#8B949E">                    # Definitely not in S3</span></span>
+<span class="line"><span style="color:#E6EDF3">                    missing_urls.add(url)</span></span>
+<span class="line"><span style="color:#E6EDF3">                    bloom_filtered </span><span style="color:#FF7B72">+=</span><span style="color:#79C0FF"> 1</span></span>
+<span class="line"><span style="color:#FF7B72">                else</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">                    # Might be in S3, need exact check</span></span>
+<span class="line"><span style="color:#FF7B72">                    if</span><span style="color:#FF7B72"> not</span><span style="color:#FF7B72"> await</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.contains_exact(url):</span></span>
+<span class="line"><span style="color:#E6EDF3">                        missing_urls.add(url)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">            if</span><span style="color:#E6EDF3"> i </span><span style="color:#FF7B72">%</span><span style="color:#E6EDF3"> (batch_size </span><span style="color:#FF7B72">*</span><span style="color:#79C0FF"> 10</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">==</span><span style="color:#79C0FF"> 0</span><span style="color:#E6EDF3">:  </span><span style="color:#8B949E"># Log every 10 batches</span></span>
+<span class="line"><span style="color:#E6EDF3">                logger.info(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"📊 Processed </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">total_checked</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">/</span><span style="color:#FF7B72">{</span><span style="color:#79C0FF">len</span><span style="color:#E6EDF3">(urls_to_check)</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> URLs, "</span></span>
+<span class="line"><span style="color:#FF7B72">                            f</span><span style="color:#A5D6FF">"bloom filtered: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">bloom_filtered</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">, missing: </span><span style="color:#FF7B72">{</span><span style="color:#79C0FF">len</span><span style="color:#E6EDF3">(missing_urls)</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">        logger.info(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"✅ Found </span><span style="color:#FF7B72">{</span><span style="color:#79C0FF">len</span><span style="color:#E6EDF3">(missing_urls)</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> missing URLs out of </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">total_checked</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> checked "</span></span>
+<span class="line"><span style="color:#FF7B72">                    f</span><span style="color:#A5D6FF">"(bloom filter eliminated </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">bloom_filtered</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> checks)"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#E6EDF3"> missing_urls</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> clear_cache</span><span style="color:#E6EDF3">(self) -> </span><span style="color:#79C0FF">bool</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#A5D6FF">        """Clear all cached data"""</span></span>
+<span class="line"><span style="color:#FF7B72">        try</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">            pipe </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.redis.pipeline()</span></span>
+<span class="line"><span style="color:#E6EDF3">            pipe.delete(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.bloom_key)</span></span>
+<span class="line"><span style="color:#E6EDF3">            pipe.delete(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.urls_set_key)</span></span>
+<span class="line"><span style="color:#E6EDF3">            pipe.delete(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.metadata_key)</span></span>
+<span class="line"><span style="color:#E6EDF3">            pipe.execute()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">            logger.info(</span><span style="color:#A5D6FF">"🧹 Cleared bloom filter cache"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#79C0FF"> True</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">        except</span><span style="color:#79C0FF"> Exception</span><span style="color:#FF7B72"> as</span><span style="color:#E6EDF3"> e:</span></span>
+<span class="line"><span style="color:#E6EDF3">            logger.error(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"❌ Failed to clear cache: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">e</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#79C0FF"> False</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> get_cache_stats</span><span style="color:#E6EDF3">(self) -> </span><span style="color:#79C0FF">dict</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#A5D6FF">        """Get cache statistics"""</span></span>
+<span class="line"><span style="color:#FF7B72">        try</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">            pipe </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.redis.pipeline()</span></span>
+<span class="line"><span style="color:#E6EDF3">            pipe.memory_usage(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.bloom_key)</span></span>
+<span class="line"><span style="color:#E6EDF3">            pipe.scard(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.urls_set_key)</span></span>
+<span class="line"><span style="color:#E6EDF3">            pipe.exists(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.bloom_key)</span></span>
+<span class="line"><span style="color:#E6EDF3">            results </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> pipe.execute()</span></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#E6EDF3"> {</span></span>
+<span class="line"><span style="color:#A5D6FF">                "bloom_memory_bytes"</span><span style="color:#E6EDF3">: results[</span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">] </span><span style="color:#FF7B72">or</span><span style="color:#79C0FF"> 0</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#A5D6FF">                "exact_urls_count"</span><span style="color:#E6EDF3">: results[</span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">] </span><span style="color:#FF7B72">or</span><span style="color:#79C0FF"> 0</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#A5D6FF">                "bloom_exists"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">bool</span><span style="color:#E6EDF3">(results[</span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">]),</span></span>
+<span class="line"><span style="color:#A5D6FF">                "estimated_bit_size"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.bit_size,</span></span>
+<span class="line"><span style="color:#A5D6FF">                "hash_count"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.hash_count,</span></span>
+<span class="line"><span style="color:#A5D6FF">                "expected_false_positive_rate"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.false_positive_rate</span></span>
+<span class="line"><span style="color:#E6EDF3">            }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">        except</span><span style="color:#79C0FF"> Exception</span><span style="color:#FF7B72"> as</span><span style="color:#E6EDF3"> e:</span></span>
+<span class="line"><span style="color:#E6EDF3">            logger.error(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"❌ Failed to get cache stats: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">e</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#E6EDF3"> {}</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> S3UrlCacheManager</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#A5D6FF">    """</span></span>
+<span class="line"><span style="color:#A5D6FF">    High-level manager for S3 URL caching with bloom filter optimization</span></span>
+<span class="line"><span style="color:#A5D6FF">    """</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#79C0FF"> __init__</span><span style="color:#E6EDF3">(self, redis_client: Optional[redis.Redis] </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> None</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#A5D6FF">        """Initialize cache manager"""</span></span>
+<span class="line"><span style="color:#FF7B72">        if</span><span style="color:#E6EDF3"> redis_client </span><span style="color:#FF7B72">is</span><span style="color:#79C0FF"> None</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">            # Use default Redis connection</span></span>
+<span class="line"><span style="color:#E6EDF3">            redis_client </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> redis.Redis(</span></span>
+<span class="line"><span style="color:#FFA657">                host</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">getattr</span><span style="color:#E6EDF3">(settings, </span><span style="color:#A5D6FF">'REDIS_HOST'</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">'localhost'</span><span style="color:#E6EDF3">),</span></span>
+<span class="line"><span style="color:#FFA657">                port</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">getattr</span><span style="color:#E6EDF3">(settings, </span><span style="color:#A5D6FF">'REDIS_PORT'</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">6379</span><span style="color:#E6EDF3">),</span></span>
+<span class="line"><span style="color:#FFA657">                db</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">getattr</span><span style="color:#E6EDF3">(settings, </span><span style="color:#A5D6FF">'REDIS_DB'</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">7</span><span style="color:#E6EDF3">),</span></span>
+<span class="line"><span style="color:#FFA657">                decode_responses</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">True</span></span>
+<span class="line"><span style="color:#E6EDF3">            )</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.bloom_filter </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> RedisBloomFilter(</span></span>
+<span class="line"><span style="color:#FFA657">            redis_client</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">redis_client,</span></span>
+<span class="line"><span style="color:#FFA657">            key_prefix</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"s3_orphan_cleanup"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#FFA657">            expected_items</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">2000000</span><span style="color:#E6EDF3">,  </span><span style="color:#8B949E"># 2M URLs</span></span>
+<span class="line"><span style="color:#FFA657">            false_positive_rate</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">0.001</span><span style="color:#8B949E">  # 0.1% false positive rate</span></span>
+<span class="line"><span style="color:#E6EDF3">        )</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> cache_s3_urls_from_iterator</span><span style="color:#E6EDF3">(self, s3_iterator,</span></span>
+<span class="line"><span style="color:#E6EDF3">                                          progress_callback</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">None</span><span style="color:#E6EDF3">) -> </span><span style="color:#79C0FF">int</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#A5D6FF">        Cache S3 URLs from async iterator</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Args:</span></span>
+<span class="line"><span style="color:#A5D6FF">            s3_iterator: Async iterator yielding batches of file info</span></span>
+<span class="line"><span style="color:#A5D6FF">            progress_callback: Optional callback for progress updates</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Returns:</span></span>
+<span class="line"><span style="color:#A5D6FF">            Total number of URLs cached</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#E6EDF3">        total_cached </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> 0</span></span>
+<span class="line"><span style="color:#E6EDF3">        batch_urls </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> []</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">        logger.info(</span><span style="color:#A5D6FF">"🔄 Starting S3 URL caching process"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">        async</span><span style="color:#FF7B72"> for</span><span style="color:#E6EDF3"> file_batch </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> s3_iterator:</span></span>
+<span class="line"><span style="color:#8B949E">            # Extract URLs from file batch</span></span>
+<span class="line"><span style="color:#E6EDF3">            urls </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> [file_info[</span><span style="color:#A5D6FF">'url'</span><span style="color:#E6EDF3">] </span><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> file_info </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> file_batch]</span></span>
+<span class="line"><span style="color:#E6EDF3">            batch_urls.extend(urls)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">            # Process in larger batches for efficiency</span></span>
+<span class="line"><span style="color:#FF7B72">            if</span><span style="color:#79C0FF"> len</span><span style="color:#E6EDF3">(batch_urls) </span><span style="color:#FF7B72">>=</span><span style="color:#79C0FF"> 5000</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">                cached_count </span><span style="color:#FF7B72">=</span><span style="color:#FF7B72"> await</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.bloom_filter.add_urls_batch(batch_urls)</span></span>
+<span class="line"><span style="color:#E6EDF3">                total_cached </span><span style="color:#FF7B72">+=</span><span style="color:#E6EDF3"> cached_count</span></span>
+<span class="line"><span style="color:#E6EDF3">                batch_urls </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> []</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">                if</span><span style="color:#E6EDF3"> progress_callback:</span></span>
+<span class="line"><span style="color:#E6EDF3">                    progress_callback(total_cached)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">        # Process remaining URLs</span></span>
+<span class="line"><span style="color:#FF7B72">        if</span><span style="color:#E6EDF3"> batch_urls:</span></span>
+<span class="line"><span style="color:#E6EDF3">            cached_count </span><span style="color:#FF7B72">=</span><span style="color:#FF7B72"> await</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.bloom_filter.add_urls_batch(batch_urls)</span></span>
+<span class="line"><span style="color:#E6EDF3">            total_cached </span><span style="color:#FF7B72">+=</span><span style="color:#E6EDF3"> cached_count</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">        logger.info(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"✅ Cached </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">total_cached</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF"> S3 URLs in bloom filter"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#E6EDF3"> total_cached</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> find_orphaned_urls</span><span style="color:#E6EDF3">(self, weaviate_urls: List[</span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">]) -> Set[</span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">]:</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#A5D6FF">        Find URLs that exist in Weaviate but not in S3 (orphaned)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Args:</span></span>
+<span class="line"><span style="color:#A5D6FF">            weaviate_urls: List of URLs from Weaviate</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A5D6FF">        Returns:</span></span>
+<span class="line"><span style="color:#A5D6FF">            Set of orphaned URLs</span></span>
+<span class="line"><span style="color:#A5D6FF">        """</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#FF7B72"> await</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.bloom_filter.get_missing_urls(weaviate_urls)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> get_stats</span><span style="color:#E6EDF3">(self) -> </span><span style="color:#79C0FF">dict</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#A5D6FF">        """Get caching statistics"""</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#FF7B72"> await</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.bloom_filter.get_cache_stats()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> clear_cache</span><span style="color:#E6EDF3">(self) -> </span><span style="color:#79C0FF">bool</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#A5D6FF">        """Clear all cached data"""</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#FF7B72"> await</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.bloom_filter.clear_cache()</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+</div> <nav class="mt-12 grid gap-4 border-t border-sky-400/20 pt-6 sm:grid-cols-2" aria-label="相邻战报"> <a href="/posts/09.人工智能/01.RAG/03.ai-agent/enterprise_ai_agent/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-amber-400">&larr; PREV // OP-022</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> 企业级 AI Agent 完整架构方案 </div> </a> <a href="/posts/07.面试题/python面试题/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 text-right transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-sky-400">NEXT // OP-024 &rarr;</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> Python 面试题 </div> </a> </nav> </article> <aside class="lg:col-span-4"> <div class="sticky top-24 space-y-5"> <div class="bf-chamfer-sm max-h-[70vh] overflow-y-auto border border-sky-400/22 bg-[#0b1119]/88 p-5 backdrop-blur-md"> <div class="flex items-center justify-between border-b border-sky-400/15 pb-2.5 font-mono-tech text-[11px] tracking-[0.16em]"> <span class="text-amber-400">SQUAD MAP // TOC</span> <span class="text-sky-300"> <span id="toc-progress-pct">0%</span> · <span id="toc-remaining-eta">~5 MIN LEFT</span> </span> </div> <nav class="mt-3 space-y-1.5" aria-label="文章目录"> <a href="#概述" data-toc-slug="概述" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 概述 </a><a href="#实现原理" data-toc-slug="实现原理" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 实现原理 </a><a href="#核心概念与常见术语" data-toc-slug="核心概念与常见术语" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 核心概念与常见术语 </a><a href="#为什么不支持直接删除常见变体怎么选" data-toc-slug="为什么不支持直接删除常见变体怎么选" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 为什么不支持直接删除？常见变体怎么选 </a><a href="#架构取舍说明" data-toc-slug="架构取舍说明" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 架构取舍说明 </a><a href="#算法流程" data-toc-slug="算法流程" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 算法流程 </a><a href="#性能与内存控制要点" data-toc-slug="性能与内存控制要点" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 性能与内存控制要点 </a><a href="#使用方法" data-toc-slug="使用方法" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 使用方法 </a><a href="#1-基本使用" data-toc-slug="1-基本使用" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 1. 基本使用 </a><a href="#2-从s3迭代器缓存url" data-toc-slug="2-从s3迭代器缓存url" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 2. 从S3迭代器缓存URL </a><a href="#3-查找孤立url" data-toc-slug="3-查找孤立url" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 3. 查找孤立URL </a><a href="#4-缓存管理" data-toc-slug="4-缓存管理" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 4. 缓存管理 </a><a href="#性能与内存估算" data-toc-slug="性能与内存估算" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 性能与内存估算 </a><a href="#内存使用按-100-万条-url-粗略估算" data-toc-slug="内存使用按-100-万条-url-粗略估算" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 内存使用（按 100 万条 URL 粗略估算） </a><a href="#查询复杂度" data-toc-slug="查询复杂度" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 查询复杂度 </a><a href="#误判率控制" data-toc-slug="误判率控制" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 误判率控制 </a><a href="#配置参数" data-toc-slug="配置参数" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 配置参数 </a><a href="#redis配置" data-toc-slug="redis配置" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> Redis配置 </a><a href="#布隆过滤器参数" data-toc-slug="布隆过滤器参数" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 布隆过滤器参数 </a><a href="#监控和调试" data-toc-slug="监控和调试" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 监控和调试 </a><a href="#缓存统计" data-toc-slug="缓存统计" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 缓存统计 </a><a href="#性能测试" data-toc-slug="性能测试" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 性能测试 </a><a href="#故障排除" data-toc-slug="故障排除" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 故障排除 </a><a href="#常见问题" data-toc-slug="常见问题" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 常见问题 </a><a href="#调试技巧" data-toc-slug="调试技巧" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 调试技巧 </a><a href="#上线前核对要点" data-toc-slug="上线前核对要点" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 上线前核对要点 </a><a href="#相关链接" data-toc-slug="相关链接" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 相关链接 </a><a href="#完整参考代码redis_bloom_filterpy" data-toc-slug="完整参考代码redis_bloom_filterpy" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 完整参考代码（redis_bloom_filter.py） </a> </nav> </div> <div class="bf-chamfer-sm border border-sky-400/20 bg-[#0b1119]/82 p-5 font-mono-tech text-xs"> <div class="text-[11px] tracking-[0.16em] text-sky-400">BRIEFING ACTIONS</div> <div class="mt-3 flex flex-col gap-2"> <a href="/posts/" class="border border-sky-400/25 bg-slate-950/60 px-3 py-2 text-center text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">
+&larr; 返回战报档案库
+</a> </div> </div> </div> </aside> </div> <astro-island uid="1RkTIx" prefix="r5" component-url="/_astro/DossierEnhancer.WOT-3qKV.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;totalMinutes&quot;:[0,5]}" ssr client="load" opts="{&quot;name&quot;:&quot;DossierEnhancer&quot;,&quot;value&quot;:true}" await-children><div class="fixed right-5 bottom-6 z-30 flex flex-col items-end gap-2.5"><button type="button" class="bf-chamfer-sm flex items-center gap-1.5 border px-3 py-2 font-mono-tech text-[11px] backdrop-blur-md transition border-sky-400/30 bg-[#0b1119]/85 text-slate-300 hover:border-amber-400/60 hover:text-amber-300" title="切换专注阅读模式（弱化背景特效）"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye h-3.5 w-3.5"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="hidden sm:inline">FOCUS</span></button></div><!--astro:end--></astro-island>  </main> <footer class="relative z-10 mt-16 border-t border-sky-400/15 bg-[#06090d]/85 backdrop-blur-md"> <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-6 font-mono-tech text-xs text-slate-400 sm:flex-row sm:items-center"> <div> <span class="text-amber-400">DYL521</span> <span class="mx-2 text-slate-600">//</span> <span>BATTLEFIELD TACTICAL ENGINEERING JOURNAL</span> </div> <div class="flex flex-wrap items-center gap-4"> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <a href="/about/" class="hover:text-amber-400">DOSSIER</a> <a href="/posts/dyl521-resume/" class="hover:text-amber-400">RESUME</a> <a href="/atom.xml" class="hover:text-sky-400">RSS</a> <button type="button" onclick="window.dispatchEvent(new CustomEvent('bf:open-shortcuts'))" class="border border-sky-400/25 bg-slate-900/70 px-1.5 py-0.5 text-[10px] text-sky-300 hover:border-amber-400 hover:text-amber-300" title="快捷键速查 (?)">
+[?] KEYS
+</button> <a href="https://github.com/DYL521" target="_blank" rel="noreferrer" class="hover:text-sky-400">
+GITHUB
+</a> </div> </div> </footer> </body></html> <script type="module" src="/_astro/_...slug_.astro_astro_type_script_index_0_lang.xY3YbTYz.js"></script>

@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Jira 核心对象模型与父子工时账本设计 // DYL521</title><meta name="description" content="以智慧酒店管理系统 HMS 为例，梳理 Jira 中 Epic、Story、Sub-task、Bug 与 Release 的职责分工，说明父子工时账本如何避免重复汇总以及局部延期时的拆单步骤。"><meta name="theme-color" content="#06090d"><link rel="alternate" type="application/atom+xml" title="DYL521" href="/atom.xml"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><link rel="stylesheet" href="/_astro/_slug_.BtTlUqtz.css"></head> <body class="relative min-h-screen bg-[#06090d] text-slate-100 antialiased"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="GcQUD" prefix="r6" component-url="/_astro/TacticalBackdrop.B7geOLtU.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;tactical-backdrop&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalBackdrop&quot;,&quot;value&quot;:true}" data-astro-transition-persist="tactical-backdrop" await-children><div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"><div class="bf-grid-bg absolute inset-0 opacity-60"></div><canvas class="absolute inset-0 h-full w-full"></canvas><div class="bf-scanlines absolute inset-0 opacity-70"></div><div class="absolute inset-0" style="background:radial-gradient(circle at 50% 45%, transparent 48%, rgba(4, 6, 10, 0.72) 100%)"></div></div><!--astro:end--></astro-island> <astro-island uid="22S5kJ" prefix="r7" component-url="/_astro/CommandNav.CUMO6XJq.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;command-nav&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;CommandNav&quot;,&quot;value&quot;:true}" data-astro-transition-persist="command-nav" await-children><header class="sticky top-0 z-40 border-b border-sky-400/20 bg-[#06090d]/85 backdrop-blur-md"><div class="hidden border-b border-sky-400/10 bg-[#080d14]/90 px-4 py-1 text-[10px] tracking-[0.18em] text-slate-400 sm:block"><div class="mx-auto flex max-w-7xl items-center justify-between font-mono-tech"><div class="flex items-center gap-4"><span class="inline-flex items-center gap-1.5 text-emerald-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radio h-3 w-3 animate-pulse"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>UPLINK // ONLINE</span><span>ENGINEERING COMMAND // SHANGHAI</span></div><div class="flex items-center gap-4"><span>COORDS: <!-- -->31.2304° N, 121.4737° E</span><span class="text-amber-400">SCROLL: <!-- -->000<!-- -->%</span></div></div></div><div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3"><a href="/" class="group flex items-center gap-3 text-left"><div class="bf-chamfer-sm flex h-9 w-9 items-center justify-center border border-amber-500/60 bg-amber-500/15 font-display text-sm font-bold tracking-wider text-amber-400 transition group-hover:bg-amber-500 group-hover:text-slate-950">BF</div><div><div class="font-display text-base font-bold tracking-[0.14em] text-slate-100">DYL521<span class="ml-2 text-xs font-medium text-sky-400">// CMD</span></div><div class="font-mono-tech text-[10px] tracking-[0.12em] text-slate-400">TACTICAL ENGINEERING LOG</div></div></a><nav class="hidden items-center gap-1 md:flex" aria-label="主导航"><a href="/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition bg-amber-500/18 text-amber-300 ring-1 ring-amber-400/50"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">01</span><span class="font-display font-semibold tracking-wider">指挥台</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">COMMAND</span></a><a href="/posts/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">02</span><span class="font-display font-semibold tracking-wider">战报库</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">ARCHIVE</span></a><a href="/#loadout" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">03</span><span class="font-display font-semibold tracking-wider">兵种配置</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">LOADOUT</span></a><a href="/about/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">04</span><span class="font-display font-semibold tracking-wider">单兵档案</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">DOSSIER</span></a></nav><div class="flex items-center gap-2"><button type="button" class="bf-chamfer-sm flex items-center gap-2 border border-sky-400/30 bg-sky-400/10 px-3 py-1.5 font-mono-tech text-xs text-sky-200 transition hover:border-amber-400/60 hover:bg-amber-500/15 hover:text-amber-200" title="打开战术终端 (Cmd/Ctrl + K)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3.5 w-3.5"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span class="hidden sm:inline">TERMINAL</span><kbd class="rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] text-slate-400">⌘K</kbd></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-sky-400/30 bg-sky-400/10 text-sky-300" title="切换动态战术背景"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3.5 w-3.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg><span>FX:<!-- -->ON</span></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-slate-700 bg-slate-900/60 text-slate-400 hover:text-slate-200" title="切换战术微音效"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume-x h-3.5 w-3.5"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></svg><span>SFX:<!-- -->OFF</span></button><button type="button" class="inline-flex h-9 w-9 items-center justify-center border border-sky-400/25 bg-slate-900/80 text-slate-200 md:hidden" aria-label="切换导航菜单"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-4 w-4"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div><div class="h-[2px] w-full bg-slate-900"><div class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-amber-500 transition-[width] duration-150" style="width:0%"></div></div></header><!--astro:end--></astro-island> <astro-island uid="Z3y6wg" prefix="r8" component-url="/_astro/TacticalTerminal.x_7-nYbR.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalTerminal&quot;,&quot;value&quot;:true}"></astro-island> <astro-island uid="2aNO1O" prefix="r9" component-url="/_astro/ShortcutCheatsheet.GcYf3YoE.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ShortcutCheatsheet&quot;,&quot;value&quot;:true}"></astro-island> <main class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:py-12">  <div class="mb-5 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-slate-400"> <a href="/" class="hover:text-amber-400">COMMAND</a> <span class="text-slate-600">/</span> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <span class="text-slate-600">/</span> <span class="text-sky-400">OP-014</span> </div>  <header class="bf-chamfer mb-8 overflow-hidden border border-sky-400/25 bg-[#0b121b]/90 backdrop-blur-md">  <div class="p-6 sm:p-8"> <div class="flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px] tracking-[0.16em]"> <div class="flex flex-wrap items-center gap-3"> <span class="border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 text-amber-300"> OP-014 </span> <span class="text-sky-400">SECTOR // 项目管理</span> </div> <span class="text-slate-400"> 2026-12-03 // 11 MIN READ // 3946 WORDS
+</span> </div> <h1 class="mt-4 font-display text-2xl font-bold leading-tight text-white sm:text-4xl"> Jira 核心对象模型与父子工时账本设计 </h1> <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base"> 以智慧酒店管理系统 HMS 为例，梳理 Jira 中 Epic、Story、Sub-task、Bug 与 Release 的职责分工，说明父子工时账本如何避免重复汇总以及局部延期时的拆单步骤。 </p> <div class="mt-5 flex flex-wrap items-center gap-2"> <span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> 项目管理 </span><span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> Jira研发闭环 </span> <span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#项目管理 </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#Jira </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#研发效能 </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#敏捷管理 </span> </div> </div> </header>  <div class="grid gap-8 lg:grid-cols-12"> <article class="bf-prose-wrap bf-chamfer-tr min-w-0 border border-sky-400/18 bg-[#080d14]/92 p-6 backdrop-blur-md sm:p-9 lg:col-span-8"> <div class="bf-prose">
+<nav aria-label="研发闭环系列"><strong aria-current="page">1 怎么拆单</strong> · <a href="../02.Jira五角色泳道与12态研发闭环工作流设计/">2 谁来推进</a> · <a href="../03.Jira工时汇总算法、财务科目隔离与防篡改审计体系/">3 怎样对账</a> · <a href="../04.Git与Jira单Key强关联：多仓库发版与代码冻结门禁实践/">4 怎样发版</a> · <a href="../05.Jira跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练/">5 一起演练</a></nav>
+
+<div class="doc-hero">
+  <div class="doc-hero-title">一张需求报了两遍工时，问题出在哪儿？</div>
+  <p class="doc-hero-lead">酒店预订页要改房态显示。产品花半天确认规则，开发花两天修改接口。报表里本该是两天半，怎么会变成四天半？先看父单上的“两天”是开发又填了一次，还是报表把子任务合计又加了一次。两种情况要改的地方完全不同。</p>
+</div>
+
+<h2 id="1-为什么-jira-落地容易失控先立四条总纲">需求、执行和发版各记在哪张单上</h2>
+
+<p>下面用智慧酒店管理系统（HMS）举例。在 Jira 中，<strong>Epic（史诗）</strong>用来把一组相关需求归口到同一个立项或大目标下，可跨项目共享；<strong>Story（用户故事）</strong>是单项目内的交付单元，写清用户要得到什么，也承接上线窗口和代码关联；<strong>Sub-task（子任务）</strong>挂在 Story 下面，把具体工作拆给个人执行，且不能再往下拆二级子任务。成员在工单里登记的实际耗时明细叫 <strong>Worklog（工时记录）</strong>。</p>
+
+<p>回到开头的排查，先给工时定一条分界线：需求还在讨论阶段，产品把半天记在 Story 上；评审通过拆出开发子任务后，开发的两天只记在子任务上。导出明细时，这张需求名下应当只有这两条 Worklog。围绕拆单、发版、记账和封账，HMS 把四件事拆开到对应载体上：</p>
+
+<div class="cards">
+  <div class="card">
+    <div class="card-title">立项归口：Epic 管大项目</div>
+    <p>Epic 可以跨项目共享。为了避免同一项目下把一件事拆成十几张零散卡片，HMS 约定同一项目在同一 Epic 下默认先建 1 个主 Story，确实需要分批上线再拆分。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">发版与代码：Story 绑版本与分支</div>
+    <p>Jira 标准层级里没有“子故事”。原 Story 过大或局部延期时，拆出来的仍是平级 Story，用工单关联接上，各自绑定目标版本和 Git 分支 Key。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">工时账本：前置记 Story，执行记 Sub-task</div>
+    <p>调研与评审记在 Story 上，省去未定稿前建空子任务的维护成本；进入执行期后，按开发、测试、安全、运维四类 Sub-task 分别记账，汇总时口径清晰。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">封账与冻码：按状态节点收口</div>
+    <p>Story 进入“待发版评审”后，父单与全部子任务同步禁止改删 Worklog，避免对账后数据漂移；进入“待发版”后，由 Git 门禁拦截代码提交，保证测试通过的包与上线代码一致。</p>
+  </div>
+</div>
+
+<h2 id="2-四层对象模型全景">从酒店预订需求看工单关系</h2>
+
+<p>“四层”是这套账本的组织视角。在 Jira 原生层级里，真正带父子嵌套关系的只有三层：Epic → Story → Sub-task。横向协作的 <strong>Bug（缺陷）</strong>（用于跟踪测试期或线上发现的问题，与 Story 平级）和 <strong>Release（发布单）</strong>（团队约定的批次发版工单，用来串起同窗口合版上线的多个 Story，不同于项目菜单里的 Releases 版本列表），都是通过 <strong>Issue Link（工单关联）</strong>指向相关 Story。Issue Link 只表达关系，不会触发父子工时汇总。</p>
+
+<ul>
+  <li><strong>L1 Epic（史诗）</strong>：顶层立项归口，跨项目共享，记录立项文号与整体预算参考，不直接登记执行工时。</li>
+  <li><strong>L2 Story（用户故事）</strong>：单项目交付单元，通过 <strong>Fix Version（修复版本）</strong>标记计划随哪个版本上线（如 <code>V1.0</code>，发布视图与发版清单都按它聚合），同时承担总预算控盘与 Git 单 Key 绑定。局部延期时拆出的仍是平级 Story，归属同一 Epic，并用 <code>Issue Link: splits</code> 关联。</li>
+  <li><strong>L3 四类标准 Sub-task（子任务）</strong>：挂在 Story 下的个人执行单，细分为开发、测试、安全、运维四类子工单，报表按子任务类型归集到对应成本科目。</li>
+  <li><strong>横向协同对象</strong>：Bug 追踪迭代内与线上质量；Release 承接多 Story 同窗合版时的部署与发版工时。</li>
+</ul>
+
+<h3 id="21-架构全景图epic--story--四类-sub-task">沿一条 Story 找到负责执行的人</h3>
+
+<div class="doc-diagram">
+  <div class="doc-diagram-bar"><span>图 1-1　HMS 需求拆单与父子工时流向</span></div>
+  <div class="doc-diagram-scroll">
+    <svg role="img" viewBox="0 0 1120 395" xmlns="http://www.w3.org/2000/svg" aria-label="四层对象与工时汇总架构图">
+      <defs>
+        <marker id="pm1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+        <marker id="pm1-arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+        <marker id="pm1-arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+      </defs>
+      <rect width="1120" height="395" fill="#f8fafc"/>
+      <rect x="330" y="10" width="460" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+      <text x="560" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#4c1d95">L1 · Epic（史诗 / 智慧酒店运营平台立项总归口）</text>
+      <text x="560" y="53" text-anchor="middle" font-size="12" fill="#5b21b6">跨项目共享 · 同项目默认 1 个主 Story（拆细仍为平级 Story） · 预算上限参考（30 人天）</text>
+
+      <line x1="460" y1="66" x2="290" y2="108" stroke="#475569" stroke-width="1.8" marker-end="url(#pm1-arrow)"/>
+      <line x1="660" y1="66" x2="830" y2="108" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#pm1-arrowAmber)"/>
+
+      <rect x="30" y="110" width="500" height="104" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="280" y="134" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">L2 · Story（HMS-101 · 客房预订与实时房态重构）</text>
+      <text x="280" y="154" text-anchor="middle" font-size="12" fill="#1e40af">Fix Version：V1.0 ｜ Git 分支：feature/HMS-101 ｜ 预算池：原 10d → 划转后 6d</text>
+      <rect x="48" y="166" width="464" height="36" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+      <text x="280" y="181" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Story 原生预估 = 0（不重复填）｜ 自动汇总 ΣSub-task 预估 ≤ 6d</text>
+      <text x="280" y="196" text-anchor="middle" font-size="11" fill="#475569">待处理~待测试可随时拆分新 Story；进「待发版评审/待发版/关闭」禁拆 &amp; 锁子工单工时</text>
+
+      <line x1="530" y1="158" x2="588" y2="158" stroke="#d97706" stroke-width="2" marker-end="url(#pm1-arrowAmber)"/>
+      <text x="559" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">splits 拆分</text>
+      <text x="559" y="172" text-anchor="middle" font-size="10" fill="#b45309">划转4d</text>
+
+      <rect x="590" y="110" width="500" height="104" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+      <text x="840" y="134" text-anchor="middle" font-size="14.5" font-weight="700" fill="#92400e">L2 · Story（HMS-102 · 拆出的同级 Story：团队预订与对账导出）</text>
+      <text x="840" y="154" text-anchor="middle" font-size="12" fill="#b45309">Fix Version：V2.0 ｜ Git 分支：feature/HMS-102 ｜ 划入预算池：4d</text>
+      <rect x="608" y="166" width="464" height="36" rx="6" fill="#ffffff" stroke="#fcd34d"/>
+      <text x="840" y="181" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">同样不重复填原生预估 ｜ 自动汇总名下 Sub-task 预估 ≤ 4d</text>
+      <text x="840" y="196" text-anchor="middle" font-size="11" fill="#475569">原 Story 局部延期时拆出（Issue Link: splits）· 独立发版、独立冻结</text>
+
+      <line x1="120" y1="214" x2="105" y2="262" stroke="#2563eb" stroke-width="1.6" marker-end="url(#pm1-arrowBlue)"/>
+      <line x1="255" y1="214" x2="268" y2="262" stroke="#2563eb" stroke-width="1.6" marker-end="url(#pm1-arrowBlue)"/>
+      <line x1="405" y1="214" x2="432" y2="262" stroke="#2563eb" stroke-width="1.6" marker-end="url(#pm1-arrowBlue)"/>
+      <line x1="760" y1="214" x2="732" y2="262" stroke="#d97706" stroke-width="1.6" marker-end="url(#pm1-arrowAmber)"/>
+      <line x1="920" y1="214" x2="945" y2="262" stroke="#d97706" stroke-width="1.6" marker-end="url(#pm1-arrowAmber)"/>
+
+      <rect x="26" y="264" width="154" height="96" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="103" y="286" text-anchor="middle" font-size="12.2" font-weight="700" fill="#166534">开发子工单 A/B</text>
+      <text x="103" y="305" text-anchor="middle" font-size="11.2" fill="#15803d">前台Web / 房态服务</text>
+      <text x="103" y="323" text-anchor="middle" font-size="11.2" fill="#334155">预估：4.5d</text>
+      <text x="103" y="341" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">耗费：4.0d</text>
+
+      <rect x="192" y="264" width="154" height="96" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+      <text x="269" y="286" text-anchor="middle" font-size="12.2" font-weight="700" fill="#115e59">测试子工单</text>
+      <text x="269" y="305" text-anchor="middle" font-size="11.2" fill="#0f766e">经办人：测试甲</text>
+      <text x="269" y="323" text-anchor="middle" font-size="11.2" fill="#334155">预估：1.5d</text>
+      <text x="269" y="341" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">耗费：1.2d</text>
+
+      <rect x="358" y="264" width="170" height="96" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+      <text x="443" y="286" text-anchor="middle" font-size="12.2" font-weight="700" fill="#92400e">安全 / 运维子工单</text>
+      <text x="443" y="305" text-anchor="middle" font-size="11.2" fill="#b45309">安全审计 / 专项变更</text>
+      <text x="443" y="323" text-anchor="middle" font-size="11.2" fill="#334155">按需触发 · 门禁关单</text>
+      <text x="443" y="341" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">报表按类型自动拆账</text>
+
+      <path d="M 528 312 L 636 312" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#pm1-arrow)"/>
+      <text x="582" y="302" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">更改父级</text>
+      <text x="582" y="328" text-anchor="middle" font-size="9.8" fill="#b91c1c">工时整体迁走</text>
+
+      <rect x="640" y="264" width="185" height="96" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="732" y="286" text-anchor="middle" font-size="12.2" font-weight="700" fill="#166534">开发子工单 C（账务导出）</text>
+      <text x="732" y="305" text-anchor="middle" font-size="11.2" fill="#15803d">开发丙（从原 Story 迁入）</text>
+      <text x="732" y="323" text-anchor="middle" font-size="11.2" fill="#334155">预估：3.0d</text>
+      <text x="732" y="341" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">耗费：2.0d</text>
+
+      <rect x="845" y="264" width="200" height="96" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+      <text x="945" y="286" text-anchor="middle" font-size="12.2" font-weight="700" fill="#115e59">测试子工单 D（V2回归）</text>
+      <text x="945" y="305" text-anchor="middle" font-size="11.2" fill="#0f766e">经办人：测试乙</text>
+      <text x="945" y="323" text-anchor="middle" font-size="11.2" fill="#334155">预估：1.0d</text>
+      <text x="945" y="341" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">耗费：0.8d</text>
+    </svg>
+  </div>
+  <div class="doc-diagram-cap">重点看中间两条横线：上方橙线表示 HMS-101 拆出平级 Story HMS-102 并划转 4d 预算，下方红色虚线表示子工单执行“更改父级”后，已填预估与耗费随单迁入新父单，原单不留重复账。</div>
+</div>
+
+<h3 id="22-六类核心单据职责与字段规范">六类工单分别要填什么</h3>
+
+<p>下表是 HMS 团队约定的字段口径。在 Jira 后台，<strong>Screen（界面）</strong>决定表单上放哪些字段，<strong>Field Configuration（字段配置）</strong>决定字段是否隐藏或必填。工时面板 <strong>Time Tracking（时间跟踪）</strong>里有两个容易混淆的原生字段：<strong>Original Estimate（原始预估）</strong>记录开工前预计要花多久，<strong>Remaining Estimate（剩余预估）</strong>记录还差多久做完（登记 Worklog 时 Jira 通常会自动扣减，也可手动调整）。至于“需求总预算”，是团队单独建的自定义字段，用来控盘而不参与原生预估累加。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>单据类型</th>
+      <th>层级</th>
+      <th>关键字段</th>
+      <th>工时与预估口径</th>
+      <th>Git 与发版关系</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Epic</strong></td>
+      <td>L1 · 立项</td>
+      <td>立项文号、业务负责人、里程碑</td>
+      <td>不直接录工时，汇总下属全部 Story</td>
+      <td>不直接绑定 Git</td>
+    </tr>
+    <tr>
+      <td><strong>Story</strong></td>
+      <td>L2 · 交付</td>
+      <td>Epic Link、Fix Version、需求总预算、涉安全</td>
+      <td>Original Estimate 留 <code>0</code>；只录前置调研/评估/评审；拆细仍为平级 Story</td>
+      <td>绑定 Git 单 Key 与发版前冻码</td>
+    </tr>
+    <tr>
+      <td><strong>Sub-task（开发/测试/安全）</strong></td>
+      <td>L3 · 执行</td>
+      <td>Parent Story、Assignee（经办人）、Original Estimate</td>
+      <td>填个人预估与每日 Worklog（单条建议 ≤4~6h、说明具体产出）；归研发科目</td>
+      <td>不单独拉分支；提交代码统一填父 Story Key</td>
+    </tr>
+    <tr>
+      <td><strong>Sub-task（运维子工单）</strong></td>
+      <td>L3 · 专项</td>
+      <td>Parent Story、变更类型（DBA/网络）、Assignee</td>
+      <td>记录单需求专属变更工时；报表按子任务类型归运维科目</td>
+      <td>发版评审前的前置检查项</td>
+    </tr>
+    <tr>
+      <td><strong>Release</strong></td>
+      <td>横向 · 合版</td>
+      <td>Fix Version、Issue Link（关联本批 Story）、变更单号</td>
+      <td>多 Story 同窗合版发版时，运维统一登记发版工时</td>
+      <td>承接生产部署、Tag 校验与回退记录</td>
+    </tr>
+    <tr>
+      <td><strong>Bug</strong></td>
+      <td>横向 · 质量</td>
+      <td>缺陷阶段（迭代内/线上）、级别、Issue Link</td>
+      <td>迭代内修 Bug 记开发 Sub-task；上线后记在 Bug 单归质量成本</td>
+      <td>线上 Bug 修复关联 Bug Key</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="3-三大核心机制拆解">为什么工时入口会随进度改变</h2>
+
+<h3 id="31-为什么采用前置记父单--执行记四类子工单">评审前后的工时分开记</h3>
+
+<p>产品还在比较几种预订方案时，往往还没定下要改几个仓库、谁来开发。如果这时强行先建子任务，需求一改就会留下一堆空单。因此在评审前，把调研、方案评估和评审耗时直接记在 Story 上更轻便；偶发多人一起评估，Jira 原生也支持按 Worklog 登记人分别统计。</p>
+
+<p>评审通过进入执行阶段后，像 <code>HMS-101</code> 这种需求通常要跨前台 Web、住客小程序和房态后端服务。此时改为按人、按模块拆出四类 Sub-task 来登记工时，有两个直接好处：一是能对照“单人预估 vs 单人耗费”，二是流转到测试或发版评审时，系统可以检查名下子任务是否全部关闭。如果执行阶段依然全糊在同一张 Story 上，既看不出哪个端超支，也没法按角色做关单校验。验收时可以抽一张跨过评审节点的 Story，核对评审前的 Worklog 在父单、评审后的 Worklog 都在子任务上。</p>
+
+<h3 id="32-运维双轨与缺陷分治兼顾执行闭环与财务分账">专项运维、批次发布和缺陷如何区分</h3>
+
+<ul>
+  <li><strong>单需求变更 vs 合版发版分开记</strong>：只服务于某一个需求的 DBA 建表、索引变更或防火墙开通，挂在对应 Story 下建运维 Sub-task，这样发版评审前能被关单检查卡住，不容易遗漏。但生产发版往往一次合版 5~10 个 Story，如果要求运维把 1 小时发版工时拆成 10 份分别填进每个 Story，执行成本太高；改由运维建 1 张 Release 单用 Issue Link 关联整批 Story 统一记账，既省去重复填单，报表层也容易归到运维科目。</li>
+  <li><strong>迭代内缺陷 vs 上线后缺陷按封账节点分治</strong>：测试阶段发现的缺陷，需要建 Bug 单来跟踪修复状态和缺陷率，但开发修 Bug 的耗时直接追加在自己的开发 Sub-task 上。如果一边在开发 Sub-task 记、一边在 Bug 单再记一次，同一段工作就会被算两遍。等到 Story 上线封账后，获批带走的遗留小 Bug 或线上生产 Bug，才在独立 Bug 单里记工时，报表里归入质量成本科目。</li>
+</ul>
+
+<h3 id="33-story-原生预估留-0杜绝工时翻倍">父单的预算和原始预估是两个数</h3>
+
+<div class="callout note">
+  <p><strong>Jira 原生汇总机制：</strong>在 Time Tracking 里勾选「Include sub-tasks（包含子任务）」后，Jira 会把父级 Story 自身的 <code>Original Estimate</code> 和名下所有 Sub-task 的 <code>Original Estimate</code> 直接相加。如果 <code>HMS-101</code> 的原生预估填了 <code>10d</code>，下面三个子任务合计又填了 <code>10d</code>，界面和报表汇总就会变成 <code>20d</code>。因此 HMS 约定：Story 用自定义字段 <code>需求总预算</code> 控制上限（例如 10d，Epic 参考上限 30 人天），Story 的原生 <code>Original Estimate</code> 保持为 <code>0</code>。这样父单汇总出来的总预估和总耗费，始终等于“前置 Story 工时 + 全部 Sub-task 工时”，不会出现叠加翻倍。反过来，如果父单填原生预估、改让子任务不填预估，就失去了单人预估与实际耗费的对照基准。</p>
+</div>
+
+<h2 id="4-局部延期标准解法拆分-story--预算守恒--sub-task-迁父">一部分来不及上线，怎样拆到下一版</h2>
+
+<p>前面提到 Jira 原生层级里没有“子故事（Sub-Story）”。假设 <code>HMS-101</code> 里散客预订与实时房态能按期随 <code>V1.0</code> 上线，但“团队预订与对账导出”进度落后，需要延到 <code>V2.0</code>。在 <code>HMS-101</code> 进入“待发版评审”封账之前，按下面 4 步拆出一张平级 Story 处理（一旦进入待发版评审，工时已锁定，需要先退回状态再拆单）：</p>
+
+<ol class="doc-steps">
+  <li><strong>拆出平级 Story 并定好版本</strong>：在同一 Epic 下新建平级 Story <code>HMS-102</code>，通过 <code>Issue Link: splits / is split from</code> 关联 <code>HMS-101</code>，把 <code>HMS-102</code> 的 <code>Fix Version</code> 设为 <code>V2.0</code>。</li>
+  <li><strong>按守恒原则划转预算</strong>：将 <code>HMS-101</code> 的 <code>需求总预算</code> 从 <code>10d</code> 调减为 <code>6d</code>，给 <code>HMS-102</code> 核定 <code>4d</code>，保证同一 Epic 下的总预算池不凭空膨胀。</li>
+  <li><strong>对延期子任务执行 Change Parent（更改父级）</strong>：打开延期模块对应的开发和测试 Sub-task，使用 Jira 的 <code>More → Move</code> 或 <code>Change Parent（更改父级）</code> 把它们迁到 <code>HMS-102</code> 名下。已填的 Original Estimate、Remaining Estimate 和 Worklog 会随子任务整体迁走，不需要手工删除重填。</li>
+  <li><strong>剥离对应代码分支</strong>：延期模块涉及的仓库代码切到 <code>feature/HMS-102</code>。这样 <code>HMS-101</code> 可以按期进入待发版评审、封账并冻结 <code>feature/HMS-101</code>，两条线互不阻塞。</li>
+</ol>
+
+<h2 id="5-常见-6-大误区与最佳实践对照">拆单前后容易算错的六处</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>容易出问题的做法</th>
+      <th>为什么会算错或卡住</th>
+      <th>建议做法</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Story 填原生 <code>Original Estimate</code> 10d，子任务又填 3+4+3d</td>
+      <td>开启“包含子任务”汇总时，Jira 会直接相加变成 20d</td>
+      <td>Story 只填自定义字段 <code>需求总预算</code>，原生 <code>Original Estimate</code> 留 <code>0</code>；子任务填个人原生预估</td>
+    </tr>
+    <tr>
+      <td>评审通过后，多名开发继续把工时全填在父 Story 上</td>
+      <td>分不清个人预估与实际偏差，流转节点也没法校验是否全员完成</td>
+      <td>评审后执行阶段的开发、测试、安全、专项运维耗时全部记在各自 Sub-task</td>
+    </tr>
+    <tr>
+      <td>按 Sub-task Key 拉 Git 分支</td>
+      <td>多仓库需求会裂出大量碎片分支，合版和冻码门禁难以统一拦截</td>
+      <td>Git 分支与 Commit 统一认父 Story Key（如 <code>feature/HMS-101</code>），多仓库共用同一 Key</td>
+    </tr>
+    <tr>
+      <td>迭代内修 Bug 在开发 Sub-task 和 Bug 单两头都记工时</td>
+      <td>同一段修复时间被重复计入，拉高需求总耗时</td>
+      <td>迭代内修 Bug 只记开发 Sub-task；Story 上线封账后的遗留或线上 Bug 才在独立 Bug 单记工时</td>
+    </tr>
+    <tr>
+      <td>带轻度 Bug 上线后，为了等修复一直拖着 Story 不关单</td>
+      <td>发版后工时迟迟无法封账，后续修复耗时混进原迭代交付成本</td>
+      <td>发版成功即关闭 Story 封账，遗留 Bug 用 <code>Issue Link</code> 关联原 Story 并单独走缺陷流程</td>
+    </tr>
+    <tr>
+      <td>把合版发版工时硬拆进 10 个 Story，或把专项变更只写在聊天里</td>
+      <td>前者增加运维填单负担，后者在发版评审前容易漏做变更</td>
+      <td>单需求专属变更建运维 Sub-task，多 Story 合版发版走 Release 单，报表按类型分科目</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="6-本篇小结与官方参考资料">用两笔工时复查拆单结果</h2>
+
+<p>回到开头“半天 + 两天变成四天半”的问题。拆单规则落地后，拿一张走完评审和开发的 Story，按下面四项核对一遍，就能判断账本有没有对齐：</p>
+
+<ul class="doc-checklist">
+  <li>导出该 Story 及其全部 Sub-task 的原始 Worklog 明细，确认产品半天在 Story、开发两天在开发 Sub-task，没有重复登记。</li>
+  <li>打开 Story 的 Time Tracking 面板，确认父单自身的 <code>Original Estimate</code> 为 <code>0</code>，勾选“包含子任务”后的总预估等于名下子任务预估之和。</li>
+  <li>若发生局部延期拆单，核对旧 Story 与新 Story 的 <code>需求总预算</code> 之和等于拆分前数值，且迁走的子任务已不再出现在旧单下。</li>
+  <li>确认报表层汇总公式与明细一致；如果明细只有两条但报表多算了两倍，先改报表公式，不要靠改预算把差额抹平。</li>
+</ul>
+
+<p>单据层级和记账口径理顺后，下一步要明确每个状态节点由谁把关、谁有权把需求从评审推到开发，这些在下一篇展开。</p>
+
+<h3 id="参考资料atlassian-官方文档">参考资料</h3>
+<ul>
+  <li><a href="https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-types/" target="_blank" rel="noopener">What are issue types? — Atlassian Support</a>（Epic / Story / Sub-task / Bug 官方定义）</li>
+  <li><a href="https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/" target="_blank" rel="noopener">Configure the issue type hierarchy — Atlassian Support</a>（Jira 标准层级结构说明）</li>
+  <li><a href="https://www.atlassian.com/agile/project-management/epics-stories-themes" target="_blank" rel="noopener">Epics, Stories, Themes, and Initiatives — Atlassian Agile Coach</a>（敏捷对象拆分说明）</li>
+  <li><a href="https://support.atlassian.com/jira-cloud-administration/docs/configure-time-tracking/" target="_blank" rel="noopener">Configure time tracking — Atlassian Support</a>（Original Estimate 与工时追踪配置）</li>
+</ul>
+
+<nav aria-label="按顺序阅读"><a href="../02.Jira五角色泳道与12态研发闭环工作流设计/">下一篇：谁来推进</a></nav>
+</div> <nav class="mt-12 grid gap-4 border-t border-sky-400/20 pt-6 sm:grid-cols-2" aria-label="相邻战报"> <a href="/posts/11.项目管理/01.Jira研发闭环/02.Jira五角色泳道与12态研发闭环工作流设计/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-amber-400">&larr; PREV // OP-013</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> Jira 五角色泳道与 12 态研发闭环工作流设计 </div> </a> <a href="/posts/00.样式手册/全要素排版视觉测试/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 text-right transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-sky-400">NEXT // OP-015 &rarr;</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> 全要素排版与视觉渲染测试 </div> </a> </nav> </article> <aside class="lg:col-span-4"> <div class="sticky top-24 space-y-5"> <div class="bf-chamfer-sm max-h-[70vh] overflow-y-auto border border-sky-400/22 bg-[#0b1119]/88 p-5 backdrop-blur-md"> <div class="flex items-center justify-between border-b border-sky-400/15 pb-2.5 font-mono-tech text-[11px] tracking-[0.16em]"> <span class="text-amber-400">SQUAD MAP // TOC</span> <span class="text-sky-300"> <span id="toc-progress-pct">0%</span> · <span id="toc-remaining-eta">~11 MIN LEFT</span> </span> </div> <nav class="mt-3 space-y-1.5" aria-label="文章目录"> <a href="#1-为什么-jira-落地容易失控先立四条总纲" data-toc-slug="1-为什么-jira-落地容易失控先立四条总纲" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 需求、执行和发版各记在哪张单上 </a><a href="#2-四层对象模型全景" data-toc-slug="2-四层对象模型全景" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 从酒店预订需求看工单关系 </a><a href="#21-架构全景图epic--story--四类-sub-task" data-toc-slug="21-架构全景图epic--story--四类-sub-task" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 沿一条 Story 找到负责执行的人 </a><a href="#22-六类核心单据职责与字段规范" data-toc-slug="22-六类核心单据职责与字段规范" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 六类工单分别要填什么 </a><a href="#3-三大核心机制拆解" data-toc-slug="3-三大核心机制拆解" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 为什么工时入口会随进度改变 </a><a href="#31-为什么采用前置记父单--执行记四类子工单" data-toc-slug="31-为什么采用前置记父单--执行记四类子工单" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 评审前后的工时分开记 </a><a href="#32-运维双轨与缺陷分治兼顾执行闭环与财务分账" data-toc-slug="32-运维双轨与缺陷分治兼顾执行闭环与财务分账" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 专项运维、批次发布和缺陷如何区分 </a><a href="#33-story-原生预估留-0杜绝工时翻倍" data-toc-slug="33-story-原生预估留-0杜绝工时翻倍" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 父单的预算和原始预估是两个数 </a><a href="#4-局部延期标准解法拆分-story--预算守恒--sub-task-迁父" data-toc-slug="4-局部延期标准解法拆分-story--预算守恒--sub-task-迁父" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 一部分来不及上线，怎样拆到下一版 </a><a href="#5-常见-6-大误区与最佳实践对照" data-toc-slug="5-常见-6-大误区与最佳实践对照" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 拆单前后容易算错的六处 </a><a href="#6-本篇小结与官方参考资料" data-toc-slug="6-本篇小结与官方参考资料" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 用两笔工时复查拆单结果 </a><a href="#参考资料atlassian-官方文档" data-toc-slug="参考资料atlassian-官方文档" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 参考资料 </a> </nav> </div> <div class="bf-chamfer-sm border border-sky-400/20 bg-[#0b1119]/82 p-5 font-mono-tech text-xs"> <div class="text-[11px] tracking-[0.16em] text-sky-400">BRIEFING ACTIONS</div> <div class="mt-3 flex flex-col gap-2"> <a href="/posts/" class="border border-sky-400/25 bg-slate-950/60 px-3 py-2 text-center text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">
+&larr; 返回战报档案库
+</a> </div> </div> </div> </aside> </div> <astro-island uid="2aq10A" prefix="r5" component-url="/_astro/DossierEnhancer.WOT-3qKV.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;totalMinutes&quot;:[0,11]}" ssr client="load" opts="{&quot;name&quot;:&quot;DossierEnhancer&quot;,&quot;value&quot;:true}" await-children><div class="fixed right-5 bottom-6 z-30 flex flex-col items-end gap-2.5"><button type="button" class="bf-chamfer-sm flex items-center gap-1.5 border px-3 py-2 font-mono-tech text-[11px] backdrop-blur-md transition border-sky-400/30 bg-[#0b1119]/85 text-slate-300 hover:border-amber-400/60 hover:text-amber-300" title="切换专注阅读模式（弱化背景特效）"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye h-3.5 w-3.5"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="hidden sm:inline">FOCUS</span></button></div><!--astro:end--></astro-island>  </main> <footer class="relative z-10 mt-16 border-t border-sky-400/15 bg-[#06090d]/85 backdrop-blur-md"> <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-6 font-mono-tech text-xs text-slate-400 sm:flex-row sm:items-center"> <div> <span class="text-amber-400">DYL521</span> <span class="mx-2 text-slate-600">//</span> <span>BATTLEFIELD TACTICAL ENGINEERING JOURNAL</span> </div> <div class="flex flex-wrap items-center gap-4"> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <a href="/about/" class="hover:text-amber-400">DOSSIER</a> <a href="/posts/dyl521-resume/" class="hover:text-amber-400">RESUME</a> <a href="/atom.xml" class="hover:text-sky-400">RSS</a> <button type="button" onclick="window.dispatchEvent(new CustomEvent('bf:open-shortcuts'))" class="border border-sky-400/25 bg-slate-900/70 px-1.5 py-0.5 text-[10px] text-sky-300 hover:border-amber-400 hover:text-amber-300" title="快捷键速查 (?)">
+[?] KEYS
+</button> <a href="https://github.com/DYL521" target="_blank" rel="noreferrer" class="hover:text-sky-400">
+GITHUB
+</a> </div> </div> </footer> </body></html> <script type="module" src="/_astro/_...slug_.astro_astro_type_script_index_0_lang.xY3YbTYz.js"></script>

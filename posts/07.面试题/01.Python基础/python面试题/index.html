@@ -1,0 +1,669 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Python 面试题 // DYL521</title><meta name="description" content="本文按语言底层、元编程、并发异步、性能优化、数据库、算法与系统设计七个模块整理 Python 面试高频题。涉及解释器实现与内存模型时，默认以官方主流实现 CPython 为准。 一、语言特性与底层机制 1、 解释Python的GIL（全局解释器锁）机制及其对多线程程序的影响。如何…"><meta name="theme-color" content="#06090d"><link rel="alternate" type="application/atom+xml" title="DYL521" href="/atom.xml"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><link rel="stylesheet" href="/_astro/_slug_.BtTlUqtz.css"></head> <body class="relative min-h-screen bg-[#06090d] text-slate-100 antialiased"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="GcQUD" prefix="r6" component-url="/_astro/TacticalBackdrop.B7geOLtU.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;tactical-backdrop&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalBackdrop&quot;,&quot;value&quot;:true}" data-astro-transition-persist="tactical-backdrop" await-children><div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"><div class="bf-grid-bg absolute inset-0 opacity-60"></div><canvas class="absolute inset-0 h-full w-full"></canvas><div class="bf-scanlines absolute inset-0 opacity-70"></div><div class="absolute inset-0" style="background:radial-gradient(circle at 50% 45%, transparent 48%, rgba(4, 6, 10, 0.72) 100%)"></div></div><!--astro:end--></astro-island> <astro-island uid="22S5kJ" prefix="r7" component-url="/_astro/CommandNav.CUMO6XJq.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;command-nav&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;CommandNav&quot;,&quot;value&quot;:true}" data-astro-transition-persist="command-nav" await-children><header class="sticky top-0 z-40 border-b border-sky-400/20 bg-[#06090d]/85 backdrop-blur-md"><div class="hidden border-b border-sky-400/10 bg-[#080d14]/90 px-4 py-1 text-[10px] tracking-[0.18em] text-slate-400 sm:block"><div class="mx-auto flex max-w-7xl items-center justify-between font-mono-tech"><div class="flex items-center gap-4"><span class="inline-flex items-center gap-1.5 text-emerald-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radio h-3 w-3 animate-pulse"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>UPLINK // ONLINE</span><span>ENGINEERING COMMAND // SHANGHAI</span></div><div class="flex items-center gap-4"><span>COORDS: <!-- -->31.2304° N, 121.4737° E</span><span class="text-amber-400">SCROLL: <!-- -->000<!-- -->%</span></div></div></div><div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3"><a href="/" class="group flex items-center gap-3 text-left"><div class="bf-chamfer-sm flex h-9 w-9 items-center justify-center border border-amber-500/60 bg-amber-500/15 font-display text-sm font-bold tracking-wider text-amber-400 transition group-hover:bg-amber-500 group-hover:text-slate-950">BF</div><div><div class="font-display text-base font-bold tracking-[0.14em] text-slate-100">DYL521<span class="ml-2 text-xs font-medium text-sky-400">// CMD</span></div><div class="font-mono-tech text-[10px] tracking-[0.12em] text-slate-400">TACTICAL ENGINEERING LOG</div></div></a><nav class="hidden items-center gap-1 md:flex" aria-label="主导航"><a href="/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition bg-amber-500/18 text-amber-300 ring-1 ring-amber-400/50"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">01</span><span class="font-display font-semibold tracking-wider">指挥台</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">COMMAND</span></a><a href="/posts/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">02</span><span class="font-display font-semibold tracking-wider">战报库</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">ARCHIVE</span></a><a href="/#loadout" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">03</span><span class="font-display font-semibold tracking-wider">兵种配置</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">LOADOUT</span></a><a href="/about/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">04</span><span class="font-display font-semibold tracking-wider">单兵档案</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">DOSSIER</span></a></nav><div class="flex items-center gap-2"><button type="button" class="bf-chamfer-sm flex items-center gap-2 border border-sky-400/30 bg-sky-400/10 px-3 py-1.5 font-mono-tech text-xs text-sky-200 transition hover:border-amber-400/60 hover:bg-amber-500/15 hover:text-amber-200" title="打开战术终端 (Cmd/Ctrl + K)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3.5 w-3.5"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span class="hidden sm:inline">TERMINAL</span><kbd class="rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] text-slate-400">⌘K</kbd></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-sky-400/30 bg-sky-400/10 text-sky-300" title="切换动态战术背景"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3.5 w-3.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg><span>FX:<!-- -->ON</span></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-slate-700 bg-slate-900/60 text-slate-400 hover:text-slate-200" title="切换战术微音效"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume-x h-3.5 w-3.5"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></svg><span>SFX:<!-- -->OFF</span></button><button type="button" class="inline-flex h-9 w-9 items-center justify-center border border-sky-400/25 bg-slate-900/80 text-slate-200 md:hidden" aria-label="切换导航菜单"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-4 w-4"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div><div class="h-[2px] w-full bg-slate-900"><div class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-amber-500 transition-[width] duration-150" style="width:0%"></div></div></header><!--astro:end--></astro-island> <astro-island uid="Z3y6wg" prefix="r8" component-url="/_astro/TacticalTerminal.x_7-nYbR.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalTerminal&quot;,&quot;value&quot;:true}"></astro-island> <astro-island uid="2aNO1O" prefix="r9" component-url="/_astro/ShortcutCheatsheet.GcYf3YoE.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ShortcutCheatsheet&quot;,&quot;value&quot;:true}"></astro-island> <main class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:py-12">  <div class="mb-5 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-slate-400"> <a href="/" class="hover:text-amber-400">COMMAND</a> <span class="text-slate-600">/</span> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <span class="text-slate-600">/</span> <span class="text-sky-400">OP-032</span> </div>  <header class="bf-chamfer mb-8 overflow-hidden border border-sky-400/25 bg-[#0b121b]/90 backdrop-blur-md">  <div class="p-6 sm:p-8"> <div class="flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px] tracking-[0.16em]"> <div class="flex flex-wrap items-center gap-3"> <span class="border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 text-amber-300"> OP-032 </span> <span class="text-sky-400">SECTOR // 面试题</span> </div> <span class="text-slate-400"> 2025-02-01 // 14 MIN READ // 5173 WORDS
+</span> </div> <h1 class="mt-4 font-display text-2xl font-bold leading-tight text-white sm:text-4xl"> Python 面试题 </h1> <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base"> 本文按语言底层、元编程、并发异步、性能优化、数据库、算法与系统设计七个模块整理 Python 面试高频题。涉及解释器实现与内存模型时，默认以官方主流实现 CPython 为准。 一、语言特性与底层机制 1、 解释Python的GIL（全局解释器锁）机制及其对多线程程序的影响。如何… </p> <div class="mt-5 flex flex-wrap items-center gap-2"> <span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> 面试题 </span><span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> Python </span> <span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#Python </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#面试题 </span> </div> </div> </header>  <div class="grid gap-8 lg:grid-cols-12"> <article class="bf-prose-wrap bf-chamfer-tr min-w-0 border border-sky-400/18 bg-[#080d14]/92 p-6 backdrop-blur-md sm:p-9 lg:col-span-8"> <div class="bf-prose"><p>本文按语言底层、元编程、并发异步、性能优化、数据库、算法与系统设计七个模块整理 Python 面试高频题。涉及解释器实现与内存模型时，默认以官方主流实现 <strong>CPython</strong> 为准。</p>
+<h1>一、语言特性与底层机制</h1>
+<h2 id="1-解释python的gil全局解释器锁机制及其对多线程程序的影响如何规避gil的性能瓶颈">1、 解释Python的GIL（全局解释器锁）机制及其对多线程程序的影响。如何规避GIL的性能瓶颈？</h2>
+<p><strong>GIL（Global Interpreter Lock，全局解释器锁）</strong> 是 CPython 解释器内部的一把互斥锁，用来保证同一进程内任意时刻只有一个线程在执行 Python 字节码。</p>
+<p>它的成因是历史与工程权衡：CPython 采用 <strong>Reference Counting（引用计数）</strong> 管理内存，早期在单核 CPU 环境下，用一把全局锁保护引用计数和 C 扩展状态，既避免了细粒度加锁带来的单线程开销，也降低了 C 扩展的编写难度。代价是在多核 CPU 上，Python 多线程无法并行执行字节码。</p>
+<blockquote>
+<p>版本说明：CPython 3.13 引入了实验性的无 GIL 构建模式（PEP 703，free-threaded build），但标准发行版默认仍开启 GIL。</p>
+</blockquote>
+<p><strong>GIL 对多线程程序的影响：</strong></p>
+<ol>
+<li><strong>CPU 密集型任务（计算为主，如加密、图像处理、大循环）</strong>：尽管操作系统会把线程调度到不同核心，但同一时刻只有一个线程能持有 GIL 执行字节码，多线程不仅无法利用多核，还会引入锁竞争与上下文切换开销。</li>
+<li><strong>I/O 密集型任务（等待为主，如网络请求、磁盘读写、数据库查询）</strong>：线程在发起阻塞 I/O 或调用部分 C 扩展（如 NumPy、zlib）时会主动释放 GIL，其他线程可以继续运行，因此多线程依然能带来并发收益。</li>
+</ol>
+<p><strong>规避 GIL 瓶颈的常见方式：</strong></p>
+<ol>
+<li><strong>多进程（<code>multiprocessing</code>）</strong>：每个进程拥有独立的 Python 解释器和 GIL，可真正利用多核 CPU，适合 CPU 密集型任务。进程间内存隔离，通信需要通过 <strong>IPC（Inter-Process Communication，进程间通信）</strong> 机制（如 <code>Queue</code>、<code>Pipe</code> 或 <code>shared_memory</code>）。</li>
+<li><strong>C 扩展或科学计算库</strong>：将计算热点下沉到 C/C++/Rust（如 Cython、NumPy、PyTorch），在进入纯 C 计算前释放 GIL。</li>
+<li><strong>异步编程（<code>asyncio</code>）</strong>：针对高并发 I/O 密集型任务，利用单线程内的 <strong>Event Loop（事件循环）</strong> 与 <strong>Coroutine（协程，可在 I/O 等待点主动让出执行权的用户态轻量任务）</strong> 调度大量连接，避免线程切换与锁开销。</li>
+</ol>
+<h2 id="2描述python的垃圾回收机制引用计数分代回收并解释如何解决循环引用问题">2、描述Python的垃圾回收机制（引用计数+分代回收），并解释如何解决循环引用问题。</h2>
+<p>CPython 的垃圾回收以 <strong>引用计数</strong> 为主，以 <strong>Mark-and-Sweep（标记清除）</strong> 和 <strong>Generational GC（分代回收）</strong> 为辅，专门兜底引用计数无法处理的循环引用。</p>
+<h3 id="21-引用计数">2.1 引用计数</h3>
+<p>每个 Python 对象头部都维护一个引用计数器（<code>ob_refcnt</code>），记录当前有多少处引用指向该对象：</p>
+<ul>
+<li><strong>引用计数 +1</strong>：创建对象并赋值、新增变量引用、作为参数传入函数、加入容器（如 <code>list</code>、<code>dict</code>）。</li>
+<li><strong>引用计数 -1</strong>：变量离开作用域、被 <code>del</code> 删除、被重新赋值指向其他对象、从容器中移除或容器本身被销毁。</li>
+<li><strong>即时回收</strong>：当引用计数降为 0 时，对象所占内存会立即释放，没有额外的停顿延迟。</li>
+</ul>
+<h3 id="22-分代回收">2.2 分代回收</h3>
+<p>引用计数无法解决容器对象间的循环引用，而每次全量扫描所有对象成本过高。<strong>分代回收</strong>基于“弱代假说”（大多数新创建的对象很快就会失效，存活越久的对象越不容易成为垃圾），由 <code>gc</code> 模块将容器对象分为三代：</p>
+<ol>
+<li><strong>第 0 代（Generation 0）</strong>：新创建的容器对象。扫描最频繁，大多数短生命周期对象在这一代被回收。</li>
+<li><strong>第 1 代（Generation 1）</strong>：经历第 0 代回收后仍存活的对象，扫描频率低于第 0 代。</li>
+<li><strong>第 2 代（Generation 2）</strong>：经历多次回收仍存活的长期对象，扫描频率最低。</li>
+</ol>
+<p>默认触发阈值为 <code>(700, 10, 10)</code>（可通过 <code>gc.get_threshold()</code> 查看）：第 0 代新增对象数减去释放对象数达到 700 时触发 0 代回收；每执行 10 次 0 代回收触发 1 次 1 代回收；每执行 10 次 1 代回收触发 1 次 2 代回收。</p>
+<h3 id="23-如何解决循环引用的问题">2.3 如何解决循环引用的问题</h3>
+<ul>
+<li><strong>什么是循环引用（Circular Reference）？</strong><br>
+两个或多个容器对象相互持有对方引用（例如 <code>a.append(b); b.append(a)</code>），即使外部变量全部删除，它们的引用计数仍大于 0，单靠引用计数永远无法释放，从而引发内存泄漏。</li>
+<li><strong>CPython 如何自动清理？</strong><br>
+<code>gc</code> 模块在触发分代回收时，通过 <strong>标记清除</strong> 算法识别循环引用：把容器间的内部引用互相抵消后，仍能从根对象（全局变量、当前调用栈等）到达的标记为存活，不可达的孤立循环体会被统一回收。</li>
+<li><strong>编码层面的规避手段：</strong>
+<ul>
+<li><strong>弱引用（Weak Reference，<code>weakref</code>）</strong>：弱引用不会增加目标对象的引用计数（区别于普通强引用），常用于缓存、观察者模式或父子节点反向引用，从源头打破引用环。</li>
+<li><strong>主动断开引用</strong>：对象生命周期结束前显式置 <code>None</code> 或使用上下文管理器（<code>with</code>）清理资源。</li>
+<li><strong>拆分对象职责</strong>：减少对象间的双向强依赖。</li>
+</ul>
+</li>
+</ul>
+<h2 id="3以下代码的输出是什么解释原因">3、以下代码的输出是什么？解释原因：</h2>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> func</span><span style="color:#E6EDF3">(x, lst</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">[]):</span></span>
+<span class="line"><span style="color:#E6EDF3">    lst.append(x)</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> lst</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(func(</span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">))  </span><span style="color:#8B949E"># 输出: [1]</span></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(func(</span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">))  </span><span style="color:#8B949E"># 输出: [1, 2]</span></span>
+<span class="line"></span></code></pre>
+<p><strong>原因</strong>：在 Python 中，函数默认参数是在<strong>函数定义时</strong>求值并绑定到函数对象上的，而不是每次调用时重新创建。因为 <code>lst</code> 是可变对象（<code>list</code>），多次调用未传参时会共享同一个列表实例。</p>
+<p><strong>正确写法</strong>：默认参数使用 <code>None</code> 作为占位符，在函数体内初始化新列表：</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> func</span><span style="color:#E6EDF3">(x, lst</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">None</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#E6EDF3"> lst </span><span style="color:#FF7B72">is</span><span style="color:#79C0FF"> None</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        lst </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> []</span></span>
+<span class="line"><span style="color:#E6EDF3">    lst.append(x)</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> lst</span></span>
+<span class="line"></span></code></pre>
+<h2 id="4__slots__的作用是什么使用它有什么优缺点">4、<code>__slots__</code>的作用是什么？使用它有什么优缺点？</h2>
+<p>默认情况下，Python 类的每个实例都会持有一个 <code>__dict__</code>（实例属性字典），用来动态存放实例属性。<strong><code>__slots__</code></strong> 用于在类定义时显式声明允许的实例属性集合，让解释器改用固定槽位数组存储属性，不再为实例创建 <code>__dict__</code>。</p>
+<h3 id="41-__slots__-的作用">4.1 <code>__slots__</code> 的作用</h3>
+<ul>
+<li>节省实例内存占用</li>
+<li>加快属性访问速度</li>
+<li>限制运行时随意动态添加属性</li>
+</ul>
+<h3 id="42-__slots__-的优缺点">4.2 <code>__slots__</code> 的优缺点</h3>
+<ul>
+<li><strong>优点：</strong>
+<ul>
+<li><strong>节省内存</strong>：省去每个实例的 <code>__dict__</code> 哈希表开销，适合需要创建数百万个小对象的场景。</li>
+<li><strong>访问更快</strong>：通过固定内存偏移量直接定位属性，减少字典哈希查找开销。</li>
+<li><strong>约束属性名</strong>：拼错属性名赋值时会直接抛出 <code>AttributeError</code>，避免静默新增脏属性。</li>
+</ul>
+</li>
+<li><strong>缺点：</strong>
+<ul>
+<li><strong>无法动态添加未声明属性</strong>：除非显式把 <code>'__dict__'</code> 放进 <code>__slots__</code>（但会失去省内存的效果）。</li>
+<li><strong>继承需要小心处理</strong>：如果子类没有定义 <code>__slots__</code>，子类实例会重新生成 <code>__dict__</code>；多继承时若多个父类都有非空 <code>__slots__</code>，会直接触发 <code>TypeError</code>。</li>
+<li><strong>默认不支持弱引用</strong>：如需配合 <code>weakref</code> 使用，必须在 <code>__slots__</code> 中显式加入 <code>'__weakref__'</code>。</li>
+</ul>
+</li>
+</ul>
+<h1>二、元编程与设计模式</h1>
+<h2 id="21-实现一个单例模式singleton要求线程安全且支持懒加载">2.1 实现一个单例模式（Singleton），要求线程安全且支持懒加载。</h2>
+<p><strong>Singleton（单例模式）</strong> 保证一个类在进程内只存在一个实例；<strong>Lazy Loading（懒加载）</strong> 指直到第一次使用时才创建实例。下面采用双重检查锁（Double-Checked Locking）保证线程安全，同时避免每次获取实例都加锁：</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> threading</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> Singleton</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    __instance </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> None</span></span>
+<span class="line"><span style="color:#E6EDF3">    _lock </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> threading.Lock()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#79C0FF"> __new__</span><span style="color:#E6EDF3">(cls, </span><span style="color:#FF7B72">*</span><span style="color:#E6EDF3">args, </span><span style="color:#FF7B72">**</span><span style="color:#E6EDF3">kwargs):</span></span>
+<span class="line"><span style="color:#FF7B72">        if</span><span style="color:#79C0FF"> cls</span><span style="color:#E6EDF3">.__instance </span><span style="color:#FF7B72">is</span><span style="color:#79C0FF"> None</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#FF7B72">            with</span><span style="color:#79C0FF"> cls</span><span style="color:#E6EDF3">._lock:</span></span>
+<span class="line"><span style="color:#FF7B72">                if</span><span style="color:#79C0FF"> cls</span><span style="color:#E6EDF3">.__instance </span><span style="color:#FF7B72">is</span><span style="color:#79C0FF"> None</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#79C0FF">                    cls</span><span style="color:#E6EDF3">.__instance </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> super</span><span style="color:#E6EDF3">().</span><span style="color:#79C0FF">__new__</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">cls</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#79C0FF"> cls</span><span style="color:#E6EDF3">.__instance</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#79C0FF"> __init__</span><span style="color:#E6EDF3">(self, value):</span></span>
+<span class="line"><span style="color:#FF7B72">        with</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._lock:</span></span>
+<span class="line"><span style="color:#FF7B72">            if</span><span style="color:#FF7B72"> not</span><span style="color:#79C0FF"> hasattr</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"_initialized"</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#79C0FF">                self</span><span style="color:#E6EDF3">._initialized </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> True</span></span>
+<span class="line"><span style="color:#79C0FF">                self</span><span style="color:#E6EDF3">.value </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> value</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> get_value</span><span style="color:#E6EDF3">(self):</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.value</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 测试单例模式</span></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> test_singleton</span><span style="color:#E6EDF3">(value):</span></span>
+<span class="line"><span style="color:#E6EDF3">    singleton </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> Singleton(value)</span></span>
+<span class="line"><span style="color:#79C0FF">    print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"Singleton instance with value: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">singleton.get_value()</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 模拟多线程环境</span></span>
+<span class="line"><span style="color:#E6EDF3">thread1 </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> threading.Thread(</span><span style="color:#FFA657">target</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">test_singleton, </span><span style="color:#FFA657">args</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">(</span><span style="color:#A5D6FF">"first"</span><span style="color:#E6EDF3">,))</span></span>
+<span class="line"><span style="color:#E6EDF3">thread2 </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> threading.Thread(</span><span style="color:#FFA657">target</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">test_singleton, </span><span style="color:#FFA657">args</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">(</span><span style="color:#A5D6FF">"second"</span><span style="color:#E6EDF3">,))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">thread1.start()</span></span>
+<span class="line"><span style="color:#E6EDF3">thread2.start()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">thread1.join()</span></span>
+<span class="line"><span style="color:#E6EDF3">thread2.join()</span></span>
+<span class="line"></span></code></pre>
+<h2 id="22-编写一个装饰器retrymax_attempts3-delay1使被装饰的函数在抛出异常时自动重试最多尝试max_attempts次每次间隔delay秒">2.2 编写一个装饰器<code>@retry(max_attempts=3, delay=1)</code>，使被装饰的函数在抛出异常时自动重试，最多尝试<code>max_attempts</code>次，每次间隔<code>delay</code>秒。</h2>
+<p><strong>Decorator（装饰器）</strong> 本质上是接收函数并返回包装函数的高阶函数。带参数的装饰器需要三层嵌套，并通过 <code>functools.wraps</code> 保留原函数的 <code>__name__</code>、<code>__doc__</code> 等元信息：</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> functools</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> random</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> time</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> retry</span><span style="color:#E6EDF3">(max_attempts</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">3</span><span style="color:#E6EDF3">, delay</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> decorator</span><span style="color:#E6EDF3">(func):</span></span>
+<span class="line"><span style="color:#D2A8FF">        @functools.wraps</span><span style="color:#E6EDF3">(func)</span></span>
+<span class="line"><span style="color:#FF7B72">        def</span><span style="color:#D2A8FF"> wrapper</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">*</span><span style="color:#E6EDF3">args, </span><span style="color:#FF7B72">**</span><span style="color:#E6EDF3">kwargs):</span></span>
+<span class="line"><span style="color:#E6EDF3">            attempt </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> 0</span></span>
+<span class="line"><span style="color:#FF7B72">            while</span><span style="color:#E6EDF3"> attempt </span><span style="color:#FF7B72">&#x3C;</span><span style="color:#E6EDF3"> max_attempts:</span></span>
+<span class="line"><span style="color:#FF7B72">                try</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#FF7B72">                    return</span><span style="color:#E6EDF3"> func(</span><span style="color:#FF7B72">*</span><span style="color:#E6EDF3">args, </span><span style="color:#FF7B72">**</span><span style="color:#E6EDF3">kwargs)</span></span>
+<span class="line"><span style="color:#FF7B72">                except</span><span style="color:#79C0FF"> Exception</span><span style="color:#FF7B72"> as</span><span style="color:#E6EDF3"> e:</span></span>
+<span class="line"><span style="color:#E6EDF3">                    attempt </span><span style="color:#FF7B72">+=</span><span style="color:#79C0FF"> 1</span></span>
+<span class="line"><span style="color:#FF7B72">                    if</span><span style="color:#E6EDF3"> attempt </span><span style="color:#FF7B72">==</span><span style="color:#E6EDF3"> max_attempts:</span></span>
+<span class="line"><span style="color:#FF7B72">                        raise</span></span>
+<span class="line"><span style="color:#79C0FF">                    print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"Retrying (</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">attempt</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">/</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">max_attempts</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">) after error: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">e</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#E6EDF3">                    time.sleep(delay)</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#E6EDF3"> wrapper</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> decorator</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D2A8FF">@retry</span><span style="color:#E6EDF3">(</span><span style="color:#FFA657">max_attempts</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">3</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">delay</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> unstable_function</span><span style="color:#E6EDF3">():</span></span>
+<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#E6EDF3"> random.random() </span><span style="color:#FF7B72">&#x3C;</span><span style="color:#79C0FF"> 0.7</span><span style="color:#E6EDF3">:  </span><span style="color:#8B949E"># 70% 概率抛出异常</span></span>
+<span class="line"><span style="color:#FF7B72">        raise</span><span style="color:#79C0FF"> ValueError</span><span style="color:#E6EDF3">(</span><span style="color:#A5D6FF">"Random failure"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#A5D6FF"> "Success"</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 运行测试</span></span>
+<span class="line"><span style="color:#FF7B72">try</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#79C0FF">    print</span><span style="color:#E6EDF3">(unstable_function())</span></span>
+<span class="line"><span style="color:#FF7B72">except</span><span style="color:#79C0FF"> Exception</span><span style="color:#FF7B72"> as</span><span style="color:#E6EDF3"> e:</span></span>
+<span class="line"><span style="color:#79C0FF">    print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"Function failed after retries: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">e</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span></code></pre>
+<h2 id="23-解释元类metaclass的作用并用元类实现一个类属性自动大写的功能如类中定义的foo-1会被转换为foo-1">2.3 解释元类（Metaclass）的作用，并用元类实现一个类属性自动大写的功能（如类中定义的<code>foo = 1</code>会被转换为<code>FOO = 1</code>）。</h2>
+<h3 id="231-什么是元类">2.3.1 什么是元类？</h3>
+<p><strong>Metaclass（元类）</strong> 是“创建类的类”。在 Python 中，类本身也是对象：普通类用来创建实例，而元类用来创建类。默认情况下，所有类都由内置元类 <code>type</code> 创建；自定义元类继承自 <code>type</code>，可以在类创建阶段拦截并改写类的属性、方法或继承结构（常见于 ORM 模型注册、接口规范校验等框架场景）。</p>
+<h3 id="232-元类的工作原理">2.3.2 元类的工作原理</h3>
+<ul>
+<li><strong>类由元类创建</strong>：解释器执行 <code>class</code> 语句体后，收集类名、基类元组和命名空间字典，交给元类生成类对象。</li>
+<li><strong>介入类定义过程</strong>：元类可以在类对象生成前修改命名空间（如增删改属性、注入方法或做合法性检查）。</li>
+</ul>
+<h3 id="233-关键的元类方法">2.3.3 关键的元类方法</h3>
+<ul>
+<li><code>__new__(cls, name, bases, dct)</code>：在类对象创建阶段调用，负责返回新的类对象（修改类属性字典通常在这里完成）。</li>
+<li><code>__init__(cls, name, bases, dct)</code>：在 <code>__new__</code> 返回类对象后调用，用于对已创建的类做进一步初始化或注册。</li>
+</ul>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#8B949E"># 定义一个元类</span></span>
+<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> UppercaseMeta</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">type</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#79C0FF"> __new__</span><span style="color:#E6EDF3">(cls, name, bases, dct):</span></span>
+<span class="line"><span style="color:#8B949E">        # 创建一个新的字典来存储修改后的类属性</span></span>
+<span class="line"><span style="color:#E6EDF3">        new_dct </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> {}</span></span>
+<span class="line"><span style="color:#FF7B72">        for</span><span style="color:#E6EDF3"> key, value </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> dct.items():</span></span>
+<span class="line"><span style="color:#FF7B72">            if</span><span style="color:#FF7B72"> not</span><span style="color:#E6EDF3"> key.startswith(</span><span style="color:#A5D6FF">"__"</span><span style="color:#E6EDF3">):  </span><span style="color:#8B949E"># 排除双下划线内置属性和方法</span></span>
+<span class="line"><span style="color:#E6EDF3">                new_dct[key.upper()] </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> value</span></span>
+<span class="line"><span style="color:#FF7B72">            else</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">                new_dct[key] </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> value  </span><span style="color:#8B949E"># 保留内置属性</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#79C0FF"> super</span><span style="color:#E6EDF3">().</span><span style="color:#79C0FF">__new__</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">cls</span><span style="color:#E6EDF3">, name, bases, new_dct)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 使用元类创建一个类</span></span>
+<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> MyClass</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">metaclass</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">UppercaseMeta</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#E6EDF3">    foo </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> 1</span></span>
+<span class="line"><span style="color:#E6EDF3">    bar </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> 2</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 测试</span></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(MyClass.</span><span style="color:#79C0FF">FOO</span><span style="color:#E6EDF3">)  </span><span style="color:#8B949E"># 输出: 1</span></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(MyClass.</span><span style="color:#79C0FF">BAR</span><span style="color:#E6EDF3">)  </span><span style="color:#8B949E"># 输出: 2</span></span>
+<span class="line"></span></code></pre>
+<h1>三、并发与异步编程</h1>
+<h2 id="31-对比python中multiprocessingthreading和asyncio的适用场景及性能差异">3.1 对比Python中<code>multiprocessing</code>、<code>threading</code>和<code>asyncio</code>的适用场景及性能差异。</h2>
+<h3 id="311-multiprocessing多进程">3.1.1 <code>multiprocessing</code>（多进程）</h3>
+<ul>
+<li><strong>适用场景：</strong>
+<ul>
+<li><strong>CPU 密集型任务</strong>：需要大量计算的场景，可将任务分发到多个进程以利用多核 CPU。</li>
+<li><strong>绕过 GIL</strong>：每个进程有独立的内存空间和 Python 解释器，不受单进程 GIL 限制。</li>
+</ul>
+</li>
+<li><strong>性能特点：</strong>
+<ul>
+<li><strong>多核并行</strong>：适合繁重的计算任务。</li>
+<li><strong>内存与通信开销大</strong>：进程间内存不共享，数据交换依赖 IPC（如序列化/反序列化），会带来额外开销。</li>
+<li><strong>启动成本高</strong>：创建和销毁进程比线程慢，不适合频繁创建短生命周期进程，通常配合进程池（<code>Pool</code>）使用。</li>
+</ul>
+</li>
+</ul>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> multiprocessing</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> cpu_bound_task</span><span style="color:#E6EDF3">(n):</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#79C0FF"> sum</span><span style="color:#E6EDF3">(i </span><span style="color:#FF7B72">*</span><span style="color:#E6EDF3"> i </span><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> i </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(n))</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">if</span><span style="color:#79C0FF"> __name__</span><span style="color:#FF7B72"> ==</span><span style="color:#A5D6FF"> "__main__"</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#FF7B72">    with</span><span style="color:#E6EDF3"> multiprocessing.Pool(</span><span style="color:#79C0FF">4</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">as</span><span style="color:#E6EDF3"> pool:</span></span>
+<span class="line"><span style="color:#E6EDF3">        results </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> pool.map(cpu_bound_task, [</span><span style="color:#79C0FF">10</span><span style="color:#FF7B72">**</span><span style="color:#79C0FF">6</span><span style="color:#E6EDF3">] </span><span style="color:#FF7B72">*</span><span style="color:#79C0FF"> 4</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#79C0FF">    print</span><span style="color:#E6EDF3">(results)</span></span>
+<span class="line"></span></code></pre>
+<h3 id="312-threading多线程">3.1.2 <code>threading</code>（多线程）</h3>
+<ul>
+<li><strong>适用场景：</strong>
+<ul>
+<li><strong>I/O 密集型任务</strong>：网络请求、磁盘读写、数据库查询等以等待为主的场景，线程在等待 I/O 时会释放 GIL。</li>
+<li><strong>GUI 与阻塞库封装</strong>：在图形界面后台执行耗时任务避免界面卡顿，或封装不支持异步的同步阻塞库。</li>
+</ul>
+</li>
+<li><strong>性能特点：</strong>
+<ul>
+<li><strong>受 GIL 限制</strong>：同一时刻仅一个线程执行 Python 字节码，无法加速纯 Python CPU 计算。</li>
+<li><strong>共享内存、较轻量</strong>：创建和切换成本远低于进程，但共享状态需要加锁保证线程安全。</li>
+</ul>
+</li>
+</ul>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> threading</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> time</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> io_bound_task</span><span style="color:#E6EDF3">():</span></span>
+<span class="line"><span style="color:#E6EDF3">    time.sleep(</span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#79C0FF">    print</span><span style="color:#E6EDF3">(</span><span style="color:#A5D6FF">"I/O task completed"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">threads </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> []</span></span>
+<span class="line"><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> _ </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">10</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#E6EDF3">    t </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> threading.Thread(</span><span style="color:#FFA657">target</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">io_bound_task)</span></span>
+<span class="line"><span style="color:#E6EDF3">    threads.append(t)</span></span>
+<span class="line"><span style="color:#E6EDF3">    t.start()</span></span>
+<span class="line"><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> thread </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> threads:</span></span>
+<span class="line"><span style="color:#E6EDF3">    thread.join()</span></span>
+<span class="line"></span></code></pre>
+<h3 id="313-asyncio异步协程">3.1.3 <code>asyncio</code>（异步协程）</h3>
+<ul>
+<li><strong>适用场景：</strong>
+<ul>
+<li><strong>高并发 I/O 密集型任务</strong>：如爬虫、网关代理、长连接服务（WebSocket）等同时维护成千上万连接的场景。</li>
+</ul>
+</li>
+<li><strong>性能特点：</strong>
+<ul>
+<li><strong>极轻量</strong>：基于单线程事件循环调度协程，内存占用小，没有操作系统级线程上下文切换开销。</li>
+<li><strong>协作式非阻塞</strong>：协程只在 <code>await</code> 处主动让出控制权，前提是所调用的 I/O 库必须是异步非阻塞实现（如 <code>aiohttp</code>、<code>asyncpg</code>）；一旦在协程里执行阻塞调用，会卡住整个事件循环。</li>
+</ul>
+</li>
+</ul>
+<h2 id="32-以下代码是否存在问题如何修正">3.2 以下代码是否存在问题？如何修正？</h2>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> threading</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">counter </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> 0</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> increment</span><span style="color:#E6EDF3">():</span></span>
+<span class="line"><span style="color:#FF7B72">    global</span><span style="color:#E6EDF3"> counter</span></span>
+<span class="line"><span style="color:#FF7B72">    for</span><span style="color:#E6EDF3"> _ </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">100000</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#E6EDF3">        counter </span><span style="color:#FF7B72">+=</span><span style="color:#79C0FF"> 1</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">threads </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> [threading.Thread(</span><span style="color:#FFA657">target</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">increment) </span><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> _ </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">10</span><span style="color:#E6EDF3">)]</span></span>
+<span class="line"><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> t </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> threads:</span></span>
+<span class="line"><span style="color:#E6EDF3">    t.start()</span></span>
+<span class="line"><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> t </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> threads:</span></span>
+<span class="line"><span style="color:#E6EDF3">    t.join()</span></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(counter)  </span><span style="color:#8B949E"># 输出是否总是 1000000？</span></span>
+<span class="line"></span></code></pre>
+<p><strong>存在问题</strong>：输出<strong>不一定</strong>等于 <code>1000000</code>。虽然有 GIL，但 <code>counter += 1</code> 不是原子操作，会被拆成“读取 <code>counter</code> → 加 1 → 写回 <code>counter</code>”多条字节码指令。解释器可能在指令间隙切换线程，导致多个线程读到旧值并互相覆盖，这就是 <strong>Race Condition（竞态条件）</strong>。</p>
+<p><strong>修正方式</strong>：使用互斥锁（<code>threading.Lock</code>）保护共享变量的读写临界区：</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> threading</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">counter </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> 0</span></span>
+<span class="line"><span style="color:#E6EDF3">lock </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> threading.Lock()</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> increment</span><span style="color:#E6EDF3">():</span></span>
+<span class="line"><span style="color:#FF7B72">    global</span><span style="color:#E6EDF3"> counter</span></span>
+<span class="line"><span style="color:#FF7B72">    for</span><span style="color:#E6EDF3"> _ </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">100000</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#FF7B72">        with</span><span style="color:#E6EDF3"> lock:</span></span>
+<span class="line"><span style="color:#E6EDF3">            counter </span><span style="color:#FF7B72">+=</span><span style="color:#79C0FF"> 1</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">threads </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> [threading.Thread(</span><span style="color:#FFA657">target</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">increment) </span><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> _ </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">10</span><span style="color:#E6EDF3">)]</span></span>
+<span class="line"><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> t </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> threads:</span></span>
+<span class="line"><span style="color:#E6EDF3">    t.start()</span></span>
+<span class="line"><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> t </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> threads:</span></span>
+<span class="line"><span style="color:#E6EDF3">    t.join()</span></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(counter)  </span><span style="color:#8B949E"># 加锁后输出恒为 1000000</span></span>
+<span class="line"></span></code></pre>
+<h2 id="33-用asyncio编写一个并发http请求函数要求同时请求3个url并在所有请求完成后返回结果列表">3.3 用<code>asyncio</code>编写一个并发HTTP请求函数，要求同时请求3个URL，并在所有请求完成后返回结果列表。</h2>
+<p>使用异步 HTTP 客户端 <code>aiohttp</code> 复用同一个 <code>ClientSession</code>，配合 <code>asyncio.gather</code> 并发调度并在全部完成后按输入顺序返回结果：</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> asyncio</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> aiohttp</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> fetch</span><span style="color:#E6EDF3">(session: aiohttp.ClientSession, url: </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">) -> </span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> with</span><span style="color:#E6EDF3"> session.get(url, </span><span style="color:#FFA657">timeout</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">aiohttp.ClientTimeout(</span><span style="color:#FFA657">total</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">10</span><span style="color:#E6EDF3">)) </span><span style="color:#FF7B72">as</span><span style="color:#E6EDF3"> resp:</span></span>
+<span class="line"><span style="color:#E6EDF3">        resp.raise_for_status()</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#FF7B72"> await</span><span style="color:#E6EDF3"> resp.text()</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> fetch_all</span><span style="color:#E6EDF3">(urls: list[</span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">]) -> list[</span><span style="color:#79C0FF">str</span><span style="color:#E6EDF3">]:</span></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> with</span><span style="color:#E6EDF3"> aiohttp.ClientSession() </span><span style="color:#FF7B72">as</span><span style="color:#E6EDF3"> session:</span></span>
+<span class="line"><span style="color:#E6EDF3">        tasks </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> [fetch(session, url) </span><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> url </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> urls]</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#FF7B72"> await</span><span style="color:#E6EDF3"> asyncio.gather(</span><span style="color:#FF7B72">*</span><span style="color:#E6EDF3">tasks)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">if</span><span style="color:#79C0FF"> __name__</span><span style="color:#FF7B72"> ==</span><span style="color:#A5D6FF"> "__main__"</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    urls </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> [</span></span>
+<span class="line"><span style="color:#A5D6FF">        "https://httpbin.org/get?id=1"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#A5D6FF">        "https://httpbin.org/get?id=2"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#A5D6FF">        "https://httpbin.org/get?id=3"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#E6EDF3">    ]</span></span>
+<span class="line"><span style="color:#E6EDF3">    results </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> asyncio.run(fetch_all(urls))</span></span>
+<span class="line"><span style="color:#79C0FF">    print</span><span style="color:#E6EDF3">([</span><span style="color:#79C0FF">len</span><span style="color:#E6EDF3">(r) </span><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> r </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> results])</span></span>
+<span class="line"></span></code></pre>
+<h1>四、性能优化与高级用法</h1>
+<h2 id="41-如何用生成器generator实现一个内存高效的惰性数据处理管道举例说明">4.1 如何用生成器（Generator）实现一个内存高效的惰性数据处理管道？举例说明。</h2>
+<p><strong>Generator（生成器）</strong> 通过 <code>yield</code> 按需逐条产出数据，而不是一次性把全部结果装入内存（区别于列表推导式）。把多个生成器串联起来，就构成一条 <strong>Lazy Evaluation（惰性求值）</strong> 管道，处理 GB 级日志时内存占用保持在常数级：</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> read_large_file</span><span style="color:#E6EDF3">(file_path):</span></span>
+<span class="line"><span style="color:#FF7B72">    with</span><span style="color:#79C0FF"> open</span><span style="color:#E6EDF3">(file_path, </span><span style="color:#A5D6FF">"r"</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">encoding</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"utf-8"</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">as</span><span style="color:#E6EDF3"> f:</span></span>
+<span class="line"><span style="color:#FF7B72">        for</span><span style="color:#E6EDF3"> line </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> f:</span></span>
+<span class="line"><span style="color:#FF7B72">            yield</span><span style="color:#E6EDF3"> line.strip()</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> filter_errors</span><span style="color:#E6EDF3">(lines):</span></span>
+<span class="line"><span style="color:#FF7B72">    for</span><span style="color:#E6EDF3"> line </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> lines:</span></span>
+<span class="line"><span style="color:#FF7B72">        if</span><span style="color:#A5D6FF"> "ERROR"</span><span style="color:#FF7B72"> in</span><span style="color:#E6EDF3"> line:</span></span>
+<span class="line"><span style="color:#FF7B72">            yield</span><span style="color:#E6EDF3"> line</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> extract_message</span><span style="color:#E6EDF3">(lines):</span></span>
+<span class="line"><span style="color:#FF7B72">    for</span><span style="color:#E6EDF3"> line </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> lines:</span></span>
+<span class="line"><span style="color:#FF7B72">        yield</span><span style="color:#E6EDF3"> line.split(</span><span style="color:#A5D6FF">"ERROR:"</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">)[</span><span style="color:#FF7B72">-</span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">].strip()</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 串联惰性管道，逐行消费，避免一次性加载大文件</span></span>
+<span class="line"><span style="color:#E6EDF3">lines </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> read_large_file(</span><span style="color:#A5D6FF">"data/test.txt"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#E6EDF3">errors </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> filter_errors(lines)</span></span>
+<span class="line"><span style="color:#E6EDF3">messages </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> extract_message(errors)</span></span>
+<span class="line"></span></code></pre>
+<h2 id="42-使用functoolslru_cache优化递归斐波那契数列函数并解释其原理">4.2 使用<code>functools.lru_cache</code>优化递归斐波那契数列函数，并解释其原理。</h2>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> functools </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> lru_cache</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D2A8FF">@lru_cache</span><span style="color:#E6EDF3">(</span><span style="color:#FFA657">maxsize</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">None</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> fib</span><span style="color:#E6EDF3">(n):</span></span>
+<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#E6EDF3"> n </span><span style="color:#FF7B72">&#x3C;</span><span style="color:#79C0FF"> 2</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#E6EDF3"> n</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> fib(n </span><span style="color:#FF7B72">-</span><span style="color:#79C0FF"> 1</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">+</span><span style="color:#E6EDF3"> fib(n </span><span style="color:#FF7B72">-</span><span style="color:#79C0FF"> 2</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span></code></pre>
+<p><strong>原理</strong>：<code>lru_cache</code> 是标准库提供的 <strong>Memoization（记忆化缓存）</strong> 装饰器，底层用字典（哈希表）+ 双向链表维护“参数元组 → 返回值”的映射。</p>
+<ul>
+<li>未缓存时，<code>fib(n)</code> 会反复计算相同子问题，时间复杂度为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mn>2</mn><mi>n</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(2^n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>。</li>
+<li>加上 <code>@lru_cache(maxsize=None)</code> 后，每个 <code>n</code> 只计算一次，后续直接以 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> 命中缓存，时间复杂度降为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>。当设置了有限 <code>maxsize</code> 时，缓存满会按 LRU 策略淘汰最久未使用的条目。</li>
+</ul>
+<h2 id="43-如何用cython或numba加速python代码请简述步骤">4.3 如何用Cython或Numba加速Python代码？请简述步骤。</h2>
+<p>两者都通过绕过 Python 解释器的动态类型分发来提速，适用路径不同：</p>
+<ul>
+<li><strong>Cython（AOT 提前编译为 C 扩展）</strong>：
+<ol>
+<li>将热点代码写入 <code>.pyx</code> 文件，用 <code>cdef</code> 为变量、函数参数和循环索引声明静态 C 类型（必要时在纯 C 计算段使用 <code>with nogil:</code> 释放 GIL）。</li>
+<li>编写 <code>setup.py</code>（配合 <code>Cython.Build.cythonize</code>）执行编译，生成 <code>.so</code> / <code>.pyd</code> 扩展模块。</li>
+<li>在普通 Python 代码中直接 <code>import</code> 调用。</li>
+</ol>
+</li>
+<li><strong>Numba（JIT 即时编译）</strong>：
+<ol>
+<li>无需改写文件后缀，在纯数值计算函数（特别是含 NumPy 数组与循环的函数）上添加 <code>@numba.njit</code> 装饰器。</li>
+<li>首次调用时，Numba 通过 LLVM 将函数编译为本地机器码并缓存，后续调用直接执行机器码（需要绕过 GIL 时可加 <code>nogil=True</code> 或 <code>parallel=True</code>）。</li>
+</ol>
+</li>
+</ul>
+<h1>五、数据库与ORM</h1>
+<h2 id="51-解释sqlalchemy的session和connection的区别以及scoped_session的作用">5.1 解释SQLAlchemy的<code>Session</code>和<code>Connection</code>的区别，以及<code>scoped_session</code>的作用。</h2>
+<ul>
+<li><strong><code>Connection</code>（底层数据库连接）</strong>：来自 <code>Engine</code> 的连接池，面向 Core 层，直接执行 SQL 语句并管理数据库事务，不维护 ORM 对象状态。</li>
+<li><strong><code>Session</code>（ORM 会话）</strong>：面向 <strong>ORM（Object-Relational Mapping，对象关系映射）</strong> 层，内部按需从 <code>Engine</code> 借用 <code>Connection</code>，维护 <strong>Identity Map（身份映射）</strong> 与 <strong>Unit of Work（工作单元）</strong>——跟踪对象的增删改脏状态，并在 <code>flush</code>/<code>commit</code> 时统一生成并执行 SQL。</li>
+<li><strong><code>scoped_session</code>（线程/上下文隔离的会话代理）</strong>：<code>Session</code> 本身不是线程安全的。<code>scoped_session</code> 默认以线程 ID（或自定义 <code>scopefunc</code>，如 <code>contextvars</code>）为键，保证同一线程内多次获取的是同一个 <code>Session</code>，不同线程互相隔离；请求结束时调用 <code>Session.remove()</code> 统一归还连接，防止状态串扰。</li>
+</ul>
+<h2 id="52-如何用python实现数据库连接池写出伪代码逻辑">5.2 如何用Python实现数据库连接池？写出伪代码逻辑。</h2>
+<p><strong>Connection Pool（数据库连接池）</strong> 通过预先创建或按需复用固定数量的连接，避免频繁经历 TCP 握手、认证与断连开销。核心要素是：线程安全队列 + 最大连接上限 + 超时等待 + 上下文管理器自动归还：</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> contextlib </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> contextmanager</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> queue </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> Empty, Queue</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> threading</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> SimpleConnectionPool</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#79C0FF"> __init__</span><span style="color:#E6EDF3">(self, create_conn, max_size</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">10</span><span style="color:#E6EDF3">, timeout</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">5</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">._create_conn </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> create_conn</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">._max_size </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> max_size</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">._timeout </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> timeout</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">._pool </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> Queue(</span><span style="color:#FFA657">maxsize</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">max_size)</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">._created </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> 0</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">._lock </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> threading.Lock()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> acquire</span><span style="color:#E6EDF3">(self):</span></span>
+<span class="line"><span style="color:#FF7B72">        try</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._pool.get_nowait()</span></span>
+<span class="line"><span style="color:#FF7B72">        except</span><span style="color:#E6EDF3"> Empty:</span></span>
+<span class="line"><span style="color:#FF7B72">            with</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._lock:</span></span>
+<span class="line"><span style="color:#FF7B72">                if</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._created </span><span style="color:#FF7B72">&#x3C;</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._max_size:</span></span>
+<span class="line"><span style="color:#79C0FF">                    self</span><span style="color:#E6EDF3">._created </span><span style="color:#FF7B72">+=</span><span style="color:#79C0FF"> 1</span></span>
+<span class="line"><span style="color:#FF7B72">                    return</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._create_conn()</span></span>
+<span class="line"><span style="color:#8B949E">            # 已达上限，阻塞等待其他调用方归还</span></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._pool.get(</span><span style="color:#FFA657">timeout</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">._timeout)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> release</span><span style="color:#E6EDF3">(self, conn):</span></span>
+<span class="line"><span style="color:#8B949E">        # 生产环境应先校验连接活性，失效则关闭并扣减 _created</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">._pool.put(conn)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D2A8FF">    @contextmanager</span></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> connection</span><span style="color:#E6EDF3">(self):</span></span>
+<span class="line"><span style="color:#E6EDF3">        conn </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.acquire()</span></span>
+<span class="line"><span style="color:#FF7B72">        try</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#FF7B72">            yield</span><span style="color:#E6EDF3"> conn</span></span>
+<span class="line"><span style="color:#FF7B72">        finally</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#79C0FF">            self</span><span style="color:#E6EDF3">.release(conn)</span></span>
+<span class="line"></span></code></pre>
+<h2 id="53-设计一个支持批量插入10万条数据到mysql的方案避免内存溢出">5.3 设计一个支持批量插入10万条数据到MySQL的方案，避免内存溢出。</h2>
+<p>核心思路是<strong>流式读取 + 分批提交 + 减少 ORM 与网络往返开销</strong>：</p>
+<ol>
+<li><strong>流式产出数据</strong>：用生成器逐条读取源数据（CSV、消息队列或上游查询），按固定批次（例如每批 1000～5000 条）切片，避免把 10 万条一次性加载到内存。</li>
+<li><strong>批量写入而非逐条 <code>INSERT</code></strong>：
+<ul>
+<li>使用驱动的 <code>executemany</code>（开启多值插入重写，如 PyMySQL 拼装 <code>INSERT INTO ... VALUES (...), (...), ...</code>）或 SQLAlchemy Core 的批量 <code>insert()</code>，跳过 ORM 实例跟踪开销。</li>
+<li>若数据源是本地文件且允许使用，MySQL 原生 <code>LOAD DATA INFILE</code> 吞吐最高。</li>
+</ul>
+</li>
+<li><strong>分批事务提交与容错</strong>：每批独立 <code>commit</code>，避免单个超大事务撑爆 <code>undo log</code> 和 <code>max_allowed_packet</code>；配合唯一键与 <code>INSERT IGNORE</code> / <code>ON DUPLICATE KEY UPDATE</code> 保证失败重试时的幂等性。</li>
+</ol>
+<h1>六、算法与数据结构</h1>
+<h2 id="61-实现一个lru缓存least-recently-used要求所有操作时间复杂度为o1">6.1 实现一个LRU缓存（Least Recently Used），要求所有操作时间复杂度为O(1)。</h2>
+<p><strong>LRU（Least Recently Used，最近最少使用）</strong> 在缓存满时优先淘汰最久未被访问的键。Python 标准库的 <code>OrderedDict</code> 底层由<strong>哈希表 + 双向链表</strong>实现，查询、插入、移动节点到尾部（<code>move_to_end</code>）和弹出头部（<code>popitem(last=False)</code>）均为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>：</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#A5D6FF">"""</span></span>
+<span class="line"><span style="color:#A5D6FF">LRU算法：实现一个LRU缓存（Least Recently Used），要求所有操作时间复杂度为O(1)。</span></span>
+<span class="line"><span style="color:#A5D6FF">"""</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> collections </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> OrderedDict</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> LRU</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#79C0FF"> __init__</span><span style="color:#E6EDF3">(self, capacity):</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.capacity </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> capacity</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.cache </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> OrderedDict()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> get</span><span style="color:#E6EDF3">(self, key):</span></span>
+<span class="line"><span style="color:#A5D6FF">        """获取数据，命中时刷新为最近使用"""</span></span>
+<span class="line"><span style="color:#FF7B72">        if</span><span style="color:#E6EDF3"> key </span><span style="color:#FF7B72">not</span><span style="color:#FF7B72"> in</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.cache:</span></span>
+<span class="line"><span style="color:#FF7B72">            return</span><span style="color:#FF7B72"> -</span><span style="color:#79C0FF">1</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.cache.move_to_end(key)</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.cache[key]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#79C0FF"> set</span><span style="color:#E6EDF3">(self, key, value):</span></span>
+<span class="line"><span style="color:#A5D6FF">        """写入数据，超出容量时淘汰最久未使用的键"""</span></span>
+<span class="line"><span style="color:#FF7B72">        if</span><span style="color:#E6EDF3"> key </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.cache:</span></span>
+<span class="line"><span style="color:#79C0FF">            self</span><span style="color:#E6EDF3">.cache.move_to_end(key)</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.cache[key] </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> value</span></span>
+<span class="line"><span style="color:#FF7B72">        if</span><span style="color:#79C0FF"> len</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.cache) </span><span style="color:#FF7B72">></span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.capacity:</span></span>
+<span class="line"><span style="color:#79C0FF">            self</span><span style="color:#E6EDF3">.cache.popitem(</span><span style="color:#FFA657">last</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">False</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span></code></pre>
+<h2 id="62-编写一个快速排序quicksort的生成器版本支持惰性输出排序结果">6.2 编写一个快速排序（QuickSort）的生成器版本，支持惰性输出排序结果。</h2>
+<p>普通快排需要完整排完整个数组才能拿到结果；生成器版本在递归划分后，先 <code>yield from</code> 左半部分，再 <code>yield</code> 当前已就位的基准元素，最后 <code>yield from</code> 右半部分，消费方可以在只取前 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> 个最小元素时提前停止：</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#A5D6FF">"""</span></span>
+<span class="line"><span style="color:#A5D6FF">编写一个快速排序（QuickSort）的生成器版本，支持惰性输出排序结果。</span></span>
+<span class="line"><span style="color:#A5D6FF">"""</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> partition</span><span style="color:#E6EDF3">(arr, left, right):</span></span>
+<span class="line"><span style="color:#E6EDF3">    value </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> arr[right]  </span><span style="color:#8B949E"># 最右边的元素作为基准元素</span></span>
+<span class="line"><span style="color:#E6EDF3">    i </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> left</span></span>
+<span class="line"><span style="color:#FF7B72">    for</span><span style="color:#E6EDF3"> j </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(left, right):</span></span>
+<span class="line"><span style="color:#FF7B72">        if</span><span style="color:#E6EDF3"> arr[j] </span><span style="color:#FF7B72">&#x3C;=</span><span style="color:#E6EDF3"> value:</span></span>
+<span class="line"><span style="color:#E6EDF3">            arr[j], arr[i] </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> arr[i], arr[j]  </span><span style="color:#8B949E"># 将小于等于基准的元素移到左边</span></span>
+<span class="line"><span style="color:#E6EDF3">            i </span><span style="color:#FF7B72">+=</span><span style="color:#79C0FF"> 1</span></span>
+<span class="line"><span style="color:#E6EDF3">    arr[i], arr[right] </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> arr[right], arr[i]  </span><span style="color:#8B949E"># 将基准放在最终位置</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> i</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 方式一：原地快速排序</span></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> quickSort</span><span style="color:#E6EDF3">(arr, left, right):</span></span>
+<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#E6EDF3"> left </span><span style="color:#FF7B72">>=</span><span style="color:#E6EDF3"> right:</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span></span>
+<span class="line"><span style="color:#E6EDF3">    p </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> partition(arr, left, right)</span></span>
+<span class="line"><span style="color:#E6EDF3">    quickSort(arr, left, p </span><span style="color:#FF7B72">-</span><span style="color:#79C0FF"> 1</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#E6EDF3">    quickSort(arr, p </span><span style="color:#FF7B72">+</span><span style="color:#79C0FF"> 1</span><span style="color:#E6EDF3">, right)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 方式二：生成器惰性输出（按升序逐个产出元素）</span></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> quickSortGenerator</span><span style="color:#E6EDF3">(arr, left, right):</span></span>
+<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#E6EDF3"> left </span><span style="color:#FF7B72">></span><span style="color:#E6EDF3"> right:</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span></span>
+<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#E6EDF3"> left </span><span style="color:#FF7B72">==</span><span style="color:#E6EDF3"> right:</span></span>
+<span class="line"><span style="color:#FF7B72">        yield</span><span style="color:#E6EDF3"> arr[left]</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span></span>
+<span class="line"><span style="color:#E6EDF3">    p </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> partition(arr, left, right)</span></span>
+<span class="line"><span style="color:#FF7B72">    yield from</span><span style="color:#E6EDF3"> quickSortGenerator(arr, left, p </span><span style="color:#FF7B72">-</span><span style="color:#79C0FF"> 1</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">    yield</span><span style="color:#E6EDF3"> arr[p]</span></span>
+<span class="line"><span style="color:#FF7B72">    yield from</span><span style="color:#E6EDF3"> quickSortGenerator(arr, p </span><span style="color:#FF7B72">+</span><span style="color:#79C0FF"> 1</span><span style="color:#E6EDF3">, right)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">if</span><span style="color:#79C0FF"> __name__</span><span style="color:#FF7B72"> ==</span><span style="color:#A5D6FF"> "__main__"</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    arr1 </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> [</span><span style="color:#79C0FF">8</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">3</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">6</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">100</span><span style="color:#E6EDF3">]</span></span>
+<span class="line"><span style="color:#E6EDF3">    quickSort(arr1, </span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">len</span><span style="color:#E6EDF3">(arr1) </span><span style="color:#FF7B72">-</span><span style="color:#79C0FF"> 1</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#79C0FF">    print</span><span style="color:#E6EDF3">(arr1)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">    arr2 </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> [</span><span style="color:#79C0FF">8</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">3</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">6</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">100</span><span style="color:#E6EDF3">]</span></span>
+<span class="line"><span style="color:#79C0FF">    print</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">list</span><span style="color:#E6EDF3">(quickSortGenerator(arr2, </span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">len</span><span style="color:#E6EDF3">(arr2) </span><span style="color:#FF7B72">-</span><span style="color:#79C0FF"> 1</span><span style="color:#E6EDF3">)))</span></span>
+<span class="line"></span></code></pre>
+<h2 id="63-反转链表leetcode-206要求递归和迭代两种解法">6.3 反转链表（LeetCode 206），要求递归和迭代两种解法。</h2>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#A5D6FF">"""</span></span>
+<span class="line"><span style="color:#A5D6FF">反转链表（LeetCode 206）</span></span>
+<span class="line"><span style="color:#A5D6FF">"""</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> reverse_list_recursive</span><span style="color:#E6EDF3">(head):</span></span>
+<span class="line"><span style="color:#A5D6FF">    """递归反转链表：时间 O(n)，空间 O(n)（递归调用栈）"""</span></span>
+<span class="line"><span style="color:#FF7B72">    if</span><span style="color:#FF7B72"> not</span><span style="color:#E6EDF3"> head </span><span style="color:#FF7B72">or</span><span style="color:#FF7B72"> not</span><span style="color:#E6EDF3"> head.next:</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#E6EDF3"> head</span></span>
+<span class="line"><span style="color:#E6EDF3">    p </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> reverse_list_recursive(head.next)</span></span>
+<span class="line"><span style="color:#E6EDF3">    head.next.next </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> head</span></span>
+<span class="line"><span style="color:#E6EDF3">    head.next </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> None</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> p</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> reverse_list_iterative</span><span style="color:#E6EDF3">(head):</span></span>
+<span class="line"><span style="color:#A5D6FF">    """迭代反转链表：时间 O(n)，空间 O(1)"""</span></span>
+<span class="line"><span style="color:#E6EDF3">    prev, curr </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> None</span><span style="color:#E6EDF3">, head</span></span>
+<span class="line"><span style="color:#FF7B72">    while</span><span style="color:#E6EDF3"> curr:</span></span>
+<span class="line"><span style="color:#E6EDF3">        next_node </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> curr.next</span></span>
+<span class="line"><span style="color:#E6EDF3">        curr.next </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> prev</span></span>
+<span class="line"><span style="color:#E6EDF3">        prev </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> curr</span></span>
+<span class="line"><span style="color:#E6EDF3">        curr </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> next_node</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> prev</span></span>
+<span class="line"></span></code></pre>
+<h1>七、系统设计</h1>
+<h2 id="71-设计一个支持动态扩缩容的任务队列系统类似celery需考虑任务去重失败重试和优先级">7.1 设计一个支持动态扩缩容的任务队列系统（类似Celery），需考虑任务去重、失败重试和优先级。</h2>
+<p>可以拆成四个核心组件与三项关键机制：</p>
+<ul>
+<li><strong>组件划分</strong>：Producer（任务提交端）→ <strong>Broker（消息代理，如 Redis / RabbitMQ）</strong> → Worker（消费执行节点）→ Result Backend（结果与状态存储，如 Redis / PostgreSQL）。</li>
+<li><strong>优先级队列</strong>：为高/中/低优先级分别维护独立队列（或使用 RabbitMQ Priority Queue / Redis Sorted Set），Worker 按权重或严格顺序轮询拉取。</li>
+<li><strong>任务去重与幂等</strong>：提交时按业务参数计算唯一 <code>task_key</code>，借助 Redis <code>SETNX + TTL</code> 过滤重复入队；消费端按业务唯一键保证重复投递时的幂等执行。</li>
+<li><strong>失败重试与死信</strong>：捕获可重试异常后采用指数退避（Exponential Backoff）写入延迟队列重新投递；超过最大重试次数后转入 <strong>DLQ（Dead Letter Queue，死信队列）</strong> 并触发告警。</li>
+<li><strong>动态扩缩容</strong>：采集队列堆积深度与消费延迟作为指标，接入 Kubernetes HPA / KEDA 自动增减 Worker 副本；缩容时通过 <code>SIGTERM</code> 优雅停机，等待当前任务执行完或超时后再退出。</li>
+</ul>
+<h2 id="72-如何用python构建一个高性能rest-api服务列举关键库如fastapi及优化点如异步缓存">7.2 如何用Python构建一个高性能REST API服务？列举关键库（如FastAPI）及优化点（如异步、缓存）。</h2>
+<ul>
+<li><strong>关键技术栈</strong>：
+<ul>
+<li>Web 框架：<strong>FastAPI</strong>（基于 Starlette + Pydantic，原生支持异步与请求校验），搭配 <strong>Uvicorn</strong>（基于 <code>uvloop</code> 的 <strong>ASGI（Asynchronous Server Gateway Interface，异步服务器网关接口）</strong> 服务器），生产环境用 Gunicorn 管理多 Worker 进程以利用多核。</li>
+<li>异步 I/O 驱动：数据库用 <code>asyncpg</code> + SQLAlchemy Async，HTTP 调用用 <code>httpx</code> / <code>aiohttp</code>，缓存用 <code>redis.asyncio</code>。</li>
+</ul>
+</li>
+<li><strong>核心优化点</strong>：
+<ul>
+<li><strong>全链路异步</strong>：避免在 <code>async def</code> 路由中调用同步阻塞 I/O，CPU 密集任务交给进程池或独立任务队列。</li>
+<li><strong>连接池与序列化</strong>：数据库与外部 HTTP 客户端全局复用连接池；响应体大时使用 <code>orjson</code> 替代标准 <code>json</code>。</li>
+<li><strong>多级缓存与限流</strong>：热点读接口接入 Redis 缓存（防穿透、击穿、雪崩），网关层配合限流与响应压缩（Gzip/Brotli）。</li>
+</ul>
+</li>
+</ul>
+<h2 id="73-设计一个实时日志分析系统要求每秒处理10万条日志并统计错误率">7.3 设计一个实时日志分析系统，要求每秒处理10万条日志并统计错误率。</h2>
+<p>单机单进程 Python 难以直接扛住 10 万条/秒的真实生产流量，工程上通常采用<strong>分布式流水线</strong>：</p>
+<ol>
+<li><strong>采集与缓冲</strong>：业务节点通过 Filebeat / Vector 批量上报到 <strong>Kafka</strong>（按服务或主机分区），削峰填谷。</li>
+<li><strong>流式计算</strong>：使用 Flink / Kafka Streams（或横向扩展的多进程/多实例消费者组）按批次消费，用滑动时间窗口（如每 10 秒统计一次）聚合总日志数与 <code>ERROR</code> 数量。</li>
+<li><strong>存储与告警</strong>：聚合结果写入时序数据库（Prometheus / ClickHouse）展示大盘，错误率超过阈值时触发告警。</li>
+</ol>
+<p>下面给出一个单机异步批处理的演示脚本，展示批量并发消费与错误率统计的基本逻辑（真实压测需去掉模拟延迟并按多进程水平扩展）：</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> asyncio</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> random</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> time</span></span>
+<span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> collections </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> Counter</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 模拟生成日志数据</span></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> generate_log</span><span style="color:#E6EDF3">():</span></span>
+<span class="line"><span style="color:#E6EDF3">    error_types </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> [</span><span style="color:#A5D6FF">"INFO"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"WARN"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"ERROR"</span><span style="color:#E6EDF3">]</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#FF7B72"> f</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">random.choice(error_types)</span><span style="color:#FF7B72">}</span><span style="color:#A5D6FF">: This is a sample log."</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 统计错误日志</span></span>
+<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> LogAnalyzer</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#79C0FF"> __init__</span><span style="color:#E6EDF3">(self):</span></span>
+<span class="line"><span style="color:#79C0FF">        self</span><span style="color:#E6EDF3">.error_counter </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> Counter()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> process_log</span><span style="color:#E6EDF3">(self, log):</span></span>
+<span class="line"><span style="color:#A5D6FF">        """处理单条日志"""</span></span>
+<span class="line"><span style="color:#FF7B72">        if</span><span style="color:#A5D6FF"> "ERROR"</span><span style="color:#FF7B72"> in</span><span style="color:#E6EDF3"> log:</span></span>
+<span class="line"><span style="color:#79C0FF">            self</span><span style="color:#E6EDF3">.error_counter[</span><span style="color:#A5D6FF">"ERROR"</span><span style="color:#E6EDF3">] </span><span style="color:#FF7B72">+=</span><span style="color:#79C0FF"> 1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> analyze_logs</span><span style="color:#E6EDF3">(self, logs):</span></span>
+<span class="line"><span style="color:#A5D6FF">        """批量并发分析多条日志"""</span></span>
+<span class="line"><span style="color:#E6EDF3">        tasks </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> [</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">.process_log(log) </span><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> log </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> logs]</span></span>
+<span class="line"><span style="color:#FF7B72">        await</span><span style="color:#E6EDF3"> asyncio.gather(</span><span style="color:#FF7B72">*</span><span style="color:#E6EDF3">tasks)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">    def</span><span style="color:#D2A8FF"> get_error_rate</span><span style="color:#E6EDF3">(self, total_logs):</span></span>
+<span class="line"><span style="color:#A5D6FF">        """计算错误率"""</span></span>
+<span class="line"><span style="color:#E6EDF3">        error_count </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">.error_counter[</span><span style="color:#A5D6FF">"ERROR"</span><span style="color:#E6EDF3">]</span></span>
+<span class="line"><span style="color:#FF7B72">        return</span><span style="color:#E6EDF3"> error_count </span><span style="color:#FF7B72">/</span><span style="color:#E6EDF3"> total_logs </span><span style="color:#FF7B72">*</span><span style="color:#79C0FF"> 100</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> run_batches</span><span style="color:#E6EDF3">(log_analyzer, total_logs</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">100000</span><span style="color:#E6EDF3">, batch_size</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">2000</span><span style="color:#E6EDF3">):</span></span>
+<span class="line"><span style="color:#A5D6FF">    """分批生成并处理日志"""</span></span>
+<span class="line"><span style="color:#FF7B72">    for</span><span style="color:#E6EDF3"> _ </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">, total_logs, batch_size):</span></span>
+<span class="line"><span style="color:#E6EDF3">        batch </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> [generate_log() </span><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> _ </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(batch_size)]</span></span>
+<span class="line"><span style="color:#FF7B72">        await</span><span style="color:#E6EDF3"> log_analyzer.analyze_logs(batch)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">async</span><span style="color:#FF7B72"> def</span><span style="color:#D2A8FF"> main</span><span style="color:#E6EDF3">():</span></span>
+<span class="line"><span style="color:#E6EDF3">    log_analyzer </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> LogAnalyzer()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">    start_time </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> time.perf_counter()</span></span>
+<span class="line"><span style="color:#FF7B72">    await</span><span style="color:#E6EDF3"> run_batches(log_analyzer, </span><span style="color:#FFA657">total_logs</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">100000</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">batch_size</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">2000</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#E6EDF3">    end_time </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> time.perf_counter()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">    elapsed_time </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> end_time </span><span style="color:#FF7B72">-</span><span style="color:#E6EDF3"> start_time</span></span>
+<span class="line"><span style="color:#79C0FF">    print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"Processed 100,000 logs in </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">elapsed_time</span><span style="color:#FF7B72">:.2f}</span><span style="color:#A5D6FF"> seconds."</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#79C0FF">    print</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">f</span><span style="color:#A5D6FF">"Error rate: </span><span style="color:#FF7B72">{</span><span style="color:#E6EDF3">log_analyzer.get_error_rate(</span><span style="color:#79C0FF">100000</span><span style="color:#E6EDF3">)</span><span style="color:#FF7B72">:.2f}</span><span style="color:#A5D6FF">%"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">if</span><span style="color:#79C0FF"> __name__</span><span style="color:#FF7B72"> ==</span><span style="color:#A5D6FF"> "__main__"</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    asyncio.run(main())</span></span>
+<span class="line"></span></code></pre>
+</div> <nav class="mt-12 grid gap-4 border-t border-sky-400/20 pt-6 sm:grid-cols-2" aria-label="相邻战报"> <a href="/posts/01.编程语言/01.python/04.django/01.01_Django基础/10.django生命周期/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-amber-400">&larr; PREV // OP-031</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> Django生命周期 </div> </a> <a href="/posts/01.编程语言/01.python/03.python高级/01.python的内存管理机制/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 text-right transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-sky-400">NEXT // OP-033 &rarr;</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> Python的内存管理机制 </div> </a> </nav> </article> <aside class="lg:col-span-4"> <div class="sticky top-24 space-y-5"> <div class="bf-chamfer-sm max-h-[70vh] overflow-y-auto border border-sky-400/22 bg-[#0b1119]/88 p-5 backdrop-blur-md"> <div class="flex items-center justify-between border-b border-sky-400/15 pb-2.5 font-mono-tech text-[11px] tracking-[0.16em]"> <span class="text-amber-400">SQUAD MAP // TOC</span> <span class="text-sky-300"> <span id="toc-progress-pct">0%</span> · <span id="toc-remaining-eta">~14 MIN LEFT</span> </span> </div> <nav class="mt-3 space-y-1.5" aria-label="文章目录"> <a href="#1-解释python的gil全局解释器锁机制及其对多线程程序的影响如何规避gil的性能瓶颈" data-toc-slug="1-解释python的gil全局解释器锁机制及其对多线程程序的影响如何规避gil的性能瓶颈" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 1、 解释Python的GIL（全局解释器锁）机制及其对多线程程序的影响。如何规避GIL的性能瓶颈？ </a><a href="#2描述python的垃圾回收机制引用计数分代回收并解释如何解决循环引用问题" data-toc-slug="2描述python的垃圾回收机制引用计数分代回收并解释如何解决循环引用问题" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 2、描述Python的垃圾回收机制（引用计数+分代回收），并解释如何解决循环引用问题。 </a><a href="#21-引用计数" data-toc-slug="21-引用计数" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 2.1 引用计数 </a><a href="#22-分代回收" data-toc-slug="22-分代回收" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 2.2 分代回收 </a><a href="#23-如何解决循环引用的问题" data-toc-slug="23-如何解决循环引用的问题" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 2.3 如何解决循环引用的问题 </a><a href="#3以下代码的输出是什么解释原因" data-toc-slug="3以下代码的输出是什么解释原因" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 3、以下代码的输出是什么？解释原因： </a><a href="#4__slots__的作用是什么使用它有什么优缺点" data-toc-slug="4__slots__的作用是什么使用它有什么优缺点" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 4、__slots__的作用是什么？使用它有什么优缺点？ </a><a href="#41-__slots__-的作用" data-toc-slug="41-__slots__-的作用" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 4.1 __slots__ 的作用 </a><a href="#42-__slots__-的优缺点" data-toc-slug="42-__slots__-的优缺点" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 4.2 __slots__ 的优缺点 </a><a href="#21-实现一个单例模式singleton要求线程安全且支持懒加载" data-toc-slug="21-实现一个单例模式singleton要求线程安全且支持懒加载" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 2.1 实现一个单例模式（Singleton），要求线程安全且支持懒加载。 </a><a href="#22-编写一个装饰器retrymax_attempts3-delay1使被装饰的函数在抛出异常时自动重试最多尝试max_attempts次每次间隔delay秒" data-toc-slug="22-编写一个装饰器retrymax_attempts3-delay1使被装饰的函数在抛出异常时自动重试最多尝试max_attempts次每次间隔delay秒" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 2.2 编写一个装饰器@retry(max_attempts=3, delay=1)，使被装饰的函数在抛出异常时自动重试，最多尝试max_attempts次，每次间隔delay秒。 </a><a href="#23-解释元类metaclass的作用并用元类实现一个类属性自动大写的功能如类中定义的foo-1会被转换为foo-1" data-toc-slug="23-解释元类metaclass的作用并用元类实现一个类属性自动大写的功能如类中定义的foo-1会被转换为foo-1" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 2.3 解释元类（Metaclass）的作用，并用元类实现一个类属性自动大写的功能（如类中定义的foo = 1会被转换为FOO = 1）。 </a><a href="#231-什么是元类" data-toc-slug="231-什么是元类" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 2.3.1 什么是元类？ </a><a href="#232-元类的工作原理" data-toc-slug="232-元类的工作原理" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 2.3.2 元类的工作原理 </a><a href="#233-关键的元类方法" data-toc-slug="233-关键的元类方法" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 2.3.3 关键的元类方法 </a><a href="#31-对比python中multiprocessingthreading和asyncio的适用场景及性能差异" data-toc-slug="31-对比python中multiprocessingthreading和asyncio的适用场景及性能差异" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 3.1 对比Python中multiprocessing、threading和asyncio的适用场景及性能差异。 </a><a href="#311-multiprocessing多进程" data-toc-slug="311-multiprocessing多进程" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 3.1.1 multiprocessing（多进程） </a><a href="#312-threading多线程" data-toc-slug="312-threading多线程" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 3.1.2 threading（多线程） </a><a href="#313-asyncio异步协程" data-toc-slug="313-asyncio异步协程" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 3.1.3 asyncio（异步协程） </a><a href="#32-以下代码是否存在问题如何修正" data-toc-slug="32-以下代码是否存在问题如何修正" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 3.2 以下代码是否存在问题？如何修正？ </a><a href="#33-用asyncio编写一个并发http请求函数要求同时请求3个url并在所有请求完成后返回结果列表" data-toc-slug="33-用asyncio编写一个并发http请求函数要求同时请求3个url并在所有请求完成后返回结果列表" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 3.3 用asyncio编写一个并发HTTP请求函数，要求同时请求3个URL，并在所有请求完成后返回结果列表。 </a><a href="#41-如何用生成器generator实现一个内存高效的惰性数据处理管道举例说明" data-toc-slug="41-如何用生成器generator实现一个内存高效的惰性数据处理管道举例说明" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 4.1 如何用生成器（Generator）实现一个内存高效的惰性数据处理管道？举例说明。 </a><a href="#42-使用functoolslru_cache优化递归斐波那契数列函数并解释其原理" data-toc-slug="42-使用functoolslru_cache优化递归斐波那契数列函数并解释其原理" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 4.2 使用functools.lru_cache优化递归斐波那契数列函数，并解释其原理。 </a><a href="#43-如何用cython或numba加速python代码请简述步骤" data-toc-slug="43-如何用cython或numba加速python代码请简述步骤" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 4.3 如何用Cython或Numba加速Python代码？请简述步骤。 </a><a href="#51-解释sqlalchemy的session和connection的区别以及scoped_session的作用" data-toc-slug="51-解释sqlalchemy的session和connection的区别以及scoped_session的作用" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 5.1 解释SQLAlchemy的Session和Connection的区别，以及scoped_session的作用。 </a><a href="#52-如何用python实现数据库连接池写出伪代码逻辑" data-toc-slug="52-如何用python实现数据库连接池写出伪代码逻辑" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 5.2 如何用Python实现数据库连接池？写出伪代码逻辑。 </a><a href="#53-设计一个支持批量插入10万条数据到mysql的方案避免内存溢出" data-toc-slug="53-设计一个支持批量插入10万条数据到mysql的方案避免内存溢出" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 5.3 设计一个支持批量插入10万条数据到MySQL的方案，避免内存溢出。 </a><a href="#61-实现一个lru缓存least-recently-used要求所有操作时间复杂度为o1" data-toc-slug="61-实现一个lru缓存least-recently-used要求所有操作时间复杂度为o1" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 6.1 实现一个LRU缓存（Least Recently Used），要求所有操作时间复杂度为O(1)。 </a><a href="#62-编写一个快速排序quicksort的生成器版本支持惰性输出排序结果" data-toc-slug="62-编写一个快速排序quicksort的生成器版本支持惰性输出排序结果" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 6.2 编写一个快速排序（QuickSort）的生成器版本，支持惰性输出排序结果。 </a><a href="#63-反转链表leetcode-206要求递归和迭代两种解法" data-toc-slug="63-反转链表leetcode-206要求递归和迭代两种解法" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 6.3 反转链表（LeetCode 206），要求递归和迭代两种解法。 </a><a href="#71-设计一个支持动态扩缩容的任务队列系统类似celery需考虑任务去重失败重试和优先级" data-toc-slug="71-设计一个支持动态扩缩容的任务队列系统类似celery需考虑任务去重失败重试和优先级" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 7.1 设计一个支持动态扩缩容的任务队列系统（类似Celery），需考虑任务去重、失败重试和优先级。 </a><a href="#72-如何用python构建一个高性能rest-api服务列举关键库如fastapi及优化点如异步缓存" data-toc-slug="72-如何用python构建一个高性能rest-api服务列举关键库如fastapi及优化点如异步缓存" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 7.2 如何用Python构建一个高性能REST API服务？列举关键库（如FastAPI）及优化点（如异步、缓存）。 </a><a href="#73-设计一个实时日志分析系统要求每秒处理10万条日志并统计错误率" data-toc-slug="73-设计一个实时日志分析系统要求每秒处理10万条日志并统计错误率" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 7.3 设计一个实时日志分析系统，要求每秒处理10万条日志并统计错误率。 </a> </nav> </div> <div class="bf-chamfer-sm border border-sky-400/20 bg-[#0b1119]/82 p-5 font-mono-tech text-xs"> <div class="text-[11px] tracking-[0.16em] text-sky-400">BRIEFING ACTIONS</div> <div class="mt-3 flex flex-col gap-2"> <a href="/posts/" class="border border-sky-400/25 bg-slate-950/60 px-3 py-2 text-center text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">
+&larr; 返回战报档案库
+</a> </div> </div> </div> </aside> </div> <astro-island uid="2aq1LQ" prefix="r5" component-url="/_astro/DossierEnhancer.WOT-3qKV.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;totalMinutes&quot;:[0,14]}" ssr client="load" opts="{&quot;name&quot;:&quot;DossierEnhancer&quot;,&quot;value&quot;:true}" await-children><div class="fixed right-5 bottom-6 z-30 flex flex-col items-end gap-2.5"><button type="button" class="bf-chamfer-sm flex items-center gap-1.5 border px-3 py-2 font-mono-tech text-[11px] backdrop-blur-md transition border-sky-400/30 bg-[#0b1119]/85 text-slate-300 hover:border-amber-400/60 hover:text-amber-300" title="切换专注阅读模式（弱化背景特效）"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye h-3.5 w-3.5"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="hidden sm:inline">FOCUS</span></button></div><!--astro:end--></astro-island>  </main> <footer class="relative z-10 mt-16 border-t border-sky-400/15 bg-[#06090d]/85 backdrop-blur-md"> <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-6 font-mono-tech text-xs text-slate-400 sm:flex-row sm:items-center"> <div> <span class="text-amber-400">DYL521</span> <span class="mx-2 text-slate-600">//</span> <span>BATTLEFIELD TACTICAL ENGINEERING JOURNAL</span> </div> <div class="flex flex-wrap items-center gap-4"> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <a href="/about/" class="hover:text-amber-400">DOSSIER</a> <a href="/posts/dyl521-resume/" class="hover:text-amber-400">RESUME</a> <a href="/atom.xml" class="hover:text-sky-400">RSS</a> <button type="button" onclick="window.dispatchEvent(new CustomEvent('bf:open-shortcuts'))" class="border border-sky-400/25 bg-slate-900/70 px-1.5 py-0.5 text-[10px] text-sky-300 hover:border-amber-400 hover:text-amber-300" title="快捷键速查 (?)">
+[?] KEYS
+</button> <a href="https://github.com/DYL521" target="_blank" rel="noreferrer" class="hover:text-sky-400">
+GITHUB
+</a> </div> </div> </footer> </body></html> <script type="module" src="/_astro/_...slug_.astro_astro_type_script_index_0_lang.xY3YbTYz.js"></script>

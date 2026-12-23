@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Redis哨兵模式 // DYL521</title><meta name="description" content="01.redis哨兵模式 redis哨兵模式请占时参考我的博客园 redis哨兵模式 1.1 为什么需要哨兵 普通的主从复制（见《部署Redis主从》）解决了 数据备份和读扩展 ，但有一个致命问题： 主节点挂了之后不会自动切换 ，需要人工把某个从节点 REPLICAOF NO O…"><meta name="theme-color" content="#06090d"><link rel="alternate" type="application/atom+xml" title="DYL521" href="/atom.xml"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><link rel="stylesheet" href="/_astro/_slug_.BtTlUqtz.css"></head> <body class="relative min-h-screen bg-[#06090d] text-slate-100 antialiased"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="GcQUD" prefix="r6" component-url="/_astro/TacticalBackdrop.B7geOLtU.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;tactical-backdrop&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalBackdrop&quot;,&quot;value&quot;:true}" data-astro-transition-persist="tactical-backdrop" await-children><div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"><div class="bf-grid-bg absolute inset-0 opacity-60"></div><canvas class="absolute inset-0 h-full w-full"></canvas><div class="bf-scanlines absolute inset-0 opacity-70"></div><div class="absolute inset-0" style="background:radial-gradient(circle at 50% 45%, transparent 48%, rgba(4, 6, 10, 0.72) 100%)"></div></div><!--astro:end--></astro-island> <astro-island uid="22S5kJ" prefix="r7" component-url="/_astro/CommandNav.CUMO6XJq.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;command-nav&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;CommandNav&quot;,&quot;value&quot;:true}" data-astro-transition-persist="command-nav" await-children><header class="sticky top-0 z-40 border-b border-sky-400/20 bg-[#06090d]/85 backdrop-blur-md"><div class="hidden border-b border-sky-400/10 bg-[#080d14]/90 px-4 py-1 text-[10px] tracking-[0.18em] text-slate-400 sm:block"><div class="mx-auto flex max-w-7xl items-center justify-between font-mono-tech"><div class="flex items-center gap-4"><span class="inline-flex items-center gap-1.5 text-emerald-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radio h-3 w-3 animate-pulse"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>UPLINK // ONLINE</span><span>ENGINEERING COMMAND // SHANGHAI</span></div><div class="flex items-center gap-4"><span>COORDS: <!-- -->31.2304° N, 121.4737° E</span><span class="text-amber-400">SCROLL: <!-- -->000<!-- -->%</span></div></div></div><div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3"><a href="/" class="group flex items-center gap-3 text-left"><div class="bf-chamfer-sm flex h-9 w-9 items-center justify-center border border-amber-500/60 bg-amber-500/15 font-display text-sm font-bold tracking-wider text-amber-400 transition group-hover:bg-amber-500 group-hover:text-slate-950">BF</div><div><div class="font-display text-base font-bold tracking-[0.14em] text-slate-100">DYL521<span class="ml-2 text-xs font-medium text-sky-400">// CMD</span></div><div class="font-mono-tech text-[10px] tracking-[0.12em] text-slate-400">TACTICAL ENGINEERING LOG</div></div></a><nav class="hidden items-center gap-1 md:flex" aria-label="主导航"><a href="/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition bg-amber-500/18 text-amber-300 ring-1 ring-amber-400/50"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">01</span><span class="font-display font-semibold tracking-wider">指挥台</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">COMMAND</span></a><a href="/posts/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">02</span><span class="font-display font-semibold tracking-wider">战报库</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">ARCHIVE</span></a><a href="/#loadout" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">03</span><span class="font-display font-semibold tracking-wider">兵种配置</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">LOADOUT</span></a><a href="/about/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">04</span><span class="font-display font-semibold tracking-wider">单兵档案</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">DOSSIER</span></a></nav><div class="flex items-center gap-2"><button type="button" class="bf-chamfer-sm flex items-center gap-2 border border-sky-400/30 bg-sky-400/10 px-3 py-1.5 font-mono-tech text-xs text-sky-200 transition hover:border-amber-400/60 hover:bg-amber-500/15 hover:text-amber-200" title="打开战术终端 (Cmd/Ctrl + K)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3.5 w-3.5"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span class="hidden sm:inline">TERMINAL</span><kbd class="rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] text-slate-400">⌘K</kbd></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-sky-400/30 bg-sky-400/10 text-sky-300" title="切换动态战术背景"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3.5 w-3.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg><span>FX:<!-- -->ON</span></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-slate-700 bg-slate-900/60 text-slate-400 hover:text-slate-200" title="切换战术微音效"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume-x h-3.5 w-3.5"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></svg><span>SFX:<!-- -->OFF</span></button><button type="button" class="inline-flex h-9 w-9 items-center justify-center border border-sky-400/25 bg-slate-900/80 text-slate-200 md:hidden" aria-label="切换导航菜单"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-4 w-4"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div><div class="h-[2px] w-full bg-slate-900"><div class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-amber-500 transition-[width] duration-150" style="width:0%"></div></div></header><!--astro:end--></astro-island> <astro-island uid="Z3y6wg" prefix="r8" component-url="/_astro/TacticalTerminal.x_7-nYbR.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalTerminal&quot;,&quot;value&quot;:true}"></astro-island> <astro-island uid="2aNO1O" prefix="r9" component-url="/_astro/ShortcutCheatsheet.GcYf3YoE.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ShortcutCheatsheet&quot;,&quot;value&quot;:true}"></astro-island> <main class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:py-12">  <div class="mb-5 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-slate-400"> <a href="/" class="hover:text-amber-400">COMMAND</a> <span class="text-slate-600">/</span> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <span class="text-slate-600">/</span> <span class="text-sky-400">OP-074</span> </div>  <header class="bf-chamfer mb-8 overflow-hidden border border-sky-400/25 bg-[#0b121b]/90 backdrop-blur-md">  <div class="p-6 sm:p-8"> <div class="flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px] tracking-[0.16em]"> <div class="flex flex-wrap items-center gap-3"> <span class="border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 text-amber-300"> OP-074 </span> <span class="text-sky-400">SECTOR // 数据库</span> </div> <span class="text-slate-400"> 2021-02-23 // 6 MIN READ // 2203 WORDS
+</span> </div> <h1 class="mt-4 font-display text-2xl font-bold leading-tight text-white sm:text-4xl"> Redis哨兵模式 </h1> <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base"> 01.redis哨兵模式 redis哨兵模式请占时参考我的博客园 redis哨兵模式 1.1 为什么需要哨兵 普通的主从复制（见《部署Redis主从》）解决了 数据备份和读扩展 ，但有一个致命问题： 主节点挂了之后不会自动切换 ，需要人工把某个从节点 REPLICAOF NO O… </p> <div class="mt-5 flex flex-wrap items-center gap-2"> <span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> 数据库 </span><span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> Redis </span> <span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#Redis </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#哨兵模式 </span> </div> </div> </header>  <div class="grid gap-8 lg:grid-cols-12"> <article class="bf-prose-wrap bf-chamfer-tr min-w-0 border border-sky-400/18 bg-[#080d14]/92 p-6 backdrop-blur-md sm:p-9 lg:col-span-8"> <div class="bf-prose"><h2 id="01redis哨兵模式">01.redis哨兵模式</h2>
+<ul>
+<li>redis哨兵模式请占时参考我的博客园</li>
+<li><a href="https://www.cnblogs.com/xiaonq/p/12348184.html">redis哨兵模式</a></li>
+</ul>
+<h3 id="11-为什么需要哨兵">1.1 为什么需要哨兵</h3>
+<p>普通的主从复制（见《部署Redis主从》）解决了<strong>数据备份和读扩展</strong>，但有一个致命问题：<strong>主节点挂了之后不会自动切换</strong>，需要人工把某个从节点 <code>REPLICAOF NO ONE</code> 提升为主，再修改其他从节点和所有客户端的配置，期间写服务不可用。</p>
+<p>Redis Sentinel（哨兵）就是官方提供的<strong>高可用方案</strong>，它负责：</p>
+<ul>
+<li><strong>监控（Monitoring）</strong>：持续检查主、从节点是否正常；</li>
+<li><strong>通知（Notification）</strong>：节点出问题时通过 API / 发布订阅通知管理员或其他程序；</li>
+<li><strong>自动故障转移（Automatic failover）</strong>：主节点故障时，自动选一个从节点提升为新主，并让其他从节点复制新主；</li>
+<li><strong>配置提供者（Configuration provider）</strong>：客户端不直接写死主节点地址，而是向哨兵询问&quot;当前主节点是谁&quot;。</li>
+</ul>
+<h3 id="12-架构与角色">1.2 架构与角色</h3>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart TB
+    subgraph Sentinels[哨兵集群（至少 3 个）]
+        S1[Sentinel 1&lt;br/&gt;:26379]
+        S2[Sentinel 2&lt;br/&gt;:26379]
+        S3[Sentinel 3&lt;br/&gt;:26379]
+    end
+    M[(Master&lt;br/&gt;:6379)]
+    R1[(Replica 1)]
+    R2[(Replica 2)]
+    C[客户端]
+
+    M --&gt; R1
+    M --&gt; R2
+    S1 &amp; S2 &amp; S3 -. 监控 .-&gt; M
+    S1 &amp; S2 &amp; S3 -. 监控 .-&gt; R1
+    S1 &amp; S2 &amp; S3 -. 监控 .-&gt; R2
+    C -- 1.询问主节点地址 --&gt; S1
+    C -- 2.读写 --&gt; M
+</div></code></pre>
+<ul>
+<li><strong>数据节点</strong>：一个 master + 若干 replica，就是普通的 redis-server；</li>
+<li><strong>哨兵节点</strong>：特殊模式运行的 Redis 进程，不存储业务数据，默认端口 26379；</li>
+<li>哨兵之间<strong>互相发现</strong>：通过主节点的 <code>__sentinel__:hello</code> 频道发布自己的信息，所以配置里只需要写主节点地址，从节点和其他哨兵都能自动发现。</li>
+</ul>
+<p>哨兵内部有三个定时任务：</p>
+<table>
+<thead>
+<tr>
+<th>周期</th>
+<th>动作</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每 10 秒</td>
+<td>向主、从节点发送 <code>INFO</code></td>
+<td>发现从节点、获取复制信息</td>
+</tr>
+<tr>
+<td>每 2 秒</td>
+<td>向主节点的 <code>__sentinel__:hello</code> 频道发布消息</td>
+<td>哨兵之间互相发现、交换主节点视图</td>
+</tr>
+<tr>
+<td>每 1 秒</td>
+<td>向主、从、其他哨兵发送 <code>PING</code></td>
+<td>心跳检测，判断节点是否下线</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>以上周期以 Redis 官方文档描述为准，不同版本可能略有差异。</p>
+</blockquote>
+<h2 id="02主观下线与客观下线">02.主观下线与客观下线</h2>
+<h3 id="21-sdown主观下线">2.1 SDOWN（主观下线）</h3>
+<p>某个哨兵在 <code>down-after-milliseconds</code> 时间内没有收到节点的有效 <code>PING</code> 回复，就认为该节点<strong>主观下线</strong>。这只是&quot;我自己觉得它挂了&quot;，可能是这个哨兵自己的网络问题。</p>
+<p>对从节点和其他哨兵，判断到主观下线就结束了；<strong>只有主节点才会进入下一步</strong>。</p>
+<h3 id="22-odown客观下线">2.2 ODOWN（客观下线）</h3>
+<p>哨兵认为主节点主观下线后，会询问其他哨兵（<code>SENTINEL is-master-down-by-addr</code>）。当认为主节点下线的哨兵数量<strong>达到 quorum</strong> 时，主节点被标记为<strong>客观下线</strong>，开始故障转移流程。</p>
+<h3 id="23-quorum-与多数派">2.3 quorum 与多数派</h3>
+<p>这是最容易混淆的面试点：</p>
+<ul>
+<li><strong>quorum</strong>：判定客观下线需要的哨兵票数，由 <code>sentinel monitor</code> 最后一个参数配置；</li>
+<li><strong>多数派（majority）</strong>：真正执行故障转移，需要选出领头哨兵，这一步需要<strong>超过半数哨兵</strong>投票同意。</li>
+</ul>
+<p>例如 5 个哨兵、quorum = 2：2 个哨兵认为主挂了就能判定 ODOWN，但要执行故障转移仍需要至少 3 个哨兵在线并投票。所以：</p>
+<ul>
+<li>quorum 设小，故障检测更敏感，但误判可能性更高；</li>
+<li>哨兵数量建议<strong>奇数且至少 3 个</strong>，部署在<strong>不同物理机/可用区</strong>；</li>
+<li>2 个哨兵是不安全的：任一哨兵挂掉，剩下 1 个达不到多数派，无法故障转移。</li>
+</ul>
+<h2 id="03领头哨兵选举与故障转移">03.领头哨兵选举与故障转移</h2>
+<h3 id="31-选举领头哨兵">3.1 选举领头哨兵</h3>
+<p>判定 ODOWN 后，多个哨兵可能同时想执行故障转移，需要先选出一个 <strong>leader</strong>，算法类似 Raft：</p>
+<ol>
+<li>发现 ODOWN 的哨兵把自己的配置纪元（<code>epoch</code>）加 1，向其他哨兵请求投票；</li>
+<li>每个哨兵在一个纪元内只投一票，<strong>先到先得</strong>；</li>
+<li>获得<strong>超过半数</strong>且不少于 quorum 的票数即成为 leader；</li>
+<li>如果本轮没选出来，等待一段时间后进入下一个纪元重新选举。</li>
+</ol>
+<h3 id="32-选择新的主节点">3.2 选择新的主节点</h3>
+<p>leader 从从节点中筛选：</p>
+<ol>
+<li><strong>排除不健康的</strong>：已下线、最近没有回复 PING、与原主节点断开时间过长的从节点；</li>
+<li>按 <strong><code>replica-priority</code></strong>（旧版本叫 <code>slave-priority</code>）排序，值越小优先级越高，<strong>为 0 表示永不提升为主</strong>；</li>
+<li>优先级相同，选择<strong>复制偏移量（offset）最大</strong>的，即数据最新的；</li>
+<li>仍然相同，选择 <strong>run ID 最小</strong>的。</li>
+</ol>
+<h3 id="33-执行切换">3.3 执行切换</h3>
+<ol>
+<li>对选中的从节点执行 <code>REPLICAOF NO ONE</code>，使其成为新主；</li>
+<li>让其他从节点执行 <code>REPLICAOF &lt;新主 IP&gt; &lt;端口&gt;</code>，复制新主（并发数受 <code>parallel-syncs</code> 控制）；</li>
+<li>更新哨兵自身配置，并通过 <code>+switch-master</code> 消息通知客户端；</li>
+<li>原主节点恢复上线后，哨兵会把它<strong>降级为新主的从节点</strong>。</li>
+</ol>
+<h2 id="04部署配置示例">04.部署配置示例</h2>
+<p>假设环境（沿用主从部署那篇的机器规划）：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>IP</th>
+<th>端口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>master</td>
+<td>192.168.56.65</td>
+<td>6379</td>
+</tr>
+<tr>
+<td>replica</td>
+<td>192.168.56.66</td>
+<td>6379</td>
+</tr>
+<tr>
+<td>replica</td>
+<td>192.168.56.67</td>
+<td>6379</td>
+</tr>
+<tr>
+<td>sentinel × 3</td>
+<td>三台机器各一个</td>
+<td>26379</td>
+</tr>
+</tbody>
+</table>
+<h3 id="41-sentinelconf">4.1 sentinel.conf</h3>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span>port 26379</span></span>
+<span class="line"><span>daemonize yes</span></span>
+<span class="line"><span>logfile "/var/log/redis/sentinel.log"</span></span>
+<span class="line"><span>dir "/tmp"</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 监控名为 mymaster 的主节点，quorum = 2</span></span>
+<span class="line"><span>sentinel monitor mymaster 192.168.56.65 6379 2</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 主节点设置了密码时需要配置</span></span>
+<span class="line"><span>sentinel auth-pass mymaster yourpassword</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 30 秒无有效回复判为主观下线</span></span>
+<span class="line"><span>sentinel down-after-milliseconds mymaster 30000</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 故障转移后，同时向新主发起同步的从节点数量，越小对服务影响越小</span></span>
+<span class="line"><span>sentinel parallel-syncs mymaster 1</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 故障转移超时时间</span></span>
+<span class="line"><span>sentinel failover-timeout mymaster 180000</span></span>
+<span class="line"><span></span></span></code></pre>
+<blockquote>
+<p>注意：哨兵运行时会<strong>改写自己的配置文件</strong>（记录发现的从节点、其他哨兵、当前纪元），所以配置文件必须可写，也不要多个哨兵共用同一份文件。</p>
+</blockquote>
+<h3 id="42-启动与检查">4.2 启动与检查</h3>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#8B949E"># 两种启动方式等价</span></span>
+<span class="line"><span style="color:#FFA657">redis-sentinel</span><span style="color:#A5D6FF"> /usr/local/redis/sentinel.conf</span></span>
+<span class="line"><span style="color:#FFA657">redis-server</span><span style="color:#A5D6FF"> /usr/local/redis/sentinel.conf</span><span style="color:#79C0FF"> --sentinel</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 连接哨兵查看状态</span></span>
+<span class="line"><span style="color:#FFA657">redis-cli</span><span style="color:#79C0FF"> -p</span><span style="color:#79C0FF"> 26379</span></span>
+<span class="line"><span style="color:#FFA657">127.0.0.1:26379</span><span style="color:#E6EDF3">> </span><span style="color:#A5D6FF">SENTINEL</span><span style="color:#A5D6FF"> get-master-addr-by-name</span><span style="color:#A5D6FF"> mymaster</span></span>
+<span class="line"><span style="color:#FFA657">1</span><span style="color:#E6EDF3">) </span><span style="color:#A5D6FF">"192.168.56.65"</span></span>
+<span class="line"><span style="color:#FFA657">2</span><span style="color:#E6EDF3">) </span><span style="color:#A5D6FF">"6379"</span></span>
+<span class="line"><span style="color:#FFA657">127.0.0.1:26379</span><span style="color:#E6EDF3">> </span><span style="color:#A5D6FF">SENTINEL</span><span style="color:#A5D6FF"> masters</span></span>
+<span class="line"><span style="color:#FFA657">127.0.0.1:26379</span><span style="color:#E6EDF3">> </span><span style="color:#A5D6FF">SENTINEL</span><span style="color:#A5D6FF"> replicas</span><span style="color:#A5D6FF"> mymaster</span><span style="color:#8B949E">      # 旧版本用 SENTINEL slaves</span></span>
+<span class="line"><span style="color:#FFA657">127.0.0.1:26379</span><span style="color:#E6EDF3">> </span><span style="color:#A5D6FF">SENTINEL</span><span style="color:#A5D6FF"> sentinels</span><span style="color:#A5D6FF"> mymaster</span></span>
+<span class="line"><span style="color:#FFA657">127.0.0.1:26379</span><span style="color:#E6EDF3">> </span><span style="color:#A5D6FF">SENTINEL</span><span style="color:#A5D6FF"> ckquorum</span><span style="color:#A5D6FF"> mymaster</span><span style="color:#8B949E">      # 检查当前哨兵数能否满足 quorum 和多数派</span></span>
+<span class="line"></span></code></pre>
+<h3 id="43-模拟故障转移">4.3 模拟故障转移</h3>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#8B949E"># 方式一：直接停掉主节点，等待 down-after-milliseconds 之后观察日志</span></span>
+<span class="line"><span style="color:#FFA657">redis-cli</span><span style="color:#79C0FF"> -h</span><span style="color:#79C0FF"> 192.168.56.65</span><span style="color:#79C0FF"> -p</span><span style="color:#79C0FF"> 6379</span><span style="color:#A5D6FF"> shutdown</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 方式二：手动触发故障转移（不需要其他哨兵同意）</span></span>
+<span class="line"><span style="color:#FFA657">redis-cli</span><span style="color:#79C0FF"> -p</span><span style="color:#79C0FF"> 26379</span><span style="color:#A5D6FF"> SENTINEL</span><span style="color:#A5D6FF"> failover</span><span style="color:#A5D6FF"> mymaster</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># 再次查询主节点地址，应该已经变成某个从节点</span></span>
+<span class="line"><span style="color:#FFA657">redis-cli</span><span style="color:#79C0FF"> -p</span><span style="color:#79C0FF"> 26379</span><span style="color:#A5D6FF"> SENTINEL</span><span style="color:#A5D6FF"> get-master-addr-by-name</span><span style="color:#A5D6FF"> mymaster</span></span>
+<span class="line"></span></code></pre>
+<p>哨兵日志中可以看到 <code>+sdown</code>、<code>+odown</code>、<code>+try-failover</code>、<code>+elected-leader</code>、<code>+switch-master</code> 等事件。</p>
+<h2 id="05客户端如何发现主节点">05.客户端如何发现主节点</h2>
+<p>客户端连接的是<strong>哨兵地址列表</strong>，由客户端库负责询问主节点地址，并在切换后自动重连。</p>
+<p>Python（redis-py）：</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> redis.sentinel </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> Sentinel</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">sentinel </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> Sentinel(</span></span>
+<span class="line"><span style="color:#E6EDF3">    [(</span><span style="color:#A5D6FF">"192.168.56.65"</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">26379</span><span style="color:#E6EDF3">), (</span><span style="color:#A5D6FF">"192.168.56.66"</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">26379</span><span style="color:#E6EDF3">), (</span><span style="color:#A5D6FF">"192.168.56.67"</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">26379</span><span style="color:#E6EDF3">)],</span></span>
+<span class="line"><span style="color:#FFA657">    socket_timeout</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">0.5</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">master </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> sentinel.master_for(</span><span style="color:#A5D6FF">"mymaster"</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">password</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"yourpassword"</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">socket_timeout</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">0.5</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#E6EDF3">replica </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> sentinel.slave_for(</span><span style="color:#A5D6FF">"mymaster"</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">password</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"yourpassword"</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">socket_timeout</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">0.5</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">master.set(</span><span style="color:#A5D6FF">"foo"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"bar"</span><span style="color:#E6EDF3">)   </span><span style="color:#8B949E"># 写主</span></span>
+<span class="line"><span style="color:#79C0FF">print</span><span style="color:#E6EDF3">(replica.get(</span><span style="color:#A5D6FF">"foo"</span><span style="color:#E6EDF3">))  </span><span style="color:#8B949E"># 读从（可能读到旧数据）</span></span>
+<span class="line"></span></code></pre>
+<p>Go（go-redis）：</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#E6EDF3">rdb </span><span style="color:#FF7B72">:=</span><span style="color:#E6EDF3"> redis.</span><span style="color:#D2A8FF">NewFailoverClient</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">&#x26;</span><span style="color:#FFA657">redis</span><span style="color:#E6EDF3">.</span><span style="color:#FFA657">FailoverOptions</span><span style="color:#E6EDF3">{</span></span>
+<span class="line"><span style="color:#E6EDF3">	MasterName:    </span><span style="color:#A5D6FF">"mymaster"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#E6EDF3">	SentinelAddrs: []</span><span style="color:#FF7B72">string</span><span style="color:#E6EDF3">{</span><span style="color:#A5D6FF">"192.168.56.65:26379"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"192.168.56.66:26379"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"192.168.56.67:26379"</span><span style="color:#E6EDF3">},</span></span>
+<span class="line"><span style="color:#E6EDF3">	Password:      </span><span style="color:#A5D6FF">"yourpassword"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#E6EDF3">})</span></span>
+<span class="line"><span style="color:#E6EDF3">err </span><span style="color:#FF7B72">:=</span><span style="color:#E6EDF3"> rdb.</span><span style="color:#D2A8FF">Set</span><span style="color:#E6EDF3">(ctx, </span><span style="color:#A5D6FF">"foo"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"bar"</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">0</span><span style="color:#E6EDF3">).</span><span style="color:#D2A8FF">Err</span><span style="color:#E6EDF3">()</span></span>
+<span class="line"></span></code></pre>
+<h2 id="06脑裂与数据丢失">06.脑裂与数据丢失</h2>
+<h3 id="61-脑裂是怎么产生的">6.1 脑裂是怎么产生的</h3>
+<p>原主节点和客户端在一个网络分区，哨兵和从节点在另一个分区：</p>
+<ol>
+<li>哨兵认为主节点下线，把某个从节点提升为新主；</li>
+<li>旧主其实还活着，客户端继续往<strong>旧主</strong>写数据；</li>
+<li>网络恢复后，旧主被降级为从节点，<strong>清空自己的数据去同步新主</strong>，分区期间写入旧主的数据全部丢失。</li>
+</ol>
+<p>此外，主从复制是<strong>异步</strong>的，主节点宕机时还没同步到从节点的数据，在故障转移后也会丢失。</p>
+<h3 id="62-缓解办法">6.2 缓解办法</h3>
+<p>在<strong>数据节点</strong>（redis.conf）中配置：</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span># 至少有 1 个从节点在线，且复制延迟不超过 10 秒，主节点才接受写入</span></span>
+<span class="line"><span>min-replicas-to-write 1</span></span>
+<span class="line"><span>min-replicas-max-lag 10</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>旧版本中对应的配置名是 <code>min-slaves-to-write</code> / <code>min-slaves-max-lag</code>。</p>
+<p>效果：旧主被隔离后，连不上从节点，超过 10 秒就<strong>拒绝写入</strong>，从而把丢失的数据控制在一个时间窗口内。代价是从节点全部故障时主节点也不可写，<strong>可用性换一致性</strong>。</p>
+<p>需要明确：Redis Sentinel 无法做到&quot;零数据丢失&quot;，对强一致有要求的数据（如资金）不要只依赖 Redis。</p>
+<h2 id="07哨兵-vs-cluster">07.哨兵 vs Cluster</h2>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>哨兵模式</th>
+<th>Redis Cluster</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>解决的问题</td>
+<td>主从高可用、自动故障转移</td>
+<td>高可用 + <strong>数据分片</strong>、水平扩展</td>
+</tr>
+<tr>
+<td>写能力</td>
+<td>只有一个主节点，写能力受单机限制</td>
+<td>多个主节点分摊 16384 个哈希槽</td>
+</tr>
+<tr>
+<td>容量</td>
+<td>受单机内存限制</td>
+<td>可以通过加节点扩容</td>
+</tr>
+<tr>
+<td>额外组件</td>
+<td>需要单独部署哨兵进程</td>
+<td>节点内置故障检测，不需要哨兵</td>
+</tr>
+<tr>
+<td>客户端</td>
+<td>需要支持哨兵的客户端</td>
+<td>需要支持集群（MOVED/ASK 重定向）的客户端</td>
+</tr>
+<tr>
+<td>多 key 操作</td>
+<td>无限制</td>
+<td>跨槽的多 key 命令、事务、Lua 受限（可用 hash tag）</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>数据量单机放得下，主要需要高可用</td>
+<td>数据量或写 QPS 超出单机能力</td>
+</tr>
+</tbody>
+</table>
+<h2 id="08面试题速答">08.面试题速答</h2>
+<ul>
+<li><strong>哨兵的作用？</strong> 监控、通知、自动故障转移、配置提供。</li>
+<li><strong>主观下线和客观下线的区别？</strong> 单个哨兵判断为 SDOWN；达到 quorum 个哨兵同意为 ODOWN，只针对主节点。</li>
+<li><strong>quorum 和多数派的关系？</strong> quorum 决定能否判定客观下线；执行故障转移需要多数哨兵选出 leader。</li>
+<li><strong>新主怎么选？</strong> 排除不健康节点 → 优先级 → 复制偏移量 → run ID。</li>
+<li><strong>为什么至少 3 个哨兵？</strong> 保证挂掉 1 个后仍有多数派可以完成选举。</li>
+<li><strong>哨兵模式会丢数据吗？</strong> 会，异步复制和脑裂都可能丢，<code>min-replicas-to-write</code> 只能缩小丢失窗口。</li>
+<li><strong>哨兵和 Cluster 怎么选？</strong> 单机能装下用哨兵，需要分片扩容用 Cluster。</li>
+</ul>
+<h2 id="小结">小结</h2>
+<ul>
+<li>哨兵是在主从复制基础上提供<strong>自动故障转移</strong>的高可用方案；</li>
+<li>流程：SDOWN → 达到 quorum 判 ODOWN → 多数派选出 leader → 选新主 → 切换 → 通知客户端；</li>
+<li>至少 3 个哨兵、分散部署；客户端通过哨兵获取主节点地址；</li>
+<li>用 <code>min-replicas-to-write</code> / <code>min-replicas-max-lag</code> 缓解脑裂丢数据；</li>
+<li>需要水平扩展时选择 Redis Cluster。</li>
+</ul>
+</div> <nav class="mt-12 grid gap-4 border-t border-sky-400/20 pt-6 sm:grid-cols-2" aria-label="相邻战报"> <a href="/pages/660dc4/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-amber-400">&larr; PREV // OP-073</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> MySQL管理 </div> </a> <a href="/pages/2b505d/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 text-right transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-sky-400">NEXT // OP-075 &rarr;</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> Redis的cluster配置 </div> </a> </nav> </article> <aside class="lg:col-span-4"> <div class="sticky top-24 space-y-5"> <div class="bf-chamfer-sm max-h-[70vh] overflow-y-auto border border-sky-400/22 bg-[#0b1119]/88 p-5 backdrop-blur-md"> <div class="flex items-center justify-between border-b border-sky-400/15 pb-2.5 font-mono-tech text-[11px] tracking-[0.16em]"> <span class="text-amber-400">SQUAD MAP // TOC</span> <span class="text-sky-300"> <span id="toc-progress-pct">0%</span> · <span id="toc-remaining-eta">~6 MIN LEFT</span> </span> </div> <nav class="mt-3 space-y-1.5" aria-label="文章目录"> <a href="#01redis哨兵模式" data-toc-slug="01redis哨兵模式" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 01.redis哨兵模式 </a><a href="#11-为什么需要哨兵" data-toc-slug="11-为什么需要哨兵" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 1.1 为什么需要哨兵 </a><a href="#12-架构与角色" data-toc-slug="12-架构与角色" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 1.2 架构与角色 </a><a href="#02主观下线与客观下线" data-toc-slug="02主观下线与客观下线" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 02.主观下线与客观下线 </a><a href="#21-sdown主观下线" data-toc-slug="21-sdown主观下线" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 2.1 SDOWN（主观下线） </a><a href="#22-odown客观下线" data-toc-slug="22-odown客观下线" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 2.2 ODOWN（客观下线） </a><a href="#23-quorum-与多数派" data-toc-slug="23-quorum-与多数派" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 2.3 quorum 与多数派 </a><a href="#03领头哨兵选举与故障转移" data-toc-slug="03领头哨兵选举与故障转移" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 03.领头哨兵选举与故障转移 </a><a href="#31-选举领头哨兵" data-toc-slug="31-选举领头哨兵" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 3.1 选举领头哨兵 </a><a href="#32-选择新的主节点" data-toc-slug="32-选择新的主节点" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 3.2 选择新的主节点 </a><a href="#33-执行切换" data-toc-slug="33-执行切换" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 3.3 执行切换 </a><a href="#04部署配置示例" data-toc-slug="04部署配置示例" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 04.部署配置示例 </a><a href="#41-sentinelconf" data-toc-slug="41-sentinelconf" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 4.1 sentinel.conf </a><a href="#42-启动与检查" data-toc-slug="42-启动与检查" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 4.2 启动与检查 </a><a href="#43-模拟故障转移" data-toc-slug="43-模拟故障转移" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 4.3 模拟故障转移 </a><a href="#05客户端如何发现主节点" data-toc-slug="05客户端如何发现主节点" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 05.客户端如何发现主节点 </a><a href="#06脑裂与数据丢失" data-toc-slug="06脑裂与数据丢失" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 06.脑裂与数据丢失 </a><a href="#61-脑裂是怎么产生的" data-toc-slug="61-脑裂是怎么产生的" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 6.1 脑裂是怎么产生的 </a><a href="#62-缓解办法" data-toc-slug="62-缓解办法" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 6.2 缓解办法 </a><a href="#07哨兵-vs-cluster" data-toc-slug="07哨兵-vs-cluster" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 07.哨兵 vs Cluster </a><a href="#08面试题速答" data-toc-slug="08面试题速答" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 08.面试题速答 </a><a href="#小结" data-toc-slug="小结" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 小结 </a> </nav> </div> <div class="bf-chamfer-sm border border-sky-400/20 bg-[#0b1119]/82 p-5 font-mono-tech text-xs"> <div class="text-[11px] tracking-[0.16em] text-sky-400">BRIEFING ACTIONS</div> <div class="mt-3 flex flex-col gap-2"> <a href="/posts/" class="border border-sky-400/25 bg-slate-950/60 px-3 py-2 text-center text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">
+&larr; 返回战报档案库
+</a> </div> </div> </div> </aside> </div> <astro-island uid="1RkTYi" prefix="r5" component-url="/_astro/DossierEnhancer.WOT-3qKV.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;totalMinutes&quot;:[0,6]}" ssr client="load" opts="{&quot;name&quot;:&quot;DossierEnhancer&quot;,&quot;value&quot;:true}" await-children><div class="fixed right-5 bottom-6 z-30 flex flex-col items-end gap-2.5"><button type="button" class="bf-chamfer-sm flex items-center gap-1.5 border px-3 py-2 font-mono-tech text-[11px] backdrop-blur-md transition border-sky-400/30 bg-[#0b1119]/85 text-slate-300 hover:border-amber-400/60 hover:text-amber-300" title="切换专注阅读模式（弱化背景特效）"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye h-3.5 w-3.5"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="hidden sm:inline">FOCUS</span></button></div><!--astro:end--></astro-island>  </main> <footer class="relative z-10 mt-16 border-t border-sky-400/15 bg-[#06090d]/85 backdrop-blur-md"> <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-6 font-mono-tech text-xs text-slate-400 sm:flex-row sm:items-center"> <div> <span class="text-amber-400">DYL521</span> <span class="mx-2 text-slate-600">//</span> <span>BATTLEFIELD TACTICAL ENGINEERING JOURNAL</span> </div> <div class="flex flex-wrap items-center gap-4"> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <a href="/about/" class="hover:text-amber-400">DOSSIER</a> <a href="/posts/dyl521-resume/" class="hover:text-amber-400">RESUME</a> <a href="/atom.xml" class="hover:text-sky-400">RSS</a> <button type="button" onclick="window.dispatchEvent(new CustomEvent('bf:open-shortcuts'))" class="border border-sky-400/25 bg-slate-900/70 px-1.5 py-0.5 text-[10px] text-sky-300 hover:border-amber-400 hover:text-amber-300" title="快捷键速查 (?)">
+[?] KEYS
+</button> <a href="https://github.com/DYL521" target="_blank" rel="noreferrer" class="hover:text-sky-400">
+GITHUB
+</a> </div> </div> </footer> </body></html> <script type="module" src="/_astro/_...slug_.astro_astro_type_script_index_0_lang.xY3YbTYz.js"></script>

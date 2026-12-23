@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>设计抖音 // DYL521</title><meta name="description" content="01.需求分析 系统设计面试里碰到“设计抖音”这类开放题，第一步不是直接画架构图，而是先和面试官收敛边界——把范围锁定在核心读写链路，再围绕瓶颈做取舍。本文按面试表达顺序，梳理从容量估算假设、上传转码、存储分发到 Feed 流与热点治理的完整设计思路。 1.1 功能需求 上传视频…"><meta name="theme-color" content="#06090d"><link rel="alternate" type="application/atom+xml" title="DYL521" href="/atom.xml"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><link rel="stylesheet" href="/_astro/_slug_.BtTlUqtz.css"></head> <body class="relative min-h-screen bg-[#06090d] text-slate-100 antialiased"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="GcQUD" prefix="r6" component-url="/_astro/TacticalBackdrop.B7geOLtU.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;tactical-backdrop&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalBackdrop&quot;,&quot;value&quot;:true}" data-astro-transition-persist="tactical-backdrop" await-children><div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"><div class="bf-grid-bg absolute inset-0 opacity-60"></div><canvas class="absolute inset-0 h-full w-full"></canvas><div class="bf-scanlines absolute inset-0 opacity-70"></div><div class="absolute inset-0" style="background:radial-gradient(circle at 50% 45%, transparent 48%, rgba(4, 6, 10, 0.72) 100%)"></div></div><!--astro:end--></astro-island> <astro-island uid="22S5kJ" prefix="r7" component-url="/_astro/CommandNav.CUMO6XJq.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;command-nav&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;CommandNav&quot;,&quot;value&quot;:true}" data-astro-transition-persist="command-nav" await-children><header class="sticky top-0 z-40 border-b border-sky-400/20 bg-[#06090d]/85 backdrop-blur-md"><div class="hidden border-b border-sky-400/10 bg-[#080d14]/90 px-4 py-1 text-[10px] tracking-[0.18em] text-slate-400 sm:block"><div class="mx-auto flex max-w-7xl items-center justify-between font-mono-tech"><div class="flex items-center gap-4"><span class="inline-flex items-center gap-1.5 text-emerald-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radio h-3 w-3 animate-pulse"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>UPLINK // ONLINE</span><span>ENGINEERING COMMAND // SHANGHAI</span></div><div class="flex items-center gap-4"><span>COORDS: <!-- -->31.2304° N, 121.4737° E</span><span class="text-amber-400">SCROLL: <!-- -->000<!-- -->%</span></div></div></div><div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3"><a href="/" class="group flex items-center gap-3 text-left"><div class="bf-chamfer-sm flex h-9 w-9 items-center justify-center border border-amber-500/60 bg-amber-500/15 font-display text-sm font-bold tracking-wider text-amber-400 transition group-hover:bg-amber-500 group-hover:text-slate-950">BF</div><div><div class="font-display text-base font-bold tracking-[0.14em] text-slate-100">DYL521<span class="ml-2 text-xs font-medium text-sky-400">// CMD</span></div><div class="font-mono-tech text-[10px] tracking-[0.12em] text-slate-400">TACTICAL ENGINEERING LOG</div></div></a><nav class="hidden items-center gap-1 md:flex" aria-label="主导航"><a href="/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition bg-amber-500/18 text-amber-300 ring-1 ring-amber-400/50"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">01</span><span class="font-display font-semibold tracking-wider">指挥台</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">COMMAND</span></a><a href="/posts/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">02</span><span class="font-display font-semibold tracking-wider">战报库</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">ARCHIVE</span></a><a href="/#loadout" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">03</span><span class="font-display font-semibold tracking-wider">兵种配置</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">LOADOUT</span></a><a href="/about/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">04</span><span class="font-display font-semibold tracking-wider">单兵档案</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">DOSSIER</span></a></nav><div class="flex items-center gap-2"><button type="button" class="bf-chamfer-sm flex items-center gap-2 border border-sky-400/30 bg-sky-400/10 px-3 py-1.5 font-mono-tech text-xs text-sky-200 transition hover:border-amber-400/60 hover:bg-amber-500/15 hover:text-amber-200" title="打开战术终端 (Cmd/Ctrl + K)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3.5 w-3.5"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span class="hidden sm:inline">TERMINAL</span><kbd class="rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] text-slate-400">⌘K</kbd></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-sky-400/30 bg-sky-400/10 text-sky-300" title="切换动态战术背景"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3.5 w-3.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg><span>FX:<!-- -->ON</span></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-slate-700 bg-slate-900/60 text-slate-400 hover:text-slate-200" title="切换战术微音效"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume-x h-3.5 w-3.5"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></svg><span>SFX:<!-- -->OFF</span></button><button type="button" class="inline-flex h-9 w-9 items-center justify-center border border-sky-400/25 bg-slate-900/80 text-slate-200 md:hidden" aria-label="切换导航菜单"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-4 w-4"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div><div class="h-[2px] w-full bg-slate-900"><div class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-amber-500 transition-[width] duration-150" style="width:0%"></div></div></header><!--astro:end--></astro-island> <astro-island uid="Z3y6wg" prefix="r8" component-url="/_astro/TacticalTerminal.x_7-nYbR.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalTerminal&quot;,&quot;value&quot;:true}"></astro-island> <astro-island uid="2aNO1O" prefix="r9" component-url="/_astro/ShortcutCheatsheet.GcYf3YoE.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ShortcutCheatsheet&quot;,&quot;value&quot;:true}"></astro-island> <main class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:py-12">  <div class="mb-5 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-slate-400"> <a href="/" class="hover:text-amber-400">COMMAND</a> <span class="text-slate-600">/</span> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <span class="text-slate-600">/</span> <span class="text-sky-400">OP-025</span> </div>  <header class="bf-chamfer mb-8 overflow-hidden border border-sky-400/25 bg-[#0b121b]/90 backdrop-blur-md">  <div class="p-6 sm:p-8"> <div class="flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px] tracking-[0.16em]"> <div class="flex flex-wrap items-center gap-3"> <span class="border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 text-amber-300"> OP-025 </span> <span class="text-sky-400">SECTOR // 系统设计</span> </div> <span class="text-slate-400"> 2025-07-28 // 8 MIN READ // 2886 WORDS
+</span> </div> <h1 class="mt-4 font-display text-2xl font-bold leading-tight text-white sm:text-4xl"> 设计抖音 </h1> <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base"> 01.需求分析 系统设计面试里碰到“设计抖音”这类开放题，第一步不是直接画架构图，而是先和面试官收敛边界——把范围锁定在核心读写链路，再围绕瓶颈做取舍。本文按面试表达顺序，梳理从容量估算假设、上传转码、存储分发到 Feed 流与热点治理的完整设计思路。 1.1 功能需求 上传视频… </p> <div class="mt-5 flex flex-wrap items-center gap-2"> <span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> 系统设计 </span> <span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#系统设计 </span> </div> </div> </header>  <div class="grid gap-8 lg:grid-cols-12"> <article class="bf-prose-wrap bf-chamfer-tr min-w-0 border border-sky-400/18 bg-[#080d14]/92 p-6 backdrop-blur-md sm:p-9 lg:col-span-8"> <div class="bf-prose"><h2 id="01需求分析">01.需求分析</h2>
+<p>系统设计面试里碰到“设计抖音”这类开放题，第一步不是直接画架构图，而是先和面试官收敛边界——把范围锁定在核心读写链路，再围绕瓶颈做取舍。本文按面试表达顺序，梳理从容量估算假设、上传转码、存储分发到 Feed 流与热点治理的完整设计思路。</p>
+<h3 id="11-功能需求">1.1 功能需求</h3>
+<ul>
+<li><strong>上传视频</strong>：用户拍摄/选择视频，填写描述、话题后发布；</li>
+<li><strong>观看视频</strong>：上下滑动的推荐流（For You），以及关注流、个人主页作品列表；</li>
+<li><strong>互动</strong>：点赞、评论、转发、关注；</li>
+<li><strong>计数展示</strong>：每个视频显示点赞数、评论数、播放数。</li>
+</ul>
+<p>不在本次讨论范围（可以主动说明）：直播、电商、私信、广告系统、内容审核的算法细节。</p>
+<h3 id="12-非功能需求">1.2 非功能需求</h3>
+<ul>
+<li><strong>高可用</strong>：看视频是核心路径，宁可推荐不准也不能刷不出来；</li>
+<li><strong>低延迟</strong>：首帧时间尽量短，滑动下一条要&quot;秒开&quot;；</li>
+<li><strong>读远多于写</strong>：观看量远大于上传量，是典型读多写少系统；</li>
+<li><strong>最终一致即可</strong>：点赞数晚几秒更新可以接受，但不能丢视频。</li>
+</ul>
+<h2 id="02容量估算">02.容量估算</h2>
+<blockquote>
+<p>以下全部数字与推算均为<strong>估算假设</strong>（仅用于推导量级和识别瓶颈，并非抖音真实线上实测数据）。面试时要先声明假设并与面试官对齐口径。</p>
+</blockquote>
+<p>在估算吞吐前先区分两个常用指标：</p>
+<ul>
+<li><strong>QPS（Queries Per Second，每秒查询数）</strong>：衡量系统每秒处理的读/接口请求数，常用来评估观看、刷列表等读路径压力；</li>
+<li><strong>TPS（Transactions Per Second，每秒事务数）</strong>：衡量系统每秒完成的状态变更事务数（通常包含写库或跨服务提交），常用来评估发布、点赞、评论等写路径压力。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>估算假设项</th>
+<th>假设取值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日活用户（DAU）</td>
+<td>5 亿</td>
+</tr>
+<tr>
+<td>人均每天观看视频数</td>
+<td>100 条</td>
+</tr>
+<tr>
+<td>每天上传视频数</td>
+<td>1000 万条</td>
+</tr>
+<tr>
+<td>视频平均时长 / 原始大小</td>
+<td>30 秒 / 约 20 MB</td>
+</tr>
+<tr>
+<td>转码后多清晰度总大小</td>
+<td>约为原始的 1.5 倍，即约 30 MB</td>
+</tr>
+</tbody>
+</table>
+<p>基于上述假设的量级推演：</p>
+<ul>
+<li><strong>观看 QPS（假设推算）</strong>：5 亿 × 100 / 86400 ≈ 58 万/秒，按高峰 2~3 倍算，达到<strong>百万级 QPS</strong>；</li>
+<li><strong>上传 TPS（假设推算）</strong>：1000 万 / 86400 ≈ 116/秒，高峰几百/秒；</li>
+<li><strong>每日新增存储（假设推算）</strong>：1000 万 × (20 MB 原片 + 30 MB 转码) ≈ 500 TB/天，一年约 180 PB 级别；</li>
+<li><strong>出口带宽（假设推算）</strong>：假设平均每次观看实际传输 5 MB（很多视频未看完或选用较低码率），58 万 × 5 MB ≈ 2.9 TB/s ≈ 23 Tbps —— 这个量级**只能靠 CDN（Content Delivery Network，内容分发网络）**在离用户更近的边缘节点就近分发，源站不可能直接扛住全部播放流量。</li>
+</ul>
+<p>推演结论：<strong>视频文件走对象存储（Object Storage，如 S3/OSS 这类按对象 key 扁平存储海量非结构化文件的存储服务）+ CDN，元数据走数据库 + 缓存，推荐和计数是读压力最大的服务</strong>。</p>
+<h2 id="03整体架构">03.整体架构</h2>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+    C[客户端 App] --&gt;|API 请求| GW[API 网关 / 负载均衡]
+    C --&gt;|拉取视频流| CDN[CDN 边缘节点]
+    CDN --&gt;|回源| OSS[(对象存储)]
+
+    GW --&gt; UP[上传服务]
+    GW --&gt; FEED[Feed 服务]
+    GW --&gt; INT[互动服务&lt;br/&gt;点赞/评论/关注]
+    GW --&gt; USER[用户服务]
+
+    UP --&gt;|预签名 URL| C
+    C --&gt;|直传原片| OSS
+    UP --&gt; MQ[[消息队列]]
+    MQ --&gt; TC[转码集群]
+    TC --&gt; OSS
+    TC --&gt; AUDIT[审核服务]
+    AUDIT --&gt; META[(视频元数据库)]
+
+    FEED --&gt; REC[推荐服务]
+    REC --&gt; FS[(特征/用户画像)]
+    FEED --&gt; CACHE[(Redis 缓存)]
+    FEED --&gt; META
+
+    INT --&gt; CACHE
+    INT --&gt; MQ
+    MQ --&gt; CNT[计数聚合服务]
+    CNT --&gt; CDB[(计数存储)]
+    MQ --&gt; LOG[行为日志 / 数仓]
+    LOG --&gt; REC
+</div></code></pre>
+<h2 id="04上传与转码流程">04.上传与转码流程</h2>
+<h3 id="41-上传">4.1 上传</h3>
+<ol>
+<li>客户端调用上传服务申请上传，服务端生成 <code>video_id</code> 和对象存储的<strong>预签名 URL</strong>；</li>
+<li>客户端<strong>直传</strong>对象存储（大文件用分片上传，支持断点续传），视频流量不经过业务服务器；</li>
+<li>上传完成后客户端回调&quot;发布&quot;接口，写入元数据（状态 = <code>UPLOADED</code>），并投递一条转码消息到 MQ。</li>
+</ol>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span>video: {video_id, author_id, desc, status, origin_key, play_urls{}, cover_url, created_at}</span></span>
+<span class="line"><span>status: UPLOADED -> TRANSCODING -> AUDITING -> PUBLISHED / REJECTED</span></span>
+<span class="line"><span></span></span></code></pre>
+<h3 id="42-转码">4.2 转码</h3>
+<ul>
+<li>**转码（Transcoding）**是指把用户上传的原始视频重新编码为多种分辨率（如 360p/540p/720p/1080p）和编码格式（H.264 兼容性好，H.265 同画质更省带宽），同时截取封面，以适配不同网络与终端；</li>
+<li>转码 worker 消费 MQ，用 FFmpeg 之类的工具输出多规格文件，并切分成 <strong>HLS（HTTP Live Streaming）</strong> 或 <strong>DASH（Dynamic Adaptive Streaming over HTTP）</strong> 分片——两者都是主流自适应码率流媒体协议，把视频切成几秒一段的小文件配索引清单，播放器可根据网络波动实时切换清晰度，实现边下边播；</li>
+<li>转码属于 CPU/GPU 密集型、可水平扩展的离线任务，借助<strong>消息队列削峰</strong>（把瞬时突发的发布任务先写入 MQ 缓冲，下游 worker 按自身算力匀速消费，防止高峰压垮转码集群），配合失败重试与<strong>幂等</strong>控制（按 <code>video_id + 规格</code> 判断是否已完成）；</li>
+<li>转码后进入审核（机审 + 人审），通过后状态改为 <code>PUBLISHED</code> 并推送到推荐候选池。</li>
+</ul>
+<p><strong>面试要点</strong>：为什么用异步？—— 转码耗时远超 HTTP 请求可接受的时间，同步做会占满连接；异步 + 状态机让用户先看到&quot;发布中&quot;。</p>
+<h2 id="05存储与-cdn">05.存储与 CDN</h2>
+<table>
+<thead>
+<tr>
+<th>数据</th>
+<th>存储选型</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>视频文件、封面</td>
+<td>对象存储（S3/OSS 类）</td>
+<td>海量、便宜、高可靠，天然适配 CDN 回源</td>
+</tr>
+<tr>
+<td>视频元数据</td>
+<td>MySQL 分库分表 或 分布式 KV</td>
+<td>按 <code>video_id</code> 分片，读多写少</td>
+</tr>
+<tr>
+<td>用户关系（关注）</td>
+<td>分库分表 / 图存储 + 缓存</td>
+<td>需要查&quot;我关注的人&quot;和&quot;关注我的人&quot;两个方向</td>
+</tr>
+<tr>
+<td>评论</td>
+<td>MySQL 分库分表 / MongoDB / HBase</td>
+<td>按 <code>video_id</code> 聚合查询</td>
+</tr>
+<tr>
+<td>计数</td>
+<td>Redis + 持久化 KV</td>
+<td>高频读写</td>
+</tr>
+<tr>
+<td>行为日志</td>
+<td>Kafka → 数仓</td>
+<td>给推荐模型训练用</td>
+</tr>
+</tbody>
+</table>
+<p>CDN 优化点：</p>
+<ul>
+<li><strong>冷热分层</strong>：新发布和热门视频在 CDN 边缘命中率高；长尾冷视频回源，对象存储可以按访问频率转低频存储降成本；</li>
+<li><strong>预热</strong>：推荐系统决定要大规模分发某条视频时，可以提前推送到边缘节点；</li>
+<li><strong>客户端预加载</strong>：当前视频播放时，预先下载下一两条视频的首个分片，这是&quot;秒开&quot;的关键；</li>
+<li><strong>防盗链</strong>：播放 URL 带签名和过期时间。</li>
+</ul>
+<h2 id="06feed-流与推荐">06.Feed 流与推荐</h2>
+<p><strong>Feed 流</strong>即持续下发给用户的内容信息流，短视频场景主要有“推荐流”和“关注流”两条路径。</p>
+<h3 id="61-推荐流for-you">6.1 推荐流（For You）</h3>
+<p>推荐流不是&quot;拉关注的人的视频&quot;，而是从全量视频池中挑选，典型的多阶段漏斗：</p>
+<ol>
+<li><strong>召回</strong>：从多路（协同过滤、向量相似、热门、同城、关注作者等）召回几千条候选；</li>
+<li><strong>粗排</strong>：轻量模型过滤到几百条；</li>
+<li><strong>精排</strong>：复杂模型预估点击、完播、点赞等目标，加权打分；</li>
+<li><strong>重排</strong>：打散同作者/同类型、插入新视频冷启动流量、去重（已看过的过滤，常用布隆过滤器）。</li>
+</ol>
+<p>Feed 服务每次返回一页（比如 10 条）视频 ID，再批量查元数据缓存组装成响应。用户的观看、完播、滑走等行为实时回流到日志，用于更新特征和模型。</p>
+<h3 id="62-关注流推模式-vs-拉模式">6.2 关注流：推模式 vs 拉模式</h3>
+<ul>
+<li><strong>推模式（Fan-out on Write，写扩散）</strong>：作者发布视频时，后台异步把 <code>video_id</code> 写入每个粉丝的收件箱（Inbox）。粉丝刷新时直接读自己的收件箱，读延迟低；但遇到拥有百万甚至千万粉丝的<strong>热点大 V</strong>时，一次发布会触发千万级写入，造成严重的写放大和队列积压；</li>
+<li><strong>拉模式（Fan-out on Read，读扩散）</strong>：发布时只写作者自己的发件箱（Outbox），粉丝刷新时再去拉取并归并所有关注作者的最新作品。写路径极简，但当用户关注人数很多时，读请求需要聚合大量数据，延迟偏高；</li>
+<li><strong>推拉结合</strong>：普通作者走推模式，粉丝数超过阈值的热点大 V 走拉模式（刷新时把个人收件箱与所关注大 V 的发件箱合并排序）；或者只给近期活跃粉丝推送。这是系统设计面试的高频考点。</li>
+</ul>
+<h3 id="63-降级">6.3 降级</h3>
+<p>推荐服务超时时返回<strong>兜底池</strong>（预先计算好的热门视频列表，存在缓存里），保证页面不空白。</p>
+<h2 id="07点赞评论与计数">07.点赞、评论与计数</h2>
+<h3 id="71-点赞">7.1 点赞</h3>
+<ul>
+<li>关系数据：<code>like(user_id, video_id, created_at)</code>，唯一索引保证幂等，按 <code>user_id</code> 分片可以快速查&quot;我点赞过的&quot;，判断&quot;是否已赞&quot;可以用 Redis Set/Bitmap 或缓存；</li>
+<li>计数：点赞数 <strong>不要</strong> 每次 <code>UPDATE video SET like_cnt = like_cnt + 1</code>，热门视频会产生严重的行锁竞争。</li>
+</ul>
+<h3 id="72-计数方案">7.2 计数方案</h3>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span>点赞请求 -> 写点赞关系 -> 发 MQ 事件</span></span>
+<span class="line"><span>                          -> 计数服务消费，内存中按 video_id 合并一段时间（如 1 秒）</span></span>
+<span class="line"><span>                          -> 批量 INCRBY 到 Redis，并异步落库</span></span>
+<span class="line"><span></span></span></code></pre>
+<ul>
+<li>展示时读 Redis，Redis 缺失再从持久化存储加载；</li>
+<li>计数允许短暂不准，但关系数据（是否点赞过）要准确；</li>
+<li>定期用关系表全量对账修正计数。</li>
+</ul>
+<h3 id="73-评论">7.3 评论</h3>
+<ul>
+<li>按 <code>video_id</code> 分片存储，一级评论按时间或热度分页，楼中楼回复折叠，展开时再加载；</li>
+<li>分页用游标（上一页最后一条的 <code>(score, comment_id)</code>），避免深分页 <code>OFFSET</code>；</li>
+<li>发评论前过敏感词/风控，异步审核。</li>
+</ul>
+<h2 id="08热点问题">08.热点问题</h2>
+<p>抖音天然存在&quot;一条视频突然爆火&quot;的场景：</p>
+<table>
+<thead>
+<tr>
+<th>热点</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>热门视频元数据读</td>
+<td>多级缓存：本地缓存（几秒 TTL）+ Redis；Redis 热 key 可复制多份 <code>key#1..N</code> 随机读</td>
+</tr>
+<tr>
+<td>热门视频计数写</td>
+<td>计数服务内存聚合后批量写；或把计数拆成多个分片 key，读时求和</td>
+</tr>
+<tr>
+<td>热门视频评论</td>
+<td>首页评论结果缓存；写入走 MQ 削峰</td>
+</tr>
+<tr>
+<td>视频文件带宽</td>
+<td>CDN 预热、多 CDN 厂商调度</td>
+</tr>
+<tr>
+<td>缓存击穿</td>
+<td>热 key 不过期 + 后台刷新，或单飞（singleflight）回源</td>
+</tr>
+</tbody>
+</table>
+<h2 id="09一致性取舍">09.一致性取舍</h2>
+<ul>
+<li><strong>视频发布</strong>：必须可靠，用&quot;状态机 + MQ 至少一次投递 + 幂等消费&quot;保证不丢；</li>
+<li><strong>计数</strong>：最终一致，允许秒级延迟和短暂误差，靠对账兜底；</li>
+<li><strong>点赞关系</strong>：用户自己的点赞状态要&quot;读己之写&quot;——写成功后客户端本地先展示，服务端读主库或带版本号缓存；</li>
+<li><strong>关注流</strong>：推模式下粉丝收件箱延迟几秒可以接受；</li>
+<li><strong>删除/下架</strong>：需要尽快生效，除了改数据库还要主动刷新 CDN 和缓存。</li>
+</ul>
+<p>整体按 CAP 的思路：核心浏览链路偏向 <strong>AP</strong>（可用性优先），涉及资金、账号安全的部分才要求强一致。</p>
+<h2 id="10面试追问">10.面试追问</h2>
+<ul>
+<li><strong>怎么做到滑动秒开？</strong> CDN 就近 + 预加载下一条首分片 + 自适应码率 + 首帧优先下发。</li>
+<li><strong>如何避免重复推荐？</strong> 用户维度的已看集合（布隆过滤器或分段 Bitmap），在重排阶段过滤。</li>
+<li><strong>上传一半断网？</strong> 分片上传 + 断点续传，服务端记录已完成分片。</li>
+<li><strong>大 V 发视频怎么通知粉丝？</strong> 推拉结合，大 V 走拉模式。</li>
+<li><strong>计数服务挂了？</strong> MQ 中消息还在，恢复后继续消费；Redis 丢数据可从持久化存储和关系表重建。</li>
+</ul>
+<h2 id="小结">小结</h2>
+<ul>
+<li>先界定范围，再用<strong>标明假设的估算</strong>得出关键结论：视频走对象存储 + CDN、读多写少、百万级 QPS；</li>
+<li>上传用预签名直传，转码用 MQ 异步 + 状态机 + 幂等；</li>
+<li>推荐流是召回 → 排序 → 重排的漏斗，关注流考察推拉结合；</li>
+<li>计数、热点靠异步聚合、多级缓存、key 拆分解决；</li>
+<li>一致性按业务分级：发布不丢、计数最终一致、个人状态读己之写。</li>
+</ul>
+</div> <nav class="mt-12 grid gap-4 border-t border-sky-400/20 pt-6 sm:grid-cols-2" aria-label="相邻战报"> <a href="/posts/07.面试题/python面试题/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-amber-400">&larr; PREV // OP-024</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> Python 面试题 </div> </a> <a href="/pages/829as/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 text-right transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-sky-400">NEXT // OP-026 &rarr;</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> 单细胞测序 </div> </a> </nav> </article> <aside class="lg:col-span-4"> <div class="sticky top-24 space-y-5"> <div class="bf-chamfer-sm max-h-[70vh] overflow-y-auto border border-sky-400/22 bg-[#0b1119]/88 p-5 backdrop-blur-md"> <div class="flex items-center justify-between border-b border-sky-400/15 pb-2.5 font-mono-tech text-[11px] tracking-[0.16em]"> <span class="text-amber-400">SQUAD MAP // TOC</span> <span class="text-sky-300"> <span id="toc-progress-pct">0%</span> · <span id="toc-remaining-eta">~8 MIN LEFT</span> </span> </div> <nav class="mt-3 space-y-1.5" aria-label="文章目录"> <a href="#01需求分析" data-toc-slug="01需求分析" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 01.需求分析 </a><a href="#11-功能需求" data-toc-slug="11-功能需求" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 1.1 功能需求 </a><a href="#12-非功能需求" data-toc-slug="12-非功能需求" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 1.2 非功能需求 </a><a href="#02容量估算" data-toc-slug="02容量估算" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 02.容量估算 </a><a href="#03整体架构" data-toc-slug="03整体架构" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 03.整体架构 </a><a href="#04上传与转码流程" data-toc-slug="04上传与转码流程" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 04.上传与转码流程 </a><a href="#41-上传" data-toc-slug="41-上传" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 4.1 上传 </a><a href="#42-转码" data-toc-slug="42-转码" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 4.2 转码 </a><a href="#05存储与-cdn" data-toc-slug="05存储与-cdn" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 05.存储与 CDN </a><a href="#06feed-流与推荐" data-toc-slug="06feed-流与推荐" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 06.Feed 流与推荐 </a><a href="#61-推荐流for-you" data-toc-slug="61-推荐流for-you" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 6.1 推荐流（For You） </a><a href="#62-关注流推模式-vs-拉模式" data-toc-slug="62-关注流推模式-vs-拉模式" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 6.2 关注流：推模式 vs 拉模式 </a><a href="#63-降级" data-toc-slug="63-降级" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 6.3 降级 </a><a href="#07点赞评论与计数" data-toc-slug="07点赞评论与计数" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 07.点赞、评论与计数 </a><a href="#71-点赞" data-toc-slug="71-点赞" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 7.1 点赞 </a><a href="#72-计数方案" data-toc-slug="72-计数方案" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 7.2 计数方案 </a><a href="#73-评论" data-toc-slug="73-评论" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 7.3 评论 </a><a href="#08热点问题" data-toc-slug="08热点问题" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 08.热点问题 </a><a href="#09一致性取舍" data-toc-slug="09一致性取舍" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 09.一致性取舍 </a><a href="#10面试追问" data-toc-slug="10面试追问" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 10.面试追问 </a><a href="#小结" data-toc-slug="小结" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 小结 </a> </nav> </div> <div class="bf-chamfer-sm border border-sky-400/20 bg-[#0b1119]/82 p-5 font-mono-tech text-xs"> <div class="text-[11px] tracking-[0.16em] text-sky-400">BRIEFING ACTIONS</div> <div class="mt-3 flex flex-col gap-2"> <a href="/posts/" class="border border-sky-400/25 bg-slate-950/60 px-3 py-2 text-center text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">
+&larr; 返回战报档案库
+</a> </div> </div> </div> </aside> </div> <astro-island uid="1RkUuN" prefix="r5" component-url="/_astro/DossierEnhancer.WOT-3qKV.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;totalMinutes&quot;:[0,8]}" ssr client="load" opts="{&quot;name&quot;:&quot;DossierEnhancer&quot;,&quot;value&quot;:true}" await-children><div class="fixed right-5 bottom-6 z-30 flex flex-col items-end gap-2.5"><button type="button" class="bf-chamfer-sm flex items-center gap-1.5 border px-3 py-2 font-mono-tech text-[11px] backdrop-blur-md transition border-sky-400/30 bg-[#0b1119]/85 text-slate-300 hover:border-amber-400/60 hover:text-amber-300" title="切换专注阅读模式（弱化背景特效）"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye h-3.5 w-3.5"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="hidden sm:inline">FOCUS</span></button></div><!--astro:end--></astro-island>  </main> <footer class="relative z-10 mt-16 border-t border-sky-400/15 bg-[#06090d]/85 backdrop-blur-md"> <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-6 font-mono-tech text-xs text-slate-400 sm:flex-row sm:items-center"> <div> <span class="text-amber-400">DYL521</span> <span class="mx-2 text-slate-600">//</span> <span>BATTLEFIELD TACTICAL ENGINEERING JOURNAL</span> </div> <div class="flex flex-wrap items-center gap-4"> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <a href="/about/" class="hover:text-amber-400">DOSSIER</a> <a href="/posts/dyl521-resume/" class="hover:text-amber-400">RESUME</a> <a href="/atom.xml" class="hover:text-sky-400">RSS</a> <button type="button" onclick="window.dispatchEvent(new CustomEvent('bf:open-shortcuts'))" class="border border-sky-400/25 bg-slate-900/70 px-1.5 py-0.5 text-[10px] text-sky-300 hover:border-amber-400 hover:text-amber-300" title="快捷键速查 (?)">
+[?] KEYS
+</button> <a href="https://github.com/DYL521" target="_blank" rel="noreferrer" class="hover:text-sky-400">
+GITHUB
+</a> </div> </div> </footer> </body></html> <script type="module" src="/_astro/_...slug_.astro_astro_type_script_index_0_lang.xY3YbTYz.js"></script>

@@ -1,0 +1,523 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Jira 五角色泳道与 12 态研发闭环工作流设计 // DYL521</title><meta name="description" content="按五角色泳道和 12 个状态拆解 Jira 研发闭环工作流，讲清评审分水岭、定版封账线、22 个流转动作及 Condition/Validator/Post Function 门禁配置。"><meta name="theme-color" content="#06090d"><link rel="alternate" type="application/atom+xml" title="DYL521" href="/atom.xml"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><link rel="stylesheet" href="/_astro/_slug_.BtTlUqtz.css"></head> <body class="relative min-h-screen bg-[#06090d] text-slate-100 antialiased"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="GcQUD" prefix="r6" component-url="/_astro/TacticalBackdrop.B7geOLtU.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;tactical-backdrop&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalBackdrop&quot;,&quot;value&quot;:true}" data-astro-transition-persist="tactical-backdrop" await-children><div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"><div class="bf-grid-bg absolute inset-0 opacity-60"></div><canvas class="absolute inset-0 h-full w-full"></canvas><div class="bf-scanlines absolute inset-0 opacity-70"></div><div class="absolute inset-0" style="background:radial-gradient(circle at 50% 45%, transparent 48%, rgba(4, 6, 10, 0.72) 100%)"></div></div><!--astro:end--></astro-island> <astro-island uid="22S5kJ" prefix="r7" component-url="/_astro/CommandNav.CUMO6XJq.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;command-nav&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;CommandNav&quot;,&quot;value&quot;:true}" data-astro-transition-persist="command-nav" await-children><header class="sticky top-0 z-40 border-b border-sky-400/20 bg-[#06090d]/85 backdrop-blur-md"><div class="hidden border-b border-sky-400/10 bg-[#080d14]/90 px-4 py-1 text-[10px] tracking-[0.18em] text-slate-400 sm:block"><div class="mx-auto flex max-w-7xl items-center justify-between font-mono-tech"><div class="flex items-center gap-4"><span class="inline-flex items-center gap-1.5 text-emerald-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radio h-3 w-3 animate-pulse"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>UPLINK // ONLINE</span><span>ENGINEERING COMMAND // SHANGHAI</span></div><div class="flex items-center gap-4"><span>COORDS: <!-- -->31.2304° N, 121.4737° E</span><span class="text-amber-400">SCROLL: <!-- -->000<!-- -->%</span></div></div></div><div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3"><a href="/" class="group flex items-center gap-3 text-left"><div class="bf-chamfer-sm flex h-9 w-9 items-center justify-center border border-amber-500/60 bg-amber-500/15 font-display text-sm font-bold tracking-wider text-amber-400 transition group-hover:bg-amber-500 group-hover:text-slate-950">BF</div><div><div class="font-display text-base font-bold tracking-[0.14em] text-slate-100">DYL521<span class="ml-2 text-xs font-medium text-sky-400">// CMD</span></div><div class="font-mono-tech text-[10px] tracking-[0.12em] text-slate-400">TACTICAL ENGINEERING LOG</div></div></a><nav class="hidden items-center gap-1 md:flex" aria-label="主导航"><a href="/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition bg-amber-500/18 text-amber-300 ring-1 ring-amber-400/50"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">01</span><span class="font-display font-semibold tracking-wider">指挥台</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">COMMAND</span></a><a href="/posts/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">02</span><span class="font-display font-semibold tracking-wider">战报库</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">ARCHIVE</span></a><a href="/#loadout" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">03</span><span class="font-display font-semibold tracking-wider">兵种配置</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">LOADOUT</span></a><a href="/about/" class="bf-chamfer-sm relative px-3.5 py-2 text-xs transition text-slate-300 hover:bg-sky-400/10 hover:text-sky-200"><span class="font-mono-tech mr-1.5 text-[10px] text-sky-400/80">04</span><span class="font-display font-semibold tracking-wider">单兵档案</span><span class="ml-1.5 hidden font-mono-tech text-[10px] text-slate-500 lg:inline">DOSSIER</span></a></nav><div class="flex items-center gap-2"><button type="button" class="bf-chamfer-sm flex items-center gap-2 border border-sky-400/30 bg-sky-400/10 px-3 py-1.5 font-mono-tech text-xs text-sky-200 transition hover:border-amber-400/60 hover:bg-amber-500/15 hover:text-amber-200" title="打开战术终端 (Cmd/Ctrl + K)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3.5 w-3.5"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span class="hidden sm:inline">TERMINAL</span><kbd class="rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] text-slate-400">⌘K</kbd></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-sky-400/30 bg-sky-400/10 text-sky-300" title="切换动态战术背景"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3.5 w-3.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg><span>FX:<!-- -->ON</span></button><button type="button" class="hidden items-center gap-1.5 rounded border px-2.5 py-1.5 font-mono-tech text-[11px] transition sm:inline-flex border-slate-700 bg-slate-900/60 text-slate-400 hover:text-slate-200" title="切换战术微音效"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume-x h-3.5 w-3.5"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></svg><span>SFX:<!-- -->OFF</span></button><button type="button" class="inline-flex h-9 w-9 items-center justify-center border border-sky-400/25 bg-slate-900/80 text-slate-200 md:hidden" aria-label="切换导航菜单"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-4 w-4"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div><div class="h-[2px] w-full bg-slate-900"><div class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-amber-500 transition-[width] duration-150" style="width:0%"></div></div></header><!--astro:end--></astro-island> <astro-island uid="Z3y6wg" prefix="r8" component-url="/_astro/TacticalTerminal.x_7-nYbR.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;TacticalTerminal&quot;,&quot;value&quot;:true}"></astro-island> <astro-island uid="2aNO1O" prefix="r9" component-url="/_astro/ShortcutCheatsheet.GcYf3YoE.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ShortcutCheatsheet&quot;,&quot;value&quot;:true}"></astro-island> <main class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:py-12">  <div class="mb-5 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-slate-400"> <a href="/" class="hover:text-amber-400">COMMAND</a> <span class="text-slate-600">/</span> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <span class="text-slate-600">/</span> <span class="text-sky-400">OP-013</span> </div>  <header class="bf-chamfer mb-8 overflow-hidden border border-sky-400/25 bg-[#0b121b]/90 backdrop-blur-md">  <div class="p-6 sm:p-8"> <div class="flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px] tracking-[0.16em]"> <div class="flex flex-wrap items-center gap-3"> <span class="border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 text-amber-300"> OP-013 </span> <span class="text-sky-400">SECTOR // 项目管理</span> </div> <span class="text-slate-400"> 2026-12-03 // 15 MIN READ // 5678 WORDS
+</span> </div> <h1 class="mt-4 font-display text-2xl font-bold leading-tight text-white sm:text-4xl"> Jira 五角色泳道与 12 态研发闭环工作流设计 </h1> <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base"> 按五角色泳道和 12 个状态拆解 Jira 研发闭环工作流，讲清评审分水岭、定版封账线、22 个流转动作及 Condition/Validator/Post Function 门禁配置。 </p> <div class="mt-5 flex flex-wrap items-center gap-2"> <span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> 项目管理 </span><span class="border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono-tech text-[11px] text-sky-300"> Jira研发闭环 </span> <span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#项目管理 </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#Jira </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#工作流 </span><span class="border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono-tech text-[11px] text-slate-300">
+#研发效能 </span> </div> </div> </header>  <div class="grid gap-8 lg:grid-cols-12"> <article class="bf-prose-wrap bf-chamfer-tr min-w-0 border border-sky-400/18 bg-[#080d14]/92 p-6 backdrop-blur-md sm:p-9 lg:col-span-8"> <div class="bf-prose">
+<nav aria-label="研发闭环系列"><a href="../01.Jira核心对象模型与父子工时账本设计/">1 怎么拆单</a> · <strong aria-current="page">2 谁来推进</strong> · <a href="../03.Jira工时汇总算法、财务科目隔离与防篡改审计体系/">3 怎样对账</a> · <a href="../04.Git与Jira单Key强关联：多仓库发版与代码冻结门禁实践/">4 怎样发版</a> · <a href="../05.Jira跨项目研发闭环实战沙盘：拆版、重开、安全门禁与全角色演练/">5 一起演练</a></nav>
+
+<div class="doc-hero">
+  <div class="doc-hero-title">开发说做完了，为什么还不能发？</div>
+  <p class="doc-hero-lead">酒店管理系统的需求单 <code>HMS-101</code> 已经合并代码，测试还在等最后一条回归结果。此时把需求改成“完成”，运维会以为可以发版；继续留在“开发中”，测试又不知道该接手了。工作流状态的用处就在这里：让下一位接手的人看一眼就知道轮到自己做什么。</p>
+</div>
+
+<h2 id="1-工作流设计目标两条核心分界线">先找两次交接</h2>
+
+<p>在 Jira 里，<strong>工作流（Workflow）</strong>定义一张工单可以停在哪些节点、沿什么路径往下走；工单当前停在哪个节点叫<strong>状态（Status）</strong>，同一时间只能处于一个状态；把工单从一个状态推到另一个状态的按钮与连线叫<strong>流转动作（Transition，下文按图中编号简称 <code>A1</code>~<code>A22</code>）</strong>。工作流绑在问题类型上，和敏捷看板的列映射不是一回事。</p>
+
+<p>下文用酒店项目的<strong>用户故事（Story，本文也称“父单”）</strong>作为示例：一条 Story 承载一个可验收的业务需求，拆分后的开发、测试、安全或专项运维执行任务则挂在它名下的<strong>子任务（Sub-task，本文也称“子工单”）</strong>上。图里的泳道按职责分列，测试和安全画在同一列，所以图上是五列；到第五篇实战演练时会拆成六个独立角色。这套 12 态流程是团队基于核算与发版风控的约定，不是 Jira 默认模板。第一次读，先盯住图里两条横向虚线：</p>
+
+<div class="callout warn">
+  <p><strong>分界线 1 · 评审分水岭（状态 6 → 7）</strong>：评审完成之前（状态 1~6），前置调研、评估与公共评审的<strong>工时记录（Worklog，按人按天登记的实际耗时明细，区别于排期用的预估工时）</strong>记在 <strong>Story（父单）</strong>；进入 <code>7.待开发</code> 之后，团队约定开发、测试、安全与专项运维工时只记在各自的 <strong>Sub-task（子工单）</strong>，父单关闭研发直录入口。如果放宽这条约定，开发和测试把工时混记在父单上，后续按角色或子任务核对实际投入时就得人工逐条拆账。</p>
+  <p><strong>分界线 2 · 定版封账线（状态 9 → 10）</strong>：进入 <code>10.待发版评审</code> 后，Story 与名下全部 Sub-task 同步限制新增、编辑和删除 Worklog，并停止拆分延期 Story；进入 <code>11.待发版</code> 后再由代码仓库端开启 Git 推送冻结。前者是成本口径锁定约定（若推迟到上线后再封，评审通过的人天口径会与财务入账口径出现偏差），后者是发版防误改机制，两者分别配置、独立验证。</p>
+</div>
+
+<h2 id="2-五角色泳道--12-态工作流全景">沿着泳道读一次正常发版</h2>
+
+<h3 id="21-全链路状态机与-22-个流转-action">十二个状态之间怎样流转</h3>
+
+<p>状态框落在哪一列泳道，就由对应角色负责点击该状态的流转动作；实线表示正向推进，虚线表示旁路或退回，<code>⚡</code> 表示该动作配置了前置校验门禁：</p>
+
+<div class="doc-diagram">
+  <div class="doc-diagram-bar">
+    <span>图 2-1　五角色泳道 × 12 态工作流 × 22 个流转动作全景图</span>
+  </div>
+  <div class="doc-diagram-scroll">
+    <svg role="img" viewBox="0 0 1200 1270" xmlns="http://www.w3.org/2000/svg" aria-label="五角色泳道与12态目标工作流合一图">
+      <defs>
+        <marker id="wB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+        <marker id="wG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+        <marker id="wT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/></marker>
+        <marker id="wA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+        <marker id="wP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+        <marker id="wR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+        <filter id="wsh" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#091e42" flood-opacity="0.18"/></filter>
+      </defs>
+      <rect width="1200" height="1270" fill="#ffffff"/>
+
+      <rect x="10" y="10" width="76" height="48" rx="8" fill="#334155"/>
+      <text x="48" y="39" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">阶段</text>
+
+      <rect x="94" y="64" width="212" height="1126" rx="8" fill="#f8fbff" stroke="#dbeafe" stroke-width="1.2"/>
+      <rect x="94" y="10" width="212" height="48" rx="8" fill="#1d4ed8"/>
+      <text x="200" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">产品组</text>
+      <text x="200" y="49" text-anchor="middle" fill="#dbeafe" font-size="10.5">调研/评估/立项 · ⏱填父单</text>
+
+      <rect x="314" y="64" width="212" height="1126" rx="8" fill="#fffdf5" stroke="#fde68a" stroke-width="1.2"/>
+      <rect x="314" y="10" width="212" height="48" rx="8" fill="#d97706"/>
+      <text x="420" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">管理组（经理）</text>
+      <text x="420" y="49" text-anchor="middle" fill="#fef3c7" font-size="10.5">调研批 · 发版评审 · 重开</text>
+
+      <rect x="534" y="64" width="212" height="1126" rx="8" fill="#f6fef9" stroke="#bbf7d0" stroke-width="1.2"/>
+      <rect x="534" y="10" width="212" height="48" rx="8" fill="#15803d"/>
+      <text x="640" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">开发组</text>
+      <text x="640" y="49" text-anchor="middle" fill="#dcfce7" font-size="10.5">评审拆单 · ⏱填开发子工单</text>
+
+      <rect x="754" y="64" width="212" height="1126" rx="8" fill="#f4fefe" stroke="#99f6e4" stroke-width="1.2"/>
+      <rect x="754" y="10" width="212" height="48" rx="8" fill="#0f766e"/>
+      <text x="860" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">测试 / 安全组</text>
+      <text x="860" y="49" text-anchor="middle" fill="#ccfbf1" font-size="10.5">回归验收 · ⏱填测/安子工单</text>
+
+      <rect x="974" y="64" width="212" height="1126" rx="8" fill="#faf7ff" stroke="#ddd6fe" stroke-width="1.2"/>
+      <rect x="974" y="10" width="212" height="48" rx="8" fill="#6d28d9"/>
+      <text x="1080" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">运维组</text>
+      <text x="1080" y="49" text-anchor="middle" fill="#ede9fe" font-size="10.5">冻码发版 · 运维子单/发布单</text>
+
+      <rect x="10" y="72" width="76" height="256" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="48" y="192" text-anchor="middle" fill="#92400e" font-size="12" font-weight="700">① 立项</text>
+      <text x="48" y="210" text-anchor="middle" fill="#92400e" font-size="12" font-weight="700">与调研</text>
+
+      <rect x="10" y="338" width="76" height="262" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+      <text x="48" y="456" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">② 评估</text>
+      <text x="48" y="474" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">立项审批</text>
+      <text x="48" y="492" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">并行评审</text>
+
+      <rect x="10" y="634" width="76" height="172" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+      <text x="48" y="714" text-anchor="middle" fill="#14532d" font-size="12" font-weight="700">③ 研发</text>
+      <text x="48" y="732" text-anchor="middle" fill="#14532d" font-size="12" font-weight="700">执行</text>
+
+      <rect x="10" y="816" width="76" height="84" rx="6" fill="#ccfbf1" stroke="#14b8a6"/>
+      <text x="48" y="855" text-anchor="middle" fill="#115e59" font-size="12" font-weight="700">④ 测试</text>
+      <text x="48" y="873" text-anchor="middle" fill="#115e59" font-size="12" font-weight="700">与安全</text>
+
+      <rect x="10" y="936" width="76" height="76" rx="6" fill="#fee2e2" stroke="#ef4444"/>
+      <text x="48" y="971" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="700">⑤ 发版</text>
+      <text x="48" y="989" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="700">评审</text>
+
+      <rect x="10" y="1022" width="76" height="76" rx="6" fill="#ede9fe" stroke="#8b5cf6"/>
+      <text x="48" y="1057" text-anchor="middle" fill="#4c1d95" font-size="12" font-weight="700">⑥ 生产</text>
+      <text x="48" y="1075" text-anchor="middle" fill="#4c1d95" font-size="12" font-weight="700">发版</text>
+
+      <rect x="10" y="1108" width="76" height="76" rx="6" fill="#e2e8f0" stroke="#64748b"/>
+      <text x="48" y="1143" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">⑦ 结项</text>
+      <text x="48" y="1161" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">重开</text>
+
+      <line x1="94" y1="617" x2="1186" y2="617" stroke="#d97706" stroke-width="2" stroke-dasharray="7,5"/>
+      <rect x="736" y="606" width="440" height="22" rx="11" fill="#fef3c7" stroke="#d97706"/>
+      <text x="956" y="621" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">⚡ 评审分水岭：以下开发/测试/安全/专项运维工时 100% 记各自子工单，父单禁直录</text>
+
+      <line x1="94" y1="918" x2="1186" y2="918" stroke="#dc2626" stroke-width="2" stroke-dasharray="7,5"/>
+      <rect x="748" y="907" width="428" height="22" rx="11" fill="#fee2e2" stroke="#dc2626"/>
+      <text x="962" y="922" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">🔒 定版封账线：以下 Story + 全部 Sub-task 同步禁增改删 Worklog，禁拆分新 Story</text>
+
+      <path d="M 290 100 L 420 100 L 420 165" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#wA)"/>
+      <text x="356" y="93" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400e" stroke="#fff" stroke-width="3" paint-order="stroke">[A1] 无立项: 发起调研审批</text>
+
+      <path d="M 110 110 L 100 110 L 100 378 L 110 378" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#wB)"/>
+      <text x="105" y="244" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1d4ed8" transform="rotate(-90 105 244)" stroke="#fff" stroke-width="3" paint-order="stroke">[A2] 有立项直入评估</text>
+
+      <path d="M 330 198 L 200 198 L 200 255" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#wA)"/>
+      <text x="266" y="191" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400e" stroke="#fff" stroke-width="3" paint-order="stroke">[A3] 审批通过(&gt;50字) ⚡</text>
+
+      <path d="M 510 198 L 522 198 L 522 1128 L 512 1128" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#wR)"/>
+      <text x="518" y="340" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c" transform="rotate(-90 518 340)" stroke="#fff" stroke-width="3" paint-order="stroke">[A4] 不通过/终止→关闭</text>
+
+      <path d="M 200 319 L 200 345" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#wB)"/>
+      <text x="208" y="336" font-size="10.5" font-weight="700" fill="#1e3a8a">[A5] 调研完成</text>
+
+      <path d="M 290 364 L 302 364 L 302 126 L 292 126" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#wA)"/>
+      <text x="302" y="250" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" transform="rotate(-90 302 250)" stroke="#fff" stroke-width="3" paint-order="stroke">[A7] 评估退回</text>
+
+      <path d="M 200 409 L 200 435" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#wB)"/>
+      <text x="208" y="426" font-size="10.5" font-weight="700" fill="#1e3a8a">[A6] 评估完成(提审批)</text>
+
+      <path d="M 290 468 L 640 468 L 640 525" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#wB)"/>
+      <text x="465" y="461" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a" stroke="#fff" stroke-width="3" paint-order="stroke">[A8] 审批办结 → 进入三审并行</text>
+
+      <path d="M 550 558 L 430 558 L 430 378 L 292 378" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#wA)"/>
+      <text x="430" y="422" text-anchor="middle" font-size="10.2" font-weight="700" fill="#475569" stroke="#fff" stroke-width="3" paint-order="stroke">[A10] 评审不通过</text>
+
+      <path d="M 640 589 L 640 640" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#wG)"/>
+      <text x="648" y="610" font-size="10.6" font-weight="700" fill="#14532d" stroke="#fff" stroke-width="3" paint-order="stroke">[A9] 评审完成(拆子工单)⚡</text>
+
+      <path d="M 640 704 L 640 730" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#wG)"/>
+      <text x="648" y="721" font-size="10.4" font-weight="700" fill="#14532d" stroke="#fff" stroke-width="3" paint-order="stroke">[A11] 开发完成⚡(全开发子单关&amp;工时&gt;0)</text>
+
+      <path d="M 730 763 L 860 763 L 860 820" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#wT)"/>
+      <text x="802" y="756" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f766e" stroke="#fff" stroke-width="3" paint-order="stroke">[A12] 代码评审完成</text>
+
+      <path d="M 770 842 L 754 842 L 754 673 L 732 673" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#wA)"/>
+      <text x="754" y="716" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309" transform="rotate(-90 754 716)" stroke="#fff" stroke-width="3" paint-order="stroke">[A14] 测试不通过</text>
+
+      <path d="M 860 886 L 860 899 L 420 899 L 420 938" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#wR)"/>
+      <text x="635" y="894" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f766e" stroke="#fff" stroke-width="3" paint-order="stroke">[A13] 测试完毕⚡（全测试子单关闭 &amp; Σ工时&gt;0）</text>
+
+      <path d="M 510 956 L 544 956 L 544 662 L 550 662" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#wA)"/>
+      <text x="544" y="810" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309" transform="rotate(-90 544 810)" stroke="#fff" stroke-width="3" paint-order="stroke">[A17] 取回-退回开发</text>
+
+      <path d="M 510 972 L 763 972 L 763 868 L 770 868" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#wA)"/>
+      <text x="660" y="967" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b45309" stroke="#fff" stroke-width="3" paint-order="stroke">[A16] 不通过-退回测试</text>
+
+      <path d="M 510 990 L 1080 990 L 1080 1024" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#wP)"/>
+      <text x="820" y="984" text-anchor="middle" font-size="10.8" font-weight="700" fill="#991b1b" stroke="#fff" stroke-width="3" paint-order="stroke">[A15] 发版评审通过⚡（可带轻度Bug · 校验安全/专项运维子单关单）</text>
+
+      <path d="M 990 1048 L 455 1048 L 455 1006" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#wR)"/>
+      <text x="720" y="1042" text-anchor="middle" font-size="10.6" font-weight="700" fill="#6d28d9" stroke="#fff" stroke-width="3" paint-order="stroke">[A19] 发版回退⚡（仅运维 · 撤包不卡工时）</text>
+
+      <path d="M 1080 1090 L 1080 1138 L 512 1138" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#wP)"/>
+      <text x="800" y="1132" text-anchor="middle" font-size="10.8" font-weight="700" fill="#4c1d95" stroke="#fff" stroke-width="3" paint-order="stroke">[A18] 发版成功⚡（仅运维 · 合版工时归发布单）</text>
+
+      <path d="M 330 1144 L 318 1144 L 318 394 L 292 394" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#wB)"/>
+      <text x="318" y="760" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" transform="rotate(-90 318 760)" stroke="#fff" stroke-width="3" paint-order="stroke">[A20] 重新评估(仅管理)</text>
+
+      <path d="M 510 1156 L 534 1156 L 534 686 L 550 686" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#wG)"/>
+      <text x="534" y="1080" text-anchor="middle" font-size="9.8" font-weight="700" fill="#475569" transform="rotate(-90 534 1080)" stroke="#fff" stroke-width="3" paint-order="stroke">[A21] 重新开发</text>
+
+      <path d="M 510 1170 L 964 1170 L 964 854 L 952 854" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#wT)"/>
+      <text x="964" y="1095" text-anchor="middle" font-size="9.8" font-weight="700" fill="#475569" transform="rotate(-90 964 1095)" stroke="#fff" stroke-width="3" paint-order="stroke">[A22] 重新测试(仅管理)</text>
+
+      <g filter="url(#wsh)"><rect x="110" y="78" width="180" height="62" rx="9" fill="#1d4ed8"/><text x="200" y="99" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">1. 待处理</text><text x="200" y="116" text-anchor="middle" fill="#dbeafe" font-size="10.3">建单 · 关联Epic与版本</text><text x="200" y="132" text-anchor="middle" fill="#fecaca" font-size="10" font-weight="700">🔒 全员禁填工时</text></g>
+      <g filter="url(#wsh)"><rect x="330" y="167" width="180" height="62" rx="9" fill="#d97706"/><text x="420" y="188" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">2. 待调研审批</text><text x="420" y="205" text-anchor="middle" fill="#fef3c7" font-size="10.3">经理批(&gt;50字) · 不通过终止</text><text x="420" y="221" text-anchor="middle" fill="#fee2e2" font-size="10" font-weight="700">🔒 审批前禁填工时</text></g>
+      <g filter="url(#wsh)"><rect x="110" y="257" width="180" height="62" rx="9" fill="#2563eb"/><text x="200" y="278" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">3. 调研中</text><text x="200" y="295" text-anchor="middle" fill="#dbeafe" font-size="10.3">受控调研 · 内5d/外30d上限</text><text x="200" y="311" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="700">⏱ 填父单（获批后开放）</text></g>
+      <g filter="url(#wsh)"><rect x="110" y="347" width="180" height="62" rx="9" fill="#2563eb"/><text x="200" y="368" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">4. 待需求评估</text><text x="200" y="385" text-anchor="middle" fill="#dbeafe" font-size="10.3">定方案、总预算池(父预估=0)</text><text x="200" y="401" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="700">⏱ 填父单（产/开/测）</text></g>
+      <g filter="url(#wsh)"><rect x="110" y="437" width="180" height="62" rx="9" fill="#64748b"/><text x="200" y="458" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">5. 审批中(立项)</text><text x="200" y="475" text-anchor="middle" fill="#f1f5f9" font-size="10.3">仅跟踪立项审批 · 业务催办</text><text x="200" y="491" text-anchor="middle" fill="#fecaca" font-size="10" font-weight="700">🔒 全员禁填工时</text></g>
+      <g filter="url(#wsh)"><rect x="550" y="527" width="180" height="62" rx="9" fill="#15803d"/><text x="640" y="548" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">6. 评审中(三审并行)</text><text x="640" y="565" text-anchor="middle" fill="#dcfce7" font-size="10.3">需求/技术/安全 · 拆四类子工单</text><text x="640" y="581" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="700">⏱ 公共评审填父单</text></g>
+      <g filter="url(#wsh)"><rect x="550" y="642" width="180" height="62" rx="9" fill="#16a34a"/><text x="640" y="663" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">7. 待开发</text><text x="640" y="680" text-anchor="middle" fill="#dcfce7" font-size="10.3">多人并行 · Git用Story Key</text><text x="640" y="696" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="700">⏱ 100%填「开发 Sub-task」</text></g>
+      <g filter="url(#wsh)"><rect x="550" y="732" width="180" height="62" rx="9" fill="#16a34a"/><text x="640" y="753" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">8. 待代码评审</text><text x="640" y="770" text-anchor="middle" fill="#dcfce7" font-size="10.3">非本人内部研发审码整改</text><text x="640" y="786" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="700">⏱ 100%填「开发子工单」</text></g>
+      <g filter="url(#wsh)"><rect x="770" y="822" width="180" height="62" rx="9" fill="#0f766e"/><text x="860" y="843" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">9. 待测试</text><text x="860" y="860" text-anchor="middle" fill="#ccfbf1" font-size="10.3">回归/安全验证 · 拆分Story最后窗口</text><text x="860" y="876" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="700">⏱ 填测试/安全/开发Sub-task</text></g>
+      <g filter="url(#wsh)"><rect x="330" y="940" width="180" height="64" rx="9" fill="#dc2626"/><text x="420" y="961" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">10. 待发版评审</text><text x="420" y="978" text-anchor="middle" fill="#fee2e2" font-size="10.3">审测试/安全/专项运维 · 拍板上线</text><text x="420" y="995" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="700">🔒 父子联动封账(禁增改删)</text></g>
+      <g filter="url(#wsh)"><rect x="990" y="1026" width="180" height="64" rx="9" fill="#6d28d9"/><text x="1080" y="1047" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">11. 待发版</text><text x="1080" y="1064" text-anchor="middle" fill="#ede9fe" font-size="10.3">🔒 Git代码彻底冻结 · 发布</text><text x="1080" y="1081" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="700">⏱ 合版填「批次发布单」</text></g>
+      <g filter="url(#wsh)"><rect x="330" y="1114" width="180" height="64" rx="9" fill="#475569"/><text x="420" y="1135" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">12. 关闭</text><text x="420" y="1152" text-anchor="middle" fill="#e2e8f0" font-size="10.3">遗留Bug单跟进 · 仅管理重开</text><text x="420" y="1169" text-anchor="middle" fill="#fecaca" font-size="10" font-weight="700">🔒 全员永久封账</text></g>
+
+      <rect x="10" y="1202" width="1176" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="26" y="1224" font-size="12" font-weight="700" fill="#1e3a8a">⏱ 多人怎么填工时（3 条限制）：</text>
+      <text x="235" y="1224" font-size="11.5" fill="#0f172a">① <tspan font-weight="700">产品/评审</tspan>：各自填在「父单」（按登记人自动拆，原生预估留 0）；</text>
+      <text x="640" y="1224" font-size="11.5" fill="#0f172a">② <tspan font-weight="700">开发/测试/安全/专项运维</tspan>：拆四类子工单各填各单（≤4~6h、≥40字）；</text>
+      <text x="235" y="1246" font-size="11.5" fill="#b91c1c" font-weight="700">③ 批量发版与封账：多 Story 合版发版统一记「批次发布单」；进「10.待发版评审」父子同步禁增改删。实线=正向 ｜ 虚线=旁路/退回 ｜ ⚡=校验</text>
+    </svg>
+  </div>
+  <div class="doc-diagram-cap">图 2-1 重点看两条横向虚线：穿过 6→7 的评审分水岭后，工时从父单切到各自子工单；穿过 9→10 的定版封账线后，父子工时同步锁定，只有从 <code>10.待发版评审</code> 退回上游（<code>A16</code>/<code>A17</code>）或从 <code>12.关闭</code> 重开（<code>A20</code>~<code>A22</code>）才允许重新进入执行态。</div>
+</div>
+
+<h3 id="22-五大角色权责与工时入口速查">谁来操作，工时记在哪里</h3>
+
+<p>Jira 用<strong>项目角色（Project Role，基于角色访问控制 RBAC 的落地载体）</strong>把同一项目的成员分进不同职责组。相比直接把权限绑死在全局用户组上，按项目角色配工作流条件，同一套工作流可以复用到不同业务线，各项目自己维护角色成员即可。</p>
+
+<p>下面五张卡片把每个角色的载体、动作和工时入口收在一起。卡片里用到的几个对象：<strong>史诗（Epic）</strong>用于归集同一业务目标下的多条 Story；<strong>目标修复版本（Fix Version，对应 Jira 的 Release 发版版本）</strong>用来标记 Story 计划随哪一版上线，和单次迭代（Sprint）是两个维度；<strong>批次发布单</strong>是用来承载多条 Story 合并发版时公共运维耗时的独立工单。</p>
+
+<div class="cards">
+  <div class="card">
+    <div class="card-title">产品组 <span class="tag tag-b">需求</span></div>
+    <p><strong>载体</strong>：Epic 与 Story。<strong>职责</strong>：明确范围、填写 Fix Version（发版窗口）与需求总预算池。</p>
+    <p><strong>工时入口</strong>：记在 Story 父单（调研、需求评估与评审阶段），多人登记时系统按登记人自动拆分明细。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">开发组 <span class="tag tag-g">研发</span></div>
+    <p><strong>载体</strong>：开发 Sub-task 与 Git 提交（Commit 关联父单 Story Key）。<strong>职责</strong>：按人预估、编码、代码评审与迭代内修 Bug。</p>
+    <p><strong>工时入口</strong>：记在本人名下的开发 Sub-task，评审通过后不再往父单直录研发工时。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">测试 / 安全组 <span class="tag tag-b">质安</span></div>
+    <p><strong>载体</strong>：测试 Sub-task、安全 Sub-task 与独立 Bug 单。<strong>职责</strong>：功能回归、安全验证与缺陷跟踪。</p>
+    <p><strong>工时入口</strong>：分别记在测试 Sub-task 与安全 Sub-task，对应子单关闭后才满足发版评审准入。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">运维组 <span class="tag tag-p">发布</span></div>
+    <p><strong>载体</strong>：运维 Sub-task（单需求专项变更）与批次发布单（多 Story 合版发布）。<strong>职责</strong>：生产部署或撤包回退。</p>
+    <p><strong>工时入口</strong>：单需求专属变更记运维 Sub-task；多需求同窗合版记批次发布单，不摊到每条 Story 上。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">管理组（项目经理 / 技术负责人） <span class="tag">把关</span></div>
+    <p><strong>职责</strong>：审批无立项调研、在 <code>10.待发版评审</code> 拍板是否准入上线（可决定是否带轻度 Bug 发布）、执行 <code>12.关闭</code> 后的极端重开与工时漏填巡检。</p>
+    <p><strong>工时口径</strong>：审批与决策不占用研发 Sub-task 工时。</p>
+  </div>
+</div>
+
+<h2 id="3-三大阶段与-12-态详细规范">从提出需求到上线</h2>
+
+<h3 id="31-前置立项与评审阶段状态-1--6">状态 1 到 6：把需求谈清楚</h3>
+
+<p>这一阶段解决“要不要做、给多少预算、需要拆哪些子单”。其中 <code>4.待需求评估</code> 会在 Story 上核定一个“总预算池”（自定义数值字段），同时把 Jira 原生的 <code>Original Estimate</code>（原始预估）留空或填 <code>0</code>——因为 Jira 汇总父子预估时会把父单和子单相加，父单若再填一次原生预估，报表就会重复计算。所有合法的前置工时都记在 Story 父单上。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>状态</th>
+      <th>要完成的事</th>
+      <th>操作角色</th>
+      <th>流转动作（A1~A10）</th>
+      <th>工时归属</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. 待处理</strong></td>
+      <td>建单、关联 Epic 与 Fix Version；无立项文号走调研审批，已有立项直接评估</td>
+      <td><span class="tag tag-b">产品组</span></td>
+      <td>
+        <div><span class="tag tag-g">A1 正向</span> <code>发起调研审批</code> → <strong>2.待调研审批</strong></div>
+        <div><span class="tag tag-b">A2 旁路</span> <code>有立项直入评估</code> → <strong>4.待需求评估</strong></div>
+      </td>
+      <td><span class="tag tag-r">全员禁填</span></td>
+    </tr>
+    <tr>
+      <td><strong>2. 待调研审批</strong></td>
+      <td>审核无立项需求的调研必要性、周期与工时上限（内部 5d / 外部 30d 为团队约定上限）</td>
+      <td><span class="tag">管理组</span></td>
+      <td>
+        <div><span class="tag tag-g">A3 通过</span> <code>审批通过(&gt;50字)⚡</code> → <strong>3.调研中</strong></div>
+        <div><span class="tag tag-r">A4 终止</span> <code>不通过/终止</code> → <strong>12.关闭</strong></div>
+      </td>
+      <td><span class="tag tag-r">审批前禁填</span></td>
+    </tr>
+    <tr>
+      <td><strong>3. 调研中</strong></td>
+      <td>在批复额度内完成技术或业务调研并输出结论</td>
+      <td><span class="tag tag-b">产品组</span></td>
+      <td><div><span class="tag tag-g">A5 正向</span> <code>调研完成</code> → <strong>4.待需求评估</strong></div></td>
+      <td><strong>父单</strong>（受批复上限约束）</td>
+    </tr>
+    <tr>
+      <td><strong>4. 待需求评估</strong></td>
+      <td>明确需求方案与总预算池（父单原生预估留 0）</td>
+      <td><span class="tag tag-b">产品组</span></td>
+      <td>
+        <div><span class="tag tag-g">A6 正向</span> <code>评估完成(提审批)</code> → <strong>5.审批中(立项)</strong></div>
+        <div><span class="tag">A7 退回</span> <code>评估退回</code> → <strong>1.待处理</strong></div>
+      </td>
+      <td><strong>父单</strong>（产品/开发/测试各自填）</td>
+    </tr>
+    <tr>
+      <td><strong>5. 审批中(立项)</strong></td>
+      <td>等待外部立项审批回传，由业务方催办，不投入研发</td>
+      <td><span class="tag tag-b">审批回传</span></td>
+      <td><div><span class="tag tag-g">A8 正向</span> <code>审批办结</code> → <strong>6.评审中(三审并行)</strong></div></td>
+      <td><span class="tag tag-r">全员禁填</span></td>
+    </tr>
+    <tr>
+      <td><strong>6. 评审中(三审并行)</strong></td>
+      <td>需求、技术、安全并行评审（涉安全时创建安全 Sub-task），拆建四类 Sub-task</td>
+      <td><span class="tag tag-g">开发组</span></td>
+      <td>
+        <div><span class="tag tag-g">A9 正向</span> <code>评审完成(拆子工单)⚡</code> → <strong>7.待开发</strong></div>
+        <div><span class="tag">A10 退回</span> <code>评审不通过</code> → <strong>4.待需求评估</strong></div>
+      </td>
+      <td><strong>父单</strong>（校验子单预估合计 ≤ 预算池）</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="32-研发执行与测试安全阶段状态-7--9">状态 7 到 9：开发、测试和安全检查</h3>
+
+<p>越过 6 → 7 的评审分水岭后，执行耗时全部转到各自 Sub-task 上记录。如果部分范围在本窗口来不及做完，<code>9.待测试</code> 是拆出延期新 Story 的最后时机——一旦进入状态 10 封账，再拆单会让已锁定的工时归属说不清。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>状态</th>
+      <th>要完成的事</th>
+      <th>操作角色</th>
+      <th>流转动作（A11~A14）</th>
+      <th>工时归属</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>7. 待开发</strong></td>
+      <td>开发认领本人开发 Sub-task、按父单 Story Key 提交 Git、完成后关闭子工单</td>
+      <td><span class="tag tag-g">开发组</span></td>
+      <td>
+        <div><span class="tag tag-g">A11 正向</span> <code>开发完成⚡</code> → <strong>8.待代码评审</strong></div>
+        <small>校验：全部开发子工单已关闭，且开发工时合计 &gt; 0</small>
+      </td>
+      <td><strong>开发子工单</strong>（父单禁直录）</td>
+    </tr>
+    <tr>
+      <td><strong>8. 待代码评审</strong></td>
+      <td>由非编码本人的内部研发审查代码并完成整改</td>
+      <td><span class="tag tag-g">开发组</span></td>
+      <td><div><span class="tag tag-g">A12 正向</span> <code>代码评审完成</code> → <strong>9.待测试</strong></div></td>
+      <td><strong>开发子工单</strong>（父单禁直录）</td>
+    </tr>
+    <tr>
+      <td><strong>9. 待测试</strong></td>
+      <td>测试回归与提 Bug、安全专员完成安全 Sub-task 验证（拆延期 Story 最后窗口）</td>
+      <td><span class="tag tag-b">测试组</span></td>
+      <td>
+        <div><span class="tag tag-g">A13 正向</span> <code>测试完毕⚡</code> → <strong>10.待发版评审</strong></div>
+        <small>校验：全部测试子工单已关闭，且测试工时合计 &gt; 0</small>
+        <div><span class="tag">A14 退回</span> <code>测试不通过</code> → <strong>7.待开发</strong></div>
+      </td>
+      <td>测试/安全记各自子工单；开发修 Bug 记开发子工单</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="33-发版评审生产上线与结项阶段状态-10--12">状态 10 到 12：评审发布范围，再执行上线</h3>
+
+<p>进入 <code>10.待发版评审</code> 后，先确认 Story 与名下所有 Sub-task 都已限制新增、修改和删除 Worklog，再交给管理组评审。进入 <code>11.待发版</code> 后再由仓库端限制 Git 推送，这两步互不耦合，排查时要分开验证。</p>
+
+<p><strong>解决方案字段（Resolution）</strong>用来标记工单为什么结束（例如“已发布”或“不予立项”）。流转到 <code>10.待发版评审</code> 或 <code>11.待发版</code> 时不要提前写 Resolution，因为需求还没真正上线；只有走到 <code>12.关闭</code>（包括 <code>A4 终止</code> 和 <code>A18 发版成功</code>）才写入。若极端情况需要从 <code>12.关闭</code> 走 <code>A20</code>/<code>A21</code>/<code>A22</code> 重开，必须在重开的后置函数里清空 Resolution，否则用 <code>resolution IS EMPTY</code> 查未关闭需求时会漏掉这张单。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>状态</th>
+      <th>要完成的事</th>
+      <th>操作角色</th>
+      <th>流转动作（A15~A22）</th>
+      <th>工时归属</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>10. 待发版评审</strong></td>
+      <td>核对测试报告、安全子工单与运维子工单关单情况，决定是否准入上线</td>
+      <td><span class="tag">仅管理组</span></td>
+      <td>
+        <div><span class="tag tag-g">A15 通过</span> <code>发版评审通过⚡(可带轻度Bug)</code> → <strong>11.待发版</strong></div>
+        <div><span class="tag">A16 退回</span> <code>不通过-退回测试</code> → <strong>9.待测试</strong></div>
+        <div><span class="tag">A17 取回</span> <code>取回-退回开发</code> → <strong>7.待开发</strong></div>
+      </td>
+      <td><span class="tag tag-r">父子联动封账</span>（禁增/改/删）</td>
+    </tr>
+    <tr>
+      <td><strong>11. 待发版</strong></td>
+      <td>确认 Git 代码冻结状态，按发布窗口执行生产部署或紧急撤包</td>
+      <td><span class="tag tag-p">仅运维组</span></td>
+      <td>
+        <div><span class="tag tag-g">A18 上线</span> <code>发版成功⚡</code> → <strong>12.关闭</strong></div>
+        <div><span class="tag tag-r">A19 撤包</span> <code>发版回退⚡</code> → <strong>10.待发版评审</strong></div>
+      </td>
+      <td><span class="tag tag-r">研测父子冻结</span>；合版记<strong>批次发布单</strong></td>
+    </tr>
+    <tr>
+      <td><strong>12. 关闭</strong></td>
+      <td>写入 Resolution 并封账归档；线上缺陷走独立 Bug 单；极端情况由管理组重开</td>
+      <td><span class="tag">仅管理组</span></td>
+      <td><div><span class="tag tag-b">A20/A21/A22</span> <code>重新评估 / 重新开发 / 重新测试</code></div></td>
+      <td><span class="tag tag-r">全员封账</span>（重开后按新记录补录，不改旧账）</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="4-jira-管理员门禁配置清单condition--validator--post-function">按钮不出现、提交失败和提交后的动作</h2>
+
+<p>把上面的规则落到 Jira 工作流时，每条流转动作按四个环节依次执行：</p>
+
+<ol class="doc-steps">
+  <li><strong>流转条件（Condition）</strong>：先判断当前用户有没有资格走这条路径（例如是否属于管理组 Project Role）。不满足时按钮直接隐藏，不会弹报错。</li>
+  <li><strong>流转弹窗界面（Transition Screen）</strong>：点击按钮后弹出的表单，用来收集这一步的增量输入（如调研审批意见、退回原因、Resolution）。不配置 Screen 则点击后直接流转。</li>
+  <li><strong>流转校验器（Validator）</strong>：用户点提交后检查字段和子工单是否达标。不通过则拦住本次流转并弹红字提示，工单留在原状态。</li>
+  <li><strong>后置函数（Post Function）</strong>：校验通过后按列表顺序执行（更新状态、写变更历史、刷新搜索索引、发通知或触发自动化）。后置函数发生在放行之后，无法拿来阻止本次流转。</li>
+</ol>
+
+<p>下表列出了关键动作的目标规则。需要注意 Jira 原生能力与扩展实现的边界：按 Project Role 隐藏按钮（<code>User Is In Project Role</code>）和拦截未关闭子任务（<code>Sub-Task Blocking Condition</code>）是 Jira 原生能力；但像“按子任务类型汇总工时 &gt; 0”“校验意见不少于 50 字”“跨单联动锁定子工单”“自动创建安全子工单”以及“触发仓库端 Git 冻结”，需要借助 Jira Automation、脚本插件（如 ScriptRunner / JMWE）或仓库 Webhook 实现，落地前需按测试项目逐条验证。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>流转动作</th>
+      <th>Condition（谁能看到按钮）</th>
+      <th>Screen 与 Validator（提交前校验）</th>
+      <th>Post Function（通过后自动执行）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>A3 审批通过</code></td>
+      <td>仅「管理组」Project Role 可见</td>
+      <td>弹出审批 Screen；校验审批意见 ≥ 50 字、调研预算上限必填</td>
+      <td>记录审批人与时间；通知产品组启动调研</td>
+    </tr>
+    <tr>
+      <td><code>A8 审批办结</code></td>
+      <td>系统接口账号 / 管理员可见</td>
+      <td>立项文号非空；总预算池 ≤ 30d（超限需附特批标识）</td>
+      <td>若「涉安全 = 是」，自动创建<strong>安全子工单</strong>并指派安全专员</td>
+    </tr>
+    <tr>
+      <td><code>A9 评审完成</code></td>
+      <td>开发组 / 主开发可见</td>
+      <td>至少存在 1 个开发 Sub-task；子工单预估合计 ≤ Story 预算池</td>
+      <td>进入 <code>7.待开发</code> 后由步骤属性关闭父单研发直录入口；通知各子单经办人</td>
+    </tr>
+    <tr>
+      <td><code>A11 开发完成</code></td>
+      <td>开发组 / 主开发可见</td>
+      <td>名下全部开发子工单已关闭，且开发子工单工时合计 &gt; 0</td>
+      <td>流转至 <code>8.待代码评审</code>，通知非编码本人的代码审查人</td>
+    </tr>
+    <tr>
+      <td><code>A13 测试完毕</code></td>
+      <td>测试组可见</td>
+      <td>名下全部测试子工单已关闭，且测试子工单工时合计 &gt; 0</td>
+      <td>进入 <code>10.待发版评审</code>，触发父单与名下子工单同步封账</td>
+    </tr>
+    <tr>
+      <td><code>A15 发版评审通过</code></td>
+      <td>仅「管理组」Project Role 可见</td>
+      <td>若存在<strong>安全子工单</strong>或<strong>运维子工单</strong>，必须全部已关闭</td>
+      <td>流转至 <code>11.待发版</code>，由仓库端 Hook 校验并开启代码冻结</td>
+    </tr>
+    <tr>
+      <td><code>A18 / A19 发版与回退</code></td>
+      <td>仅「运维组」Project Role 可见</td>
+      <td>不校验 Story 运维工时（合版耗时记批次发布单）；<code>A18</code> 弹窗写入 Resolution</td>
+      <td><code>A18</code> 流转至 <code>12.关闭</code> 封账；<code>A19</code> 不卡工时直接退回 <code>10.待发版评审</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout note">
+  <p><strong>关于工作流属性（Workflow Properties）的一个易踩坑</strong>：封账和禁填工时通常会把键值对挂在工作流步骤上，比如 <code>jira.issue.editable = false</code>（禁止普通编辑）或 <code>jira.permission.work.denied</code>（禁止登记工时）。但要注意两点：第一，<code>jira.permission.work.denied</code> 只管新增 Worklog，编辑和删除已有 Worklog 需配合权限方案（Permission Scheme）或脚本单独测试，不能想当然以为一条属性就锁死了全部工时操作；第二，Story 步骤上的属性不会自动继承到 Sub-task，父子同步封账需要把子工单状态一并流转到只读态，或由脚本按父单状态统一拦截。</p>
+</div>
+
+<h2 id="5-四个关键架构选型建议">团队可以怎样调整这条流程</h2>
+
+<details open>
+  <summary>选型 1：运维发版与专项运维变更，为什么要拆成“运维子工单”和“批次发布单”？</summary>
+  <p>如果把合版发版工时硬塞进每条 Story，运维一次发 15 个需求就得拆记 15 笔工时，最后只会流于形式；如果干脆全不挂 Story，单需求专属的 DBA 变更、网络开通或独立中间件部署又缺少发版前关单检查。本例按粒度切分：单需求专属变更建运维 Sub-task 挂在 Story 下，由 <code>A15</code> 校验关单；多 Story 同窗合版上线则记在独立的批次发布单，报表层统一归入运维科目。如果团队每次都按单需求独立发布，可以省去批次发布单。</p>
+</details>
+
+<details>
+  <summary>选型 2：为什么大多数状态用“待 XX”，只有少数用“XX 中”？</summary>
+  <p>看板和列表里最常见的问题是状态名看不出该谁动。“待处理、待调研审批、待需求评估、待开发、待代码评审、待测试、待发版评审、待发版”统一表达当前在等哪一列角色接手；只有受控限额或等待外部回传的节点才用“调研中、审批中、评审中”。如果团队希望在开发阶段区分“尚未开工”和“正在编码”，可以在 <code>7.待开发</code> 下靠开发 Sub-task 自身的状态来体现，不必把父单再拆出“开发中”。</p>
+</details>
+
+<details>
+  <summary>选型 3：无立项文号的“前置调研审批”该放 Jira 还是 OA？</summary>
+  <p>涉及多级预算或财务签批的流程，放 OA 维护成本更低，Jira 只保留审批结果回传即可。如果团队为了减少跨系统切换而放进 Jira，建议控制在 2 个状态（<code>2.待调研审批 → 3.调研中</code>），配合 50 字意见校验与工时上限（如内部 5d / 外部 30d），不要在 Jira 工作流里堆叠多级会签，否则后续改一次审批链就要跟着迁一次工作流。</p>
+</details>
+
+<details>
+  <summary>选型 4：为什么要把“审批中（立项）”单拎出来，同时把三审合并并行？</summary>
+  <p>把 <code>5.审批中(立项)</code> 单独设成禁填工时的状态，有两个直接效果：一是把“催立项”的等待时长和研发处理时长分开，不会被误算成研发拖延；二是堵住等待期顺手挂工时的口子。至于需求、技术、安全三审，如果串行拆成三个状态，小需求会在状态切换上空转，合并在 <code>6.评审中(三审并行)</code> 并用子工单或检查项兜底，节奏更贴合日常研发。若团队安全审计独立于研发排期且周期很长，再考虑把安全评审拆成独立节点。</p>
+</details>
+
+<h2 id="6-本篇小结与官方参考资料">用一次退回复查权限</h2>
+
+<p>配置完工作流，不要只用管理员账号把正向路径点到底。拿一张测试项目里的 Story，用普通角色账号走一遍“退回”和“重开”，确认以下几项都能通过再发布到正式项目：</p>
+
+<ul class="doc-checklist">
+  <li>用测试组账号在 <code>9.待测试</code> 点击 <code>A14 测试不通过</code> 退回 <code>7.待开发</code>，确认开发账号能继续在开发 Sub-task 补录返工工时，同时仍不能在 Story 父单直录研发工时。</li>
+  <li>用运维组账号打开处于 <code>9.待测试</code> 的 Story，确认看不到提前发布按钮；等管理组在 <code>10.待发版评审</code> 放行后，运维账号才出现 <code>A18</code> / <code>A19</code>。</li>
+  <li>在 <code>10.待发版评审</code> 下，用普通开发和测试账号分别尝试新增、修改和删除父单及子单的 Worklog，确认三类操作都被拦住。</li>
+  <li>在 <code>12.关闭</code> 确认 Resolution 已写入；再用管理组账号走一次 <code>A21 重新开发</code>，确认 Resolution 已被清空且能被 <code>resolution IS EMPTY</code> 查到。</li>
+</ul>
+
+<h3 id="参考资料atlassian-官方文档">参考资料</h3>
+<ul>
+  <li><a href="https://support.atlassian.com/jira-cloud-administration/docs/work-with-issue-workflows/" target="_blank" rel="noopener">Work with issue workflows — Atlassian Support</a>（Jira Workflow、Status 与 Transition 基础模型）</li>
+  <li><a href="https://support.atlassian.com/jira-cloud-administration/docs/configure-advanced-issue-workflows/" target="_blank" rel="noopener">Configure advanced issue workflows — Atlassian Support</a>（Condition、Validator 与 Post Function 配置说明）</li>
+  <li><a href="https://support.atlassian.com/jira-cloud-administration/docs/manage-project-permissions/" target="_blank" rel="noopener">Manage project permissions — Atlassian Support</a>（Project Role 与权限方案管理）</li>
+</ul>
+
+<nav aria-label="按顺序阅读"><a href="../01.Jira核心对象模型与父子工时账本设计/">上一篇：怎么拆单</a> · <a href="../03.Jira工时汇总算法、财务科目隔离与防篡改审计体系/">下一篇：怎样对账</a></nav>
+</div> <nav class="mt-12 grid gap-4 border-t border-sky-400/20 pt-6 sm:grid-cols-2" aria-label="相邻战报"> <a href="/posts/11.项目管理/01.Jira研发闭环/03.Jira工时汇总算法、财务科目隔离与防篡改审计体系/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-amber-400">&larr; PREV // OP-012</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> Jira 工时汇总算法、财务科目隔离与防篡改审计体系 </div> </a> <a href="/posts/11.项目管理/01.Jira研发闭环/01.Jira核心对象模型与父子工时账本设计/" class="bf-chamfer-sm border border-sky-400/20 bg-slate-950/60 p-4 text-right transition hover:border-amber-400/60"> <div class="font-mono-tech text-[10px] text-sky-400">NEXT // OP-014 &rarr;</div> <div class="mt-1 line-clamp-1 font-display text-sm font-semibold text-white"> Jira 核心对象模型与父子工时账本设计 </div> </a> </nav> </article> <aside class="lg:col-span-4"> <div class="sticky top-24 space-y-5"> <div class="bf-chamfer-sm max-h-[70vh] overflow-y-auto border border-sky-400/22 bg-[#0b1119]/88 p-5 backdrop-blur-md"> <div class="flex items-center justify-between border-b border-sky-400/15 pb-2.5 font-mono-tech text-[11px] tracking-[0.16em]"> <span class="text-amber-400">SQUAD MAP // TOC</span> <span class="text-sky-300"> <span id="toc-progress-pct">0%</span> · <span id="toc-remaining-eta">~15 MIN LEFT</span> </span> </div> <nav class="mt-3 space-y-1.5" aria-label="文章目录"> <a href="#1-工作流设计目标两条核心分界线" data-toc-slug="1-工作流设计目标两条核心分界线" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 先找两次交接 </a><a href="#2-五角色泳道--12-态工作流全景" data-toc-slug="2-五角色泳道--12-态工作流全景" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 沿着泳道读一次正常发版 </a><a href="#21-全链路状态机与-22-个流转-action" data-toc-slug="21-全链路状态机与-22-个流转-action" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 十二个状态之间怎样流转 </a><a href="#22-五大角色权责与工时入口速查" data-toc-slug="22-五大角色权责与工时入口速查" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 谁来操作，工时记在哪里 </a><a href="#3-三大阶段与-12-态详细规范" data-toc-slug="3-三大阶段与-12-态详细规范" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 从提出需求到上线 </a><a href="#31-前置立项与评审阶段状态-1--6" data-toc-slug="31-前置立项与评审阶段状态-1--6" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 状态 1 到 6：把需求谈清楚 </a><a href="#32-研发执行与测试安全阶段状态-7--9" data-toc-slug="32-研发执行与测试安全阶段状态-7--9" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 状态 7 到 9：开发、测试和安全检查 </a><a href="#33-发版评审生产上线与结项阶段状态-10--12" data-toc-slug="33-发版评审生产上线与结项阶段状态-10--12" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 状态 10 到 12：评审发布范围，再执行上线 </a><a href="#4-jira-管理员门禁配置清单condition--validator--post-function" data-toc-slug="4-jira-管理员门禁配置清单condition--validator--post-function" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 按钮不出现、提交失败和提交后的动作 </a><a href="#5-四个关键架构选型建议" data-toc-slug="5-四个关键架构选型建议" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 团队可以怎样调整这条流程 </a><a href="#6-本篇小结与官方参考资料" data-toc-slug="6-本篇小结与官方参考资料" data-toc-depth="2" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/40 pl-3 font-medium text-slate-200"> 用一次退回复查权限 </a><a href="#参考资料atlassian-官方文档" data-toc-slug="参考资料atlassian-官方文档" data-toc-depth="3" class="block border-l-2 py-1 text-xs transition hover:border-amber-400 hover:text-amber-300 border-sky-400/20 pl-4 text-slate-400"> 参考资料 </a> </nav> </div> <div class="bf-chamfer-sm border border-sky-400/20 bg-[#0b1119]/82 p-5 font-mono-tech text-xs"> <div class="text-[11px] tracking-[0.16em] text-sky-400">BRIEFING ACTIONS</div> <div class="mt-3 flex flex-col gap-2"> <a href="/posts/" class="border border-sky-400/25 bg-slate-950/60 px-3 py-2 text-center text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">
+&larr; 返回战报档案库
+</a> </div> </div> </div> </aside> </div> <astro-island uid="2aq22B" prefix="r5" component-url="/_astro/DossierEnhancer.WOT-3qKV.js" component-export="default" renderer-url="/_astro/client.C5RI7xnT.js" props="{&quot;totalMinutes&quot;:[0,15]}" ssr client="load" opts="{&quot;name&quot;:&quot;DossierEnhancer&quot;,&quot;value&quot;:true}" await-children><div class="fixed right-5 bottom-6 z-30 flex flex-col items-end gap-2.5"><button type="button" class="bf-chamfer-sm flex items-center gap-1.5 border px-3 py-2 font-mono-tech text-[11px] backdrop-blur-md transition border-sky-400/30 bg-[#0b1119]/85 text-slate-300 hover:border-amber-400/60 hover:text-amber-300" title="切换专注阅读模式（弱化背景特效）"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye h-3.5 w-3.5"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="hidden sm:inline">FOCUS</span></button></div><!--astro:end--></astro-island>  </main> <footer class="relative z-10 mt-16 border-t border-sky-400/15 bg-[#06090d]/85 backdrop-blur-md"> <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-6 font-mono-tech text-xs text-slate-400 sm:flex-row sm:items-center"> <div> <span class="text-amber-400">DYL521</span> <span class="mx-2 text-slate-600">//</span> <span>BATTLEFIELD TACTICAL ENGINEERING JOURNAL</span> </div> <div class="flex flex-wrap items-center gap-4"> <a href="/posts/" class="hover:text-amber-400">ARCHIVE</a> <a href="/about/" class="hover:text-amber-400">DOSSIER</a> <a href="/posts/dyl521-resume/" class="hover:text-amber-400">RESUME</a> <a href="/atom.xml" class="hover:text-sky-400">RSS</a> <button type="button" onclick="window.dispatchEvent(new CustomEvent('bf:open-shortcuts'))" class="border border-sky-400/25 bg-slate-900/70 px-1.5 py-0.5 text-[10px] text-sky-300 hover:border-amber-400 hover:text-amber-300" title="快捷键速查 (?)">
+[?] KEYS
+</button> <a href="https://github.com/DYL521" target="_blank" rel="noreferrer" class="hover:text-sky-400">
+GITHUB
+</a> </div> </div> </footer> </body></html> <script type="module" src="/_astro/_...slug_.astro_astro_type_script_index_0_lang.xY3YbTYz.js"></script>
